@@ -22,6 +22,30 @@ export interface Drink {
   hidden?: boolean;
 }
 
+export type DrinkIndex = ReadonlyMap<number, Drink>;
+
+export function indexDrinks(drinks: readonly Drink[]): DrinkIndex {
+  return new Map(drinks.map((d) => [d.id, d]));
+}
+
+/** Ice and plain water are part of the method, not something a guest chooses a drink for. */
+function isMethodOnly(name: string): boolean {
+  if (/\bice\b(?!\s*cream)/i.test(name)) return true;
+  return /\bwater$/i.test(name) && !/soda|tonic|flower|rose|charged/i.test(name);
+}
+
+/**
+ * Ingredient names as they should read on a menu: no quantities, no ice or plain water,
+ * "Lemon (juiced)" shown as "Lemon juice", and no repeats.
+ */
+export function menuIngredients(drink: Drink): string[] {
+  const names = drink.ingredients
+    .map((i) => i.ingredient.trim())
+    .filter((name) => name && !isMethodOnly(name))
+    .map((name) => name.replace(/^(.+?)s? \(juiced\)$/i, '$1 juice'));
+  return [...new Set(names)];
+}
+
 export async function loadDrinks(fetchFn: typeof fetch = fetch): Promise<Drink[]> {
   const res = await fetchFn(cocktailsUrl);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);

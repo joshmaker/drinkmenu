@@ -1,0 +1,64 @@
+/*
+ * Plain, unthemed menu layout. Themes (Phase 5) restyle these same classes in the `theme` layer.
+ */
+@layer base {
+  .menu {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 3rem 1rem 4rem;
+  }
+
+  .menu__header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .menu__title {
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.1;
+  }
+  .menu__subtitle {
+    margin: 0.5rem 0 0;
+    font-size: 1.125rem;
+    opacity: 0.75;
+  }
+
+  .section + .section {
+    margin-top: 2.5rem;
+  }
+  .section__name {
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .section__drinks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .drink {
+    text-align: center;
+  }
+  .drink__name {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .drink__ingredients {
+    margin: 0.25rem 0 0;
+    opacity: 0.75;
+  }
+  .drink--missing {
+    opacity: 0.5;
+    font-style: italic;
+  }
+
+  .menu__empty {
+    text-align: center;
+    opacity: 0.75;
+  }
+}

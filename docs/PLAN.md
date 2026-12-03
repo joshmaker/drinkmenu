@@ -148,7 +148,7 @@ tests/
 |---|---|---|
 | 0 | ✅ **Data prep:** add stable IDs, fix typo duplicates, validation script (IDs unique, required fields present, no IDs removed) | Every drink has a permanent ID |
 | 1 | 🟡 **Skeleton and deploy** (built; not deployed until pushed to GitHub): `git init`, Vite + TS + Svelte, CI workflow to GitHub Pages | A "hello" page is live from CI |
-| 2 | **Model, URL format and read mode:** types, version 1 encoder/decoder with round-trip and golden-fixture tests, dataset loading, plain unthemed menu | A hand-written URL renders a menu |
+| 2 | ✅ **Model, URL format and read mode:** types, version 1 encoder/decoder with round-trip and golden-fixture tests, dataset loading, plain unthemed menu | A hand-written URL renders a menu |
 | 3 | **Edit mode, minimum version:** mode toggle, title and subtitle, fuzzy search to add drinks to the default section, remove drinks, Copy link | Usable end to end (unstyled) |
 | 4 | **Sections:** add, rename, delete sections; move drinks between them; reorder with buttons | Full menu structure works |
 | 5 | **Themes:** theme registry, CSS variables, **Speakeasy** (dark, gold, Art Deco) and **Tropical** (bright, warm, leaf ornaments), dropdown, fonts | v1 meets all requirements |
