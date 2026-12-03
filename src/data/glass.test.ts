@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Drink } from './dataset';
-import { drinkGarnishes, drinkTint, glassKind, glassLook, sketchTilt } from './glass';
+import { drinkGarnishes, drinkIce, drinkTint, glassKind, glassLook, normalizeGlassware, sketchTilt } from './glass';
 
 const ing = (...names: string[]) => names.map((ingredient) => ({ quantity: '1', unit: 'oz', ingredient }));
 const drink = (over: Partial<Drink>): Drink => ({ id: 1, name: 'X', method: '', source: 's', ingredients: [], ...over });
@@ -12,6 +12,22 @@ describe('glassKind', () => {
     expect(glassKind({ glassware: 'cocktail' })).toBe('martini');
     expect(glassKind({ glassware: 'pousse-café' })).toBe('cordial');
     expect(glassKind({ glassware: 'julep cup' })).toBe('julep');
+  });
+  it('ignores case, hyphens, ampersands and a trailing "glass"', () => {
+    expect(normalizeGlassware('Old-Fashioned Glass')).toBe('old fashioned');
+    expect(normalizeGlassware('Nick & Nora')).toBe('nick and nora');
+    expect(glassKind({ glassware: 'old fashioned' })).toBe('rocks');
+    expect(glassKind({ glassware: 'Nick & Nora' })).toBe('coupe');
+    expect(glassKind({ glassware: 'Wine glass' })).toBe('wine');
+    expect(glassKind({ glassware: 'pousse-cafe' })).toBe('cordial');
+  });
+  it('maps the glassware of the recipe dataset', () => {
+    expect(glassKind({ glassware: 'tiki' })).toBe('tiki');
+    expect(glassKind({ glassware: 'footed pilsner' })).toBe('hurricane');
+    expect(glassKind({ glassware: 'punch' })).toBe('rocks');
+    expect(glassKind({ glassware: 'julep' })).toBe('julep');
+    expect(glassKind({ glassware: 'irish' })).toBe('mug');
+    expect(glassKind({ glassware: 'mule' })).toBe('mug');
   });
   it('guesses from the name when no glass is given', () => {
     expect(glassKind({ name: 'Mai Tai' })).toBe('rocks');
@@ -32,6 +48,16 @@ describe('drinkTint', () => {
     expect(drinkTint({ ingredients: ing('Rum', 'Orange juice', 'Grenadine') })).toBe('red');
     expect(drinkTint({ ingredients: ing('Bourbon', 'Pineapple juice') })).toBe('amber');
   });
+  it('treats aged and dark rums as amber, but not lightly aged ones', () => {
+    expect(drinkTint({ ingredients: ing('Lime juice', 'Orgeat', 'Pierre Ferrand Dry Curaçao', 'blended aged rum') })).toBe('amber');
+    expect(drinkTint({ ingredients: ing('Column still aged rum (Barbados)', 'Lime juice') })).toBe('amber');
+    expect(drinkTint({ ingredients: ing('Black blended rum', 'Lime juice') })).toBe('amber');
+    expect(drinkTint({ ingredients: ing('Jamaican rum', 'Lime juice') })).toBe('amber');
+    expect(drinkTint({ ingredients: ing('Jamaican overproof rum', 'Lime juice') })).toBe('amber');
+    expect(drinkTint({ ingredients: ing('Hamilton Jamaican Pot Still Black', 'Lime juice') })).toBe('amber');
+    expect(drinkTint({ ingredients: ing('Jamaica overproof white rum', 'Lime juice') })).toBe('pale');
+    expect(drinkTint({ ingredients: ing('Blended lightly aged rum', 'Lime juice') })).toBe('pale');
+  });
   it('ignores white crème de cacao and menthe', () => {
     expect(drinkTint({ ingredients: ing('White crème de cacao', 'Heavy cream') })).toBe('cream');
     expect(drinkTint({ ingredients: ing('Gin', 'White crème de menthe') })).toBe('pale');
@@ -48,6 +74,10 @@ describe('drinkGarnishes', () => {
     expect(drinkGarnishes({ garnish: 'Garnish with lime wedge.' })).toEqual([{ kind: 'wheel', citrus: 'lime' }]);
     expect(drinkGarnishes({ garnish: 'Garnish with twist of lemon.' })).toEqual([{ kind: 'twist', citrus: 'lemon' }]);
   });
+  it('draws a bare fruit name as a round of fruit, with whatever else is listed', () => {
+    expect(drinkGarnishes({ garnish: 'Lime and mint' })).toEqual([{ kind: 'wheel', citrus: 'lime' }, { kind: 'mint' }]);
+    expect(drinkGarnishes({ garnish: 'Garnish with lemon juice.' })).toEqual([]);
+  });
   it('finds several garnishes, once each', () => {
     expect(drinkGarnishes({ garnish: 'Garnish with orange slice; maraschino cherry; the orange slice and cherry.' })).toEqual([
       { kind: 'wheel', citrus: 'orange' },
@@ -60,10 +90,27 @@ describe('drinkGarnishes', () => {
   });
 });
 
+describe('drinkIce', () => {
+  it('follows served_on', () => {
+    expect(drinkIce({ served_on: 'up' }, 'highball')).toBe('none');
+    expect(drinkIce({ served_on: 'ice cubes' }, 'coupe')).toBe('cubes');
+    expect(drinkIce({ served_on: 'Crushed ice' }, 'rocks')).toBe('crushed');
+    expect(drinkIce({ served_on: 'big rock' }, 'rocks')).toBe('rock');
+    expect(drinkIce({ served_on: 'blended' }, 'hurricane')).toBe('frozen');
+  });
+  it('falls back to the glass when the recipe does not say', () => {
+    expect(drinkIce({}, 'highball')).toBe('cubes');
+    expect(drinkIce({ served_on: 'on a stick' }, 'rocks')).toBe('cubes');
+    expect(drinkIce({}, 'julep')).toBe('crushed');
+    expect(drinkIce({}, 'coupe')).toBe('none');
+  });
+});
+
 describe('glassLook', () => {
   it('combines glass, tint and garnish', () => {
     expect(glassLook(drink({ glassware: 'coupe', ingredients: ing('Campari'), garnish: 'Garnish with orange peel.' }))).toEqual({
       glass: 'coupe',
+      ice: 'none',
       tint: 'red',
       garnishes: [{ kind: 'twist', citrus: 'orange' }],
       tilt: sketchTilt(1),

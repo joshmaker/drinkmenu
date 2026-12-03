@@ -41,6 +41,10 @@
     stroke-width: 0.9;
     filter: url(#dm-line);
   }
+  /* A frozen drink's swirled top is the drink itself, not ice. */
+  .drink__glass .glass__frost {
+    fill: var(--liquid, #d9d48a);
+  }
   .drink__glass .glass__ink,
   .drink__glass .glass__salt {
     fill: none;
