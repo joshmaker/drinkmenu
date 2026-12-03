@@ -2,7 +2,7 @@
 export type DrinkId = number;
 
 /** Themes the app knows how to draw. */
-export const THEMES = ['speakeasy', 'tropical'] as const;
+export const THEMES = ['speakeasy', 'speakeasy-light', 'tropical'] as const;
 export type ThemeId = (typeof THEMES)[number];
 export const DEFAULT_THEME: ThemeId = 'speakeasy';
 

@@ -3,16 +3,18 @@
  * A thin double gold frame around the menu, section names set sideways beside their drinks, and
  * each drink's glass drawn in fine gold line work.
  *
- * Everything is scoped to <html data-theme="speakeasy"> and sits in the `theme` layer, so it
- * overrides the plain base layout but never the editor's controls.
+ * Everything is scoped to <html data-theme="speakeasy…"> (so Speakeasy Light, which only changes
+ * the colours, shares it) and sits in the `theme` layer, so it overrides the plain base layout
+ * but never the editor's controls.
  */
 @layer theme {
-  :root[data-theme='speakeasy'] {
+  :root[data-theme^='speakeasy'] {
     color-scheme: dark; /* also switches the editor controls to their dark colours */
     --bg: #0d1512;
     --ink: #efe4cc;
     --sp-gold: #c9a65b;
     --sp-gold-faint: rgb(201 166 91 / 0.45);
+    --sp-glow: rgb(201 166 91 / 0.08); /* the faint light from above, behind the menu */
     --sp-display: 'Limelight', 'Poiret One', serif;
     --sp-deco: 'Poiret One', 'Josefin Sans', sans-serif;
     --sp-sans: 'Josefin Sans', system-ui, sans-serif;
@@ -28,9 +30,9 @@
     --sketch-hatch: var(--sp-gold);
   }
 
-  [data-theme='speakeasy'] body {
+  [data-theme^='speakeasy'] body {
     background:
-      radial-gradient(ellipse at 50% 0%, rgb(201 166 91 / 0.08), transparent 60%),
+      radial-gradient(ellipse at 50% 0%, var(--sp-glow), transparent 60%),
       var(--bg);
     font-family: var(--sp-sans);
   }
@@ -39,13 +41,13 @@
      corners are cut on the diagonal, deep enough to cross the inner rule's square corners.
      The lines and diamonds are a mask over one gold gradient, so the metal's sheen runs smoothly
      across the whole frame, and the lines stay 1px at any size. */
-  [data-theme='speakeasy'] .menu {
+  [data-theme^='speakeasy'] .menu {
     position: relative;
     max-width: 40rem;
     margin: 2.5rem auto;
     padding: calc(3.5rem + var(--sp-frame-gap)) calc(2.5rem + var(--sp-frame-gap)) calc(3rem + var(--sp-frame-gap));
   }
-  [data-theme='speakeasy'] .menu::before {
+  [data-theme^='speakeasy'] .menu::before {
     --line: linear-gradient(#000, #000);
     --cut-edge: calc(100% - 2 * var(--sp-frame-cut));
     --inner-edge: calc(100% - 2 * var(--sp-frame-gap));
@@ -91,17 +93,17 @@
   }
 
   /* ---------- header */
-  [data-theme='speakeasy'] .menu__header {
+  [data-theme^='speakeasy'] .menu__header {
     margin-bottom: 3rem;
   }
-  [data-theme='speakeasy'] .menu__title {
+  [data-theme^='speakeasy'] .menu__title {
     font-family: var(--sp-display);
     font-weight: 400;
     font-size: clamp(2.25rem, 9vw, 3.75rem);
     letter-spacing: 0.04em;
     color: var(--sp-gold);
   }
-  [data-theme='speakeasy'] .menu__subtitle {
+  [data-theme^='speakeasy'] .menu__subtitle {
     margin-top: 0.75rem;
     font-family: var(--sp-sans);
     font-size: 0.8125rem;
@@ -110,7 +112,7 @@
     opacity: 0.85;
   }
   /* Rule — ◆ — rule under the title, in the same brushed gold as the frame */
-  [data-theme='speakeasy'] .menu__header::after {
+  [data-theme^='speakeasy'] .menu__header::after {
     --mark: 7px;
     content: '';
     display: block;
@@ -125,19 +127,19 @@
   }
 
   /* ---------- sections: once a menu has named sections, names run sideways in a left column */
-  [data-theme='speakeasy'] .menu:has(.section__name) .section {
+  [data-theme^='speakeasy'] .menu:has(.section__name) .section {
     display: grid;
     grid-template-columns: 2.25rem 1fr;
     column-gap: 1.5rem;
   }
-  [data-theme='speakeasy'] .menu:has(.section__name) .section > :not(h2.section__name) {
+  [data-theme^='speakeasy'] .menu:has(.section__name) .section > :not(h2.section__name) {
     grid-column: 2;
   }
-  [data-theme='speakeasy'] .section + .section {
+  [data-theme^='speakeasy'] .section + .section {
     margin-top: 3rem;
   }
 
-  [data-theme='speakeasy'] .section__name {
+  [data-theme^='speakeasy'] .section__name {
     font-family: var(--sp-deco);
     font-weight: 400;
     letter-spacing: 0.28em;
@@ -145,7 +147,7 @@
     color: var(--sp-gold);
   }
   /* The read-mode heading turns sideways and reads bottom-to-top, with a gold rule beside it. */
-  [data-theme='speakeasy'] h2.section__name {
+  [data-theme^='speakeasy'] h2.section__name {
     grid-column: 1;
     grid-row: 1 / span 99; /* the full height of the section, so the rule runs alongside every drink */
     margin: 0;
@@ -159,20 +161,20 @@
   }
 
   /* ---------- drinks */
-  [data-theme='speakeasy'] .section__drinks {
+  [data-theme^='speakeasy'] .section__drinks {
     gap: 1.5rem;
   }
-  [data-theme='speakeasy'] .menu:has(.section__name) .drink {
+  [data-theme^='speakeasy'] .menu:has(.section__name) .drink {
     text-align: left;
   }
-  [data-theme='speakeasy'] .drink__name {
+  [data-theme^='speakeasy'] .drink__name {
     font-family: var(--sp-sans);
     font-weight: 600;
     font-size: 1.0625rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-  [data-theme='speakeasy'] .drink__ingredients {
+  [data-theme^='speakeasy'] .drink__ingredients {
     margin-top: 0.2rem;
     font-family: var(--sp-serif);
     font-style: italic;
@@ -183,7 +185,7 @@
 
   /* ---------- glass illustrations: crisp gold line work, like an engraved Deco bar card.
      One colour (gold, with the page's black for cut-outs), no paint, no tilt. */
-  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink {
+  [data-theme^='speakeasy'] .menu:has(.drink__glass) .drink {
     display: grid;
     grid-template-columns: 1fr var(--sp-glass);
     grid-template-rows: 1fr auto auto 1fr auto; /* name and ingredients centred on the glass */
@@ -191,19 +193,19 @@
     align-items: start;
     text-align: left;
   }
-  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > :not(.drink__glass) {
+  [data-theme^='speakeasy'] .menu:has(.drink__glass) .drink > :not(.drink__glass) {
     grid-column: 1;
   }
-  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > .drink__name {
+  [data-theme^='speakeasy'] .menu:has(.drink__glass) .drink > .drink__name {
     grid-row: 2;
   }
-  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > .drink__ingredients {
+  [data-theme^='speakeasy'] .menu:has(.drink__glass) .drink > .drink__ingredients {
     grid-row: 3;
   }
-  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > .drink__controls {
+  [data-theme^='speakeasy'] .menu:has(.drink__glass) .drink > .drink__controls {
     grid-row: 5;
   }
-  [data-theme='speakeasy'] .drink__glass {
+  [data-theme^='speakeasy'] .drink__glass {
     display: block;
     grid-column: 2;
     grid-row: 1 / span 4;
@@ -212,62 +214,62 @@
     height: auto;
     overflow: visible;
   }
-  [data-theme='speakeasy'] .drink__glass * {
+  [data-theme^='speakeasy'] .drink__glass * {
     filter: none; /* no watercolour or wobble: clean, ruled lines */
   }
-  [data-theme='speakeasy'] .drink__glass .glass__body,
-  [data-theme='speakeasy'] .drink__glass .garnish__pith,
-  [data-theme='speakeasy'] .drink__glass .garnish__shine,
-  [data-theme='speakeasy'] .drink__glass .glass__glint {
+  [data-theme^='speakeasy'] .drink__glass .glass__body,
+  [data-theme^='speakeasy'] .drink__glass .garnish__pith,
+  [data-theme^='speakeasy'] .drink__glass .garnish__shine,
+  [data-theme^='speakeasy'] .drink__glass .glass__glint {
     fill: none;
   }
-  [data-theme='speakeasy'] .drink__glass .glass__liquid {
+  [data-theme^='speakeasy'] .drink__glass .glass__liquid {
     fill: url(#dm-hatch);
   }
-  [data-theme='speakeasy'] .drink__glass .glass__surface {
+  [data-theme^='speakeasy'] .drink__glass .glass__surface {
     fill: var(--sp-gold);
     opacity: 1;
   }
-  [data-theme='speakeasy'] .drink__glass .glass__ink {
+  [data-theme^='speakeasy'] .drink__glass .glass__ink {
     stroke: var(--sp-gold);
     stroke-width: 1.1;
   }
-  [data-theme='speakeasy'] .drink__glass .glass__metal {
+  [data-theme^='speakeasy'] .drink__glass .glass__metal {
     fill: url(#dm-hatch);
   }
-  [data-theme='speakeasy'] .drink__glass .glass__ice,
-  [data-theme='speakeasy'] .drink__glass .glass__crushed,
-  [data-theme='speakeasy'] .drink__glass .garnish__fruit {
+  [data-theme^='speakeasy'] .drink__glass .glass__ice,
+  [data-theme^='speakeasy'] .drink__glass .glass__crushed,
+  [data-theme^='speakeasy'] .drink__glass .garnish__fruit {
     fill: var(--bg); /* cut out of the hatching */
     stroke: var(--sp-gold);
     stroke-width: 0.8;
   }
-  [data-theme='speakeasy'] .drink__glass .glass__bubbles,
-  [data-theme='speakeasy'] .drink__glass .garnish__segments,
-  [data-theme='speakeasy'] .drink__glass .garnish__leaf-line,
-  [data-theme='speakeasy'] .drink__glass .glass__pick {
+  [data-theme^='speakeasy'] .drink__glass .glass__bubbles,
+  [data-theme^='speakeasy'] .drink__glass .garnish__segments,
+  [data-theme^='speakeasy'] .drink__glass .garnish__leaf-line,
+  [data-theme^='speakeasy'] .drink__glass .glass__pick {
     stroke: var(--sp-gold);
     stroke-width: 0.6;
   }
-  [data-theme='speakeasy'] .drink__glass .glass__straw,
-  [data-theme='speakeasy'] .drink__glass .garnish__twist {
+  [data-theme^='speakeasy'] .drink__glass .glass__straw,
+  [data-theme^='speakeasy'] .drink__glass .garnish__twist {
     stroke: var(--sp-gold);
     stroke-width: 1.1;
   }
-  [data-theme='speakeasy'] .drink__glass .glass__salt {
+  [data-theme^='speakeasy'] .drink__glass .glass__salt {
     stroke: var(--ink);
     stroke-width: 1.1;
   }
-  [data-theme='speakeasy'] .drink__glass .garnish__mint {
+  [data-theme^='speakeasy'] .drink__glass .garnish__mint {
     fill: var(--bg);
     stroke: var(--sp-gold);
     stroke-width: 0.6;
   }
-  [data-theme='speakeasy'] .drink__glass .garnish__dust {
+  [data-theme^='speakeasy'] .drink__glass .garnish__dust {
     fill: var(--sp-gold);
   }
 
-  [data-theme='speakeasy'] .menu__empty {
+  [data-theme^='speakeasy'] .menu__empty {
     font-family: var(--sp-serif);
     font-style: italic;
     font-size: 1.2rem;
@@ -275,30 +277,30 @@
 
   /* ---------- small screens: a tighter frame */
   @media (max-width: 30rem) {
-    [data-theme='speakeasy'] .menu {
+    [data-theme^='speakeasy'] .menu {
       --sp-frame-cut: 20px;
       margin: 1rem 0.5rem;
       padding: calc(2.5rem + var(--sp-frame-gap)) calc(1.25rem + var(--sp-frame-gap)) calc(2rem + var(--sp-frame-gap));
     }
-    [data-theme='speakeasy'] .menu:has(.section__name) .section {
+    [data-theme^='speakeasy'] .menu:has(.section__name) .section {
       grid-template-columns: 1.75rem 1fr;
       column-gap: 1rem;
     }
-    [data-theme='speakeasy'] h2.section__name {
+    [data-theme^='speakeasy'] h2.section__name {
       font-size: 1.1rem;
     }
-    :root[data-theme='speakeasy'] {
+    :root[data-theme^='speakeasy'] {
       --sp-glass: 2.25rem;
     }
-    [data-theme='speakeasy'] .menu:has(.drink__glass) .drink {
+    [data-theme^='speakeasy'] .menu:has(.drink__glass) .drink {
       column-gap: 0.9rem;
     }
   }
 
   /* Printers drop backgrounds by default, which would leave cream text on white paper. */
   @media print {
-    [data-theme='speakeasy'] body,
-    [data-theme='speakeasy'] .menu {
+    [data-theme^='speakeasy'] body,
+    [data-theme^='speakeasy'] .menu {
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
     }

@@ -16,6 +16,7 @@ interface ThemeInfo {
 
 export const THEME_INFO: Record<ThemeId, ThemeInfo> = {
   speakeasy: { label: 'Speakeasy', load: () => import('./speakeasy') },
+  'speakeasy-light': { label: 'Speakeasy Light', load: () => import('./speakeasy-light') },
   tropical: { label: 'Tropical', load: () => import('./tropical') },
 };
 

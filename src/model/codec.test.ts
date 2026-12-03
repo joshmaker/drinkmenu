@@ -29,6 +29,7 @@ describe('menu codec', () => {
     ['full', FULL],
     ['minimal', MINIMAL],
     ['only a named section', { theme: 'speakeasy', sections: [{ drinks: [] }, { name: 'Tiki', drinks: [5] }] }],
+    ['light theme', { theme: 'speakeasy-light', sections: [{ drinks: [3] }] }],
     ['awkward text', { title: '"quotes", [brackets] & #hash?', subtitle: 'line\nbreak', theme: 'tropical', sections: [{ drinks: [1] }] }],
   ] as [string, Menu][])('round-trips: %s', async (_, menu) => {
     const encoded = await encodeMenu(menu);

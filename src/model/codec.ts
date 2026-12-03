@@ -19,6 +19,7 @@ import { DEFAULT_THEME, type DrinkId, type Menu, type Section, type ThemeId } fr
 /** Permanent wire codes. Add new themes here; never change or reuse a code. */
 const THEME_CODES: Record<ThemeId, string> = {
   speakeasy: 'sp',
+  'speakeasy-light': 'sl',
   tropical: 'tr',
 };
 const THEME_BY_CODE = new Map(Object.entries(THEME_CODES).map(([id, code]) => [code, id as ThemeId]));
