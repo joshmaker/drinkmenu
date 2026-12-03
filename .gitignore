@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+
+# Raw recipe sources and conversion scripts stay local for now.
+# Only the generated data/cocktails.json (with ids) is committed.
+data/source/

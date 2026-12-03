@@ -1,0 +1,33 @@
+/* Layer order for the whole app: themes (Phase 5) go in `theme`, editor chrome in `editor`. */
+@layer reset, base, theme, editor;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+  }
+}
+
+@layer base {
+  :root {
+    --bg: #fdfbf7;
+    --ink: #1f1d1a;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16140f;
+      --ink: #f1ece2;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+}
