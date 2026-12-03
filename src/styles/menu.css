@@ -78,3 +78,11 @@
     opacity: 0.75;
   }
 }
+
+/* Glass sketches (.drink__glass) are drawn for every drink that names its glass, but only themes
+   that want them show them. */
+@layer base {
+  .drink__glass {
+    display: none;
+  }
+}

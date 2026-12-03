@@ -25,6 +25,7 @@
   import type { Menu, Section } from '../model/menu';
   import DrinkItem, { type DrinkControls } from './DrinkItem.svelte';
   import DrinkPicker from './DrinkPicker.svelte';
+  import SketchDefs from './SketchDefs.svelte';
 
   let {
     menu = $bindable(),
@@ -161,4 +162,5 @@
   {#if editing}
     <button type="button" class="ed-button menu__add-section" onclick={onAddSection}>+ Add section</button>
   {/if}
+  <SketchDefs />
 </article>

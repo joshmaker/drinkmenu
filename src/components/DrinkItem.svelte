@@ -12,16 +12,20 @@
 
 <script lang="ts">
   import { type Drink, menuIngredients } from '../data/dataset';
+  import { glassLook } from '../data/glass';
+  import GlassSketch from './GlassSketch.svelte';
 
   let { id, drink, controls }: { id: number; drink: Drink | undefined; controls?: DrinkControls } = $props();
 
   const name = $derived(drink?.name ?? 'unavailable drink');
+  const look = $derived(drink ? glassLook(drink) : null);
 </script>
 
 <li class={['drink', !drink && 'drink--missing']} data-drink-id={id}>
   {#if drink}
     <h3 class="drink__name">{drink.name}</h3>
     <p class="drink__ingredients">{menuIngredients(drink).join(', ')}</p>
+    {#if look}<GlassSketch {look} />{/if}
   {:else}
     <!-- An id this build doesn't know: most likely a link made with newer data. -->
     <p class="drink__name">Unavailable drink</p>

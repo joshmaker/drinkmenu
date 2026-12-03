@@ -1,0 +1,36 @@
+<!--
+  SVG filters shared by every GlassSketch on the page, defined once.
+  - dm-wash: watercolour. Wobbles the edges, mottles the paint a little,
+    and darkens the rim of each wash where the pigment would pool as it dries.
+  - dm-line: a pen line drawn by hand, gently wavering.
+  Not display:none, which would switch the filters off in some browsers.
+-->
+<svg class="sketch-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="dm-wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="4" result="warp" />
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="wobbly" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="9" result="grain" />
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.2" result="grainAlpha" />
+    <feComposite in="wobbly" in2="grainAlpha" operator="in" result="grained" />
+    <feMorphology in="wobbly" operator="erode" radius="0.9" result="inner" />
+    <feComposite in="wobbly" in2="inner" operator="out" result="edge" />
+    <feColorMatrix in="edge" type="matrix" values="0.65 0 0 0 0  0 0.65 0 0 0  0 0 0.65 0 0  0 0 0 0.55 0" result="edgeDark" />
+    <feMerge>
+      <feMergeNode in="grained" />
+      <feMergeNode in="edgeDark" />
+    </feMerge>
+  </filter>
+  <filter id="dm-line" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="2" result="warp" />
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+
+<style>
+  .sketch-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>

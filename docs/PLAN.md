@@ -42,7 +42,7 @@ As of 2026-12-03, `data/cocktails.json` has:
 
 No CSS framework for the menu itself. Themes change typography, ornaments, borders and spacing, not just colours, and utility frameworks would push styling into the markup.
 
-- **Fixed menu markup** with semantic class names that never change: `.menu`, `.menu__title`, `.menu__subtitle`, `.section`, `.section__name`, `.drink`, `.drink__name`, `.drink__ingredients`. Themes only restyle them (CSS Zen Garden approach).
+- **Fixed menu markup** with semantic class names that never change: `.menu`, `.menu__title`, `.menu__subtitle`, `.section`, `.section__name`, `.drink`, `.drink__name`, `.drink__ingredients`, and `.drink__glass` (an SVG sketch of the drink's glass, with `data-glass` and `data-tint`; hidden unless a theme shows it). Themes only restyle them (CSS Zen Garden approach).
 - **One CSS file per theme**, scoped by `<html data-theme="…">`. Each sets variables (`--bg`, `--ink`, `--accent`, `--font-display`, …) and may override layout.
 - **Cascade layers:** `@layer reset, base, theme, editor;`
 - **Fonts:** self-hosted via **Fontsource** (npm), loaded only when the theme is active. No third-party requests.

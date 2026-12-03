@@ -1,7 +1,8 @@
 /*
  * Tropical: a mid-century tiki bar menu. Cream paper and brown-black ink on a jungle-green page,
- * a hand-lettered title, bold capitals between carved bands for section names, period serif listings, a hibiscus-red accent and grey palm-frond
- * sketches in the corners. Drinks flow into two columns on wider screens.
+ * a hand-lettered title, bold capitals between carved bands for section names, period serif
+ * listings, a hibiscus-red accent, and a watercolour sketch of each drink's glass beside it.
+ * Drinks flow into two columns on wider screens.
  *
  * Scoped to <html data-theme="tropical"> in the `theme` layer, so it restyles the menu's fixed
  * class names but never the editor's controls.
@@ -18,8 +19,6 @@
     --tr-display: 'Kavoon', 'Lilita One', fantasy;
     --tr-heading: 'League Spartan', 'Futura', 'Century Gothic', sans-serif;
     --tr-serif: 'Old Standard TT', 'Century Schoolbook', Georgia, serif;
-    --tr-frond-size: clamp(4.5rem, 16vw, 9rem);
-    --tr-frond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none' stroke='%237d7566' stroke-width='2.2' stroke-linecap='round'><path d='M18 228Q60 110 228 46M46 173Q85 184 119 165M46 173Q23 140 49 117M57 159Q93 172 127 157M57 159Q37 127 64 106M68 146Q101 160 135 148M68 146Q51 114 79 97M81 133Q111 148 144 139M81 133Q67 102 95 88M94 121Q122 137 153 130M94 121Q83 92 111 80M109 109Q133 125 163 121M109 109Q101 82 127 72M125 98Q146 114 174 111M125 98Q119 72 143 65M142 87Q160 102 186 101M142 87Q137 64 160 58M160 77Q176 91 198 91M160 77Q157 56 178 52M179 67Q192 79 212 80M179 67Q178 49 195 47M200 57Q209 68 225 69M200 57Q199 44 213 42'/></svg>");
     /* A dark band carved with tapa-style motifs (bars, X, square spiral, zigzag, diamond); the
        motifs are cut out, so the paper shows through. Drawn for this site. */
     --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><path d='M16 4L26 16M26 4L16 16' fill='none' stroke='black' stroke-width='2'/><path d='M31 16V4H43V14H34V7H40V11H37' fill='none' stroke='black' stroke-width='1.6'/><path d='M47 14L50.5 6L54 14L57.5 6L61 14' fill='none' stroke='black' stroke-width='1.8'/><path d='M71 3.5L77.5 10L71 16.5L64.5 10Z' fill='none' stroke='black' stroke-width='1.6'/><circle cx='71' cy='10' r='1.7'/></g></mask><rect width='80' height='20' fill='%232b2118' mask='url(%23m)'/></svg>");
@@ -33,14 +32,11 @@
     font-family: var(--tr-serif);
   }
 
-  /* ---------- the paper card, with palm fronds sketched in two corners */
+  /* ---------- the paper card */
   [data-theme='tropical'] .menu {
-    position: relative;
-    isolation: isolate;
     max-width: 52rem;
     margin: 2.5rem auto;
-    /* Extra room at the bottom so the corner frond sits in clear space, not behind a drink. */
-    padding: 3.5rem 3.5rem calc(var(--tr-frond-size) + 1rem);
+    padding: 3.5rem 3.5rem 3rem;
     color: var(--ink);
     background:
       radial-gradient(ellipse at center, transparent 55%, var(--tr-paper-edge) 130%),
@@ -50,27 +46,6 @@
       0 1px 2px rgb(0 0 0 / 0.25),
       0 18px 40px rgb(0 0 0 / 0.35);
   }
-  [data-theme='tropical'] .menu::before,
-  [data-theme='tropical'] .menu::after {
-    content: '';
-    position: absolute;
-    z-index: -1; /* behind the text, above the paper (the card is its own stacking context) */
-    width: var(--tr-frond-size);
-    aspect-ratio: 1;
-    background: var(--tr-frond) center / contain no-repeat;
-    opacity: 0.55;
-    pointer-events: none;
-  }
-  [data-theme='tropical'] .menu::before {
-    top: 0.75rem;
-    right: 0.75rem;
-  }
-  [data-theme='tropical'] .menu::after {
-    bottom: 0.75rem;
-    left: 0.75rem;
-    scale: -1 -1;
-  }
-
   /* ---------- header */
   [data-theme='tropical'] .menu__header {
     margin-bottom: 2.75rem;
@@ -156,6 +131,39 @@
     line-height: 1.4;
     opacity: 0.85;
   }
+
+  /* A watercolour sketch of the glass beside each drink that names one, to the right of the text. */
+  [data-theme='tropical'] .drink:has(> .drink__glass) {
+    display: grid;
+    grid-template-columns: 1fr 3.25rem;
+    grid-template-rows: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: start;
+  }
+  [data-theme='tropical'] .drink:has(> .drink__glass) > :not(.drink__glass) {
+    grid-column: 1;
+  }
+  [data-theme='tropical'] .drink:has(> .drink__glass) > .drink__controls {
+    grid-column: 1 / -1;
+  }
+  [data-theme='tropical'] .drink__glass {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  [data-theme='tropical'] .drink__glass[data-tint='red'] { --liquid: #c8432f; }
+  [data-theme='tropical'] .drink__glass[data-tint='amber'] { --liquid: #b9752b; }
+  [data-theme='tropical'] .drink__glass[data-tint='gold'] { --liquid: #e6b43c; }
+  [data-theme='tropical'] .drink__glass[data-tint='green'] { --liquid: #7ea545; }
+  [data-theme='tropical'] .drink__glass[data-tint='cream'] { --liquid: #e4d3ad; }
+  [data-theme='tropical'] .drink__glass[data-tint='brown'] { --liquid: #6e4124; }
+  [data-theme='tropical'] .drink__glass[data-tint='blue'] { --liquid: #4189b8; }
+  [data-theme='tropical'] .drink__glass[data-tint='pale'] { --liquid: #e8dea4; }
+
   [data-theme='tropical'] .menu__empty {
     font-style: italic;
   }
@@ -176,11 +184,7 @@
   @media (max-width: 30rem) {
     [data-theme='tropical'] .menu {
       margin: 1rem 0.5rem;
-      padding: 2.75rem 1.5rem calc(var(--tr-frond-size) + 0.5rem);
-    }
-    /* The title fills the width here, so start it below the top frond. */
-    [data-theme='tropical'] .menu__header {
-      padding-top: calc(var(--tr-frond-size) * 0.55);
+      padding: 2.75rem 1.5rem 2.5rem;
     }
     [data-theme='tropical'] .section__name {
       font-size: 1.3rem;
