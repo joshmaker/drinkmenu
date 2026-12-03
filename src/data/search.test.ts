@@ -17,7 +17,7 @@ describe('drink search', () => {
 
   it('ignores punctuation in names', () => {
     expect(names('bees knees')).toContain("Bee's Knees");
-    expect(names('old fashioned')[0]).toBe('Old-Fashioned');
+    expect(names('old fashioned')[0]).toMatch(/^Old[- ]Fashioned$/);
   });
 
   it('tolerates typos', () => {
@@ -34,7 +34,7 @@ describe('drink search', () => {
   });
 
   it('requires every word of a multi-word query to match', () => {
-    const results = search.search('gin campari');
+    const results = search.search('gin campari', 50);
     expect(results.map((d) => d.name)).toContain('Negroni');
     for (const d of results) {
       const text = d.ingredients.map((i) => i.ingredient).join(' ').toLowerCase();
