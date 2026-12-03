@@ -7,7 +7,10 @@ export type ThemeId = (typeof THEMES)[number];
 export const DEFAULT_THEME: ThemeId = 'speakeasy';
 
 export interface Section {
-  /** Undefined only for the default (unnamed) section at the top of the menu. */
+  /**
+   * Undefined for the default section at the top of the menu (sections[0]). Every other section
+   * has a name, though it may be '' while someone is still typing it.
+   */
   name?: string;
   drinks: DrinkId[];
 }

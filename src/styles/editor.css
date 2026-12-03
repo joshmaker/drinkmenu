@@ -60,28 +60,94 @@
     margin-top: 0.5rem;
   }
 
-  /* ---------- remove buttons on drinks */
-  .menu--editing .drink {
-    position: relative;
-    padding: 0 2.25rem;
-  }
-  .drink__remove {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 1.75rem;
-    height: 1.75rem;
-    border: 1px solid var(--ed-line);
-    border-radius: 50%;
+  /* ---------- small buttons and selects used across the editor */
+  .ed-icon,
+  .ed-button,
+  .ed-select {
+    font: 0.875rem/1 var(--ed-font);
+    color: var(--ed-ink);
     background: var(--ed-bg);
-    color: var(--ed-muted);
-    font: 1.1rem/1 var(--ed-font);
+    border: 1px solid var(--ed-line);
     cursor: pointer;
   }
-  .drink__remove:hover,
-  .drink__remove:focus-visible {
+  .ed-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 1rem;
+  }
+  .ed-button {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+  }
+  .ed-select {
+    height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    max-width: 11rem;
+  }
+  .ed-icon:hover:not(:disabled),
+  .ed-button:hover,
+  .ed-select:hover {
+    background: var(--ed-hover);
+  }
+  .ed-icon:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .ed-icon--danger:hover:not(:disabled),
+  .ed-button--danger:hover {
     color: #c62828;
     border-color: currentColor;
+  }
+  .ed-icon:focus-visible,
+  .ed-button:focus-visible,
+  .ed-select:focus-visible {
+    outline: 2px solid var(--ed-accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- per-drink controls */
+  .drink__controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+  }
+  .menu--editing .drink {
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--ed-line);
+  }
+
+  /* ---------- sections */
+  .menu--editing .section {
+    padding: 1rem;
+    border: 1px solid var(--ed-line);
+    border-radius: 12px;
+  }
+  .menu--editing .section + .section {
+    margin-top: 1.5rem;
+  }
+  .section__edit {
+    margin-bottom: 1rem;
+  }
+  .section__controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+  }
+  .section__hint {
+    margin: 0 0 1rem;
+    font: 0.8125rem var(--ed-font);
+    color: var(--ed-muted);
+    text-align: center;
+  }
+  .menu__add-section {
+    display: block;
+    margin: 1.5rem auto 0;
   }
 
   /* ---------- drink search */
@@ -211,7 +277,10 @@
 
   @media print {
     .toolbar,
-    .drink__remove,
+    .drink__controls,
+    .section__controls,
+    .section__hint,
+    .menu__add-section,
     .picker {
       display: none;
     }

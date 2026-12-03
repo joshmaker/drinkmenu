@@ -1,23 +1,54 @@
+<script lang="ts" module>
+  /** Editing controls for one drink; absent in read mode. Missing up/down means "can't move that way". */
+  export interface DrinkControls {
+    remove: () => void;
+    up?: () => void;
+    down?: () => void;
+    /** Other sections this drink could move to. */
+    targets: { index: number; label: string }[];
+    moveTo: (section: number) => void;
+  }
+</script>
+
 <script lang="ts">
   import { type Drink, menuIngredients } from '../data/dataset';
 
-  let { id, drink, onremove }: { id: number; drink: Drink | undefined; onremove?: () => void } = $props();
+  let { id, drink, controls }: { id: number; drink: Drink | undefined; controls?: DrinkControls } = $props();
+
+  const name = $derived(drink?.name ?? 'unavailable drink');
 </script>
 
-{#if drink}
-  <li class="drink">
+<li class={['drink', !drink && 'drink--missing']} data-drink-id={id}>
+  {#if drink}
     <h3 class="drink__name">{drink.name}</h3>
     <p class="drink__ingredients">{menuIngredients(drink).join(', ')}</p>
-    {#if onremove}
-      <button type="button" class="drink__remove" aria-label="Remove {drink.name}" title="Remove" onclick={onremove}>×</button>
-    {/if}
-  </li>
-{:else}
-  <!-- An id this build doesn't know: most likely a link made with newer data. -->
-  <li class="drink drink--missing" data-drink-id={id}>
+  {:else}
+    <!-- An id this build doesn't know: most likely a link made with newer data. -->
     <p class="drink__name">Unavailable drink</p>
-    {#if onremove}
-      <button type="button" class="drink__remove" aria-label="Remove unavailable drink" title="Remove" onclick={onremove}>×</button>
-    {/if}
-  </li>
-{/if}
+  {/if}
+
+  {#if controls}
+    <div class="drink__controls" role="group" aria-label="Arrange {name}">
+      <button type="button" class="ed-icon" data-control="up" aria-label="Move {name} up" title="Move up" disabled={!controls.up} onclick={controls.up}>↑</button>
+      <button type="button" class="ed-icon" data-control="down" aria-label="Move {name} down" title="Move down" disabled={!controls.down} onclick={controls.down}>↓</button>
+      {#if controls.targets.length}
+        <select
+          class="ed-select"
+          data-control="move"
+          aria-label="Move {name} to section"
+          onchange={(e) => {
+            const value = e.currentTarget.value;
+            e.currentTarget.value = '';
+            if (value) controls.moveTo(Number(value));
+          }}
+        >
+          <option value="">Move to…</option>
+          {#each controls.targets as t (t.index)}
+            <option value={t.index}>{t.label}</option>
+          {/each}
+        </select>
+      {/if}
+      <button type="button" class="ed-icon ed-icon--danger" data-control="remove" aria-label="Remove {name}" title="Remove" onclick={controls.remove}>×</button>
+    </div>
+  {/if}
+</li>
