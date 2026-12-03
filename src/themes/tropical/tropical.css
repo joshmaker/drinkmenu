@@ -17,7 +17,7 @@
     --tr-ink-soft: #5b4636; /* ingredients: the same ink, thinned */
     --tr-paper: #f5eedd;
     --tr-paper-edge: #e4d7bb;
-    --tr-red: #b4412c;
+    --tr-red: #a84b35; /* a red faded by years of sun */
     --tr-display: 'Kavoon', 'Lilita One', fantasy;
     --tr-heading: 'League Spartan', 'Futura', 'Century Gothic', sans-serif;
     --tr-serif: 'Old Standard TT', 'Century Schoolbook', Georgia, serif;
@@ -29,14 +29,24 @@
 
     /* A warm-brown band carved with tapa-style motifs (bars, X, square spiral, zigzag, diamond);
        the motifs are cut out, so the paper shows through. One tile is 4 × its height. */
-    --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><path d='M16 4L26 16M26 4L16 16' fill='none' stroke='black' stroke-width='2'/><path d='M31 16V4H43V14H34V7H40V11H37' fill='none' stroke='black' stroke-width='1.6'/><path d='M47 14L50.5 6L54 14L57.5 6L61 14' fill='none' stroke='black' stroke-width='1.8'/><path d='M71 3.5L77.5 10L71 16.5L64.5 10Z' fill='none' stroke='black' stroke-width='1.6'/><circle cx='71' cy='10' r='1.7'/></g></mask><rect width='80' height='20' fill='%235e4130' mask='url(%23m)'/></svg>");
-    /* The band's diamond motif on its own, in red, for the ornaments. */
-    --tr-diamond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1.5L14.5 8L8 14.5L1.5 8Z' fill='none' stroke='%23b4412c' stroke-width='1.6'/><circle cx='8' cy='8' r='1.9' fill='%23b4412c'/></svg>");
+    --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><path d='M16 4L26 16M26 4L16 16' fill='none' stroke='black' stroke-width='2'/><path d='M31 16V4H43V14H34V7H40V11H37' fill='none' stroke='black' stroke-width='1.6'/><path d='M47 14L50.5 6L54 14L57.5 6L61 14' fill='none' stroke='black' stroke-width='1.8'/><path d='M71 3.5L77.5 10L71 16.5L64.5 10Z' fill='none' stroke='black' stroke-width='1.6'/><circle cx='71' cy='10' r='1.7'/></g></mask><rect width='80' height='20' fill='%23664a39' mask='url(%23m)'/></svg>");
+    /* The band's diamond motif on its own, in red, for the ornaments: drawn freehand, a touch lopsided. */
+    --tr-diamond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8.2 1.5Q11.3 4.6 14.5 7.9Q11.2 11.1 7.9 14.6Q4.9 11.4 1.6 8.2Q4.8 4.9 8.2 1.5Z' fill='none' stroke='%23a84b35' stroke-width='1.6' stroke-linejoin='round'/><circle cx='8.1' cy='8.1' r='1.85' fill='%23a84b35'/></svg>");
+    /* A pen rule either side of it, wavering a little; stretched to fit. */
+    --tr-rule-l: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 4' preserveAspectRatio='none'><path d='M0 2.3C18 1.6 30 2.9 52 2.1S84 1.6 100 2.2' fill='none' stroke='%23a84b35' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>");
+    --tr-rule-r: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 4' preserveAspectRatio='none'><path d='M0 2.1C14 2.6 36 1.5 55 2.2S82 2.8 100 1.8' fill='none' stroke='%23a84b35' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>");
     /* The same motifs, printed faintly on the green page, with a zigzag row between. */
     --tr-tapa: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40' fill='none' stroke='%231c3526' stroke-width='1.6'><g fill='%231c3526' stroke='none'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><circle cx='71' cy='10' r='1.7'/></g><path d='M16 4L26 16M26 4L16 16M31 16V4H43V14H34V7H40V11H37M47 14L50.5 6L54 14L57.5 6L61 14M71 3.5L77.5 10L71 16.5L64.5 10Z'/><path d='M0 21.5H80M0 38.5H80' stroke-width='1'/><path d='M0 34L5 26L10 34L15 26L20 34L25 26L30 34L35 26L40 34L45 26L50 34L55 26L60 34L65 26L70 34L75 26L80 34'/></svg>");
     /* Paper: a fine grain, and a broad mottle like the uneven tone of old card stock. */
     --tr-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.1 0'/></filter><rect width='240' height='240' filter='url(%23g)'/></svg>");
     --tr-mottle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.24  0 0 0 0.22 -0.07'/></filter><rect width='600' height='600' filter='url(%23m)'/></svg>");
+    /* Fold creases. A one-column card is long, so it's folded in four, top to bottom. */
+    --tr-creases:
+      linear-gradient(180deg, transparent calc(25% - 12px), rgb(120 85 40 / 0.07) calc(25% - 2px), rgb(255 250 235 / 0.28) calc(25% - 0.5px), rgb(120 85 40 / 0.1) calc(25% + 1.5px), transparent calc(25% + 16px)),
+      linear-gradient(180deg, transparent calc(50% - 12px), rgb(120 85 40 / 0.07) calc(50% - 2px), rgb(255 250 235 / 0.28) calc(50% - 0.5px), rgb(120 85 40 / 0.1) calc(50% + 1.5px), transparent calc(50% + 16px)),
+      linear-gradient(180deg, transparent calc(75% - 12px), rgb(120 85 40 / 0.07) calc(75% - 2px), rgb(255 250 235 / 0.28) calc(75% - 0.5px), rgb(120 85 40 / 0.1) calc(75% + 1.5px), transparent calc(75% + 16px));
+    /* Foxing: scattered rust-brown spots, from noise cut off at a high threshold. */
+    --tr-foxing: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.11' numOctaves='2' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.3  0 0 0 0 0.12  24 0 0 0 -17.6'/><feComponentTransfer><feFuncA type='linear' slope='0.16'/></feComponentTransfer></filter><rect width='520' height='520' filter='url(%23f)'/></svg>");
   }
 
   [data-theme='tropical'] body {
@@ -47,21 +57,88 @@
     font-family: var(--tr-serif);
   }
 
-  /* ---------- the paper card */
+  /* ---------- the paper card
+     The card itself only lays out and casts the shadow; the paper is drawn on ::before, whose
+     edges are cut ragged like worn card stock. drop-shadow follows that ragged outline, where
+     box-shadow would stay square. */
   [data-theme='tropical'] .menu {
+    position: relative;
+    isolation: isolate;
     max-width: 54rem;
     margin: 2.5rem auto;
     padding: 3.5rem 3.5rem 2.75rem;
     color: var(--ink);
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3)) drop-shadow(0 16px 22px rgb(0 0 0 / 0.33));
+  }
+  [data-theme='tropical'] .menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Old paper, top to bottom: grain; foxing spots; a broad mottle; a faint ring where a glass
+       once stood; a soft fold or three (see --tr-creases); edges toasted darker and yellower than the
+       centre; and the paper itself. */
     background:
       var(--tr-grain),
+      var(--tr-foxing) 0 0 / 520px 520px,
       var(--tr-mottle),
-      radial-gradient(ellipse at center, transparent 55%, var(--tr-paper-edge) 130%),
+      radial-gradient(circle at 91% 5.5%, transparent 0 2.55rem, rgb(140 92 38 / 0.07) 2.65rem, rgb(140 92 38 / 0.16) 2.78rem, rgb(140 92 38 / 0.05) 2.9rem, transparent 3.05rem),
+      var(--tr-creases),
+      radial-gradient(ellipse at center, transparent 45%, rgb(214 182 120 / 0.35) 85%, rgb(176 128 62 / 0.55) 125%),
       var(--tr-paper);
-    border-radius: 3px;
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.25),
-      0 18px 40px rgb(0 0 0 / 0.35);
+    box-shadow: inset 0 0 26px rgb(168 118 52 / 0.3);
+    clip-path: polygon(
+        0.5px 9.0px, 1.4px 4.6px, 5.0px 2.1px, 9.0px 0.1px,
+        2.94% 1.9px, 5.88% 1.4px, 8.82% 0.5px, 11.76% 1.8px,
+        14.71% 0.4px, 17.65% 1.6px, 20.59% 0.5px, 23.53% 0.6px,
+        26.47% 1.5px, 29.41% 2.7px, 32.35% 0.7px, 35.29% 0.9px,
+        38.24% 2.1px, 41.18% 3.0px, 44.12% 2.0px, 47.06% 1.5px,
+        50.0% 3.1px, 52.94% 0.4px, 55.88% 2.8px, 58.82% 1.1px,
+        61.76% 0.7px, 64.71% 0.6px, 67.65% 1.2px, 70.59% 2.7px,
+        73.53% 0.8px, 76.47% 2.0px, 79.41% 2.2px, 82.35% 1.4px,
+        85.29% 1.9px, 88.24% 0.5px, 91.18% 0.5px, 94.12% 0.9px,
+        97.06% 2.3px, calc(100% - 9.0px) 0.6px, calc(100% - 4.7px) 1.6px, calc(100% - 2.0px) 4.9px,
+        calc(100% - 0.7px) 9.0px, calc(100% - 1.2px) 1.67%, calc(100% - 2.6px) 3.33%, calc(100% - 2.3px) 5.0%,
+        calc(100% - 1.0px) 6.67%, calc(100% - 2.0px) 8.33%, calc(100% - 1.8px) 10.0%, calc(100% - 2.8px) 11.67%,
+        calc(100% - 2.4px) 13.33%, calc(100% - 1.1px) 15.0%, calc(100% - 3.1px) 16.67%, calc(100% - 0.6px) 18.33%,
+        calc(100% - 1.5px) 20.0%, calc(100% - 2.5px) 21.67%, calc(100% - 0.7px) 23.33%, calc(100% - 1.7px) 25.0%,
+        calc(100% - 0.4px) 26.67%, calc(100% - 2.2px) 28.33%, calc(100% - 2.5px) 30.0%, calc(100% - 2.0px) 31.67%,
+        calc(100% - 2.8px) 33.33%, calc(100% - 1.2px) 35.0%, calc(100% - 2.3px) 36.67%, calc(100% - 2.0px) 38.33%,
+        calc(100% - 2.0px) 40.0%, calc(100% - 1.6px) 41.67%, calc(100% - 2.7px) 43.33%, calc(100% - 3.0px) 45.0%,
+        calc(100% - 1.7px) 46.67%, calc(100% - 2.2px) 48.33%, calc(100% - 0.5px) 50.0%, calc(100% - 2.3px) 51.67%,
+        calc(100% - 2.2px) 53.33%, calc(100% - 3.2px) 55.0%, calc(100% - 2.7px) 56.67%, calc(100% - 1.1px) 58.33%,
+        calc(100% - 1.4px) 60.0%, calc(100% - 2.2px) 61.67%, calc(100% - 0.4px) 63.33%, calc(100% - 1.6px) 65.0%,
+        calc(100% - 0.8px) 66.67%, calc(100% - 0.6px) 68.33%, calc(100% - 0.5px) 70.0%, calc(100% - 2.5px) 71.67%,
+        calc(100% - 0.7px) 73.33%, calc(100% - 1.0px) 75.0%, calc(100% - 1.4px) 76.67%, calc(100% - 2.8px) 78.33%,
+        calc(100% - 0.5px) 80.0%, calc(100% - 1.6px) 81.67%, calc(100% - 1.9px) 83.33%, calc(100% - 2.9px) 85.0%,
+        calc(100% - 2.7px) 86.67%, calc(100% - 2.8px) 88.33%, calc(100% - 1.1px) 90.0%, calc(100% - 1.5px) 91.67%,
+        calc(100% - 1.3px) 93.33%, calc(100% - 2.9px) 95.0%, calc(100% - 3.1px) 96.67%, calc(100% - 0.7px) 98.33%,
+        calc(100% - 0.3px) calc(100% - 9.0px), calc(100% - 1.5px) calc(100% - 4.7px), calc(100% - 4.7px) calc(100% - 1.6px), calc(100% - 9.0px) calc(100% - 0.7px),
+        97.06% calc(100% - 2.0px), 94.12% calc(100% - 1.1px), 91.18% calc(100% - 0.3px), 88.24% calc(100% - 1.5px),
+        85.29% calc(100% - 1.4px), 82.35% calc(100% - 1.9px), 79.41% calc(100% - 3.1px), 76.47% calc(100% - 2.3px),
+        73.53% calc(100% - 1.8px), 70.59% calc(100% - 2.1px), 67.65% calc(100% - 2.3px), 64.71% calc(100% - 0.5px),
+        61.76% calc(100% - 2.9px), 58.82% calc(100% - 2.6px), 55.88% calc(100% - 2.8px), 52.94% calc(100% - 2.6px),
+        50.0% calc(100% - 1.4px), 47.06% calc(100% - 1.5px), 44.12% calc(100% - 0.6px), 41.18% calc(100% - 2.1px),
+        38.24% calc(100% - 0.5px), 35.29% calc(100% - 0.5px), 32.35% calc(100% - 0.9px), 29.41% calc(100% - 0.8px),
+        26.47% calc(100% - 1.3px), 23.53% calc(100% - 0.5px), 20.59% calc(100% - 0.3px), 17.65% calc(100% - 0.7px),
+        14.71% calc(100% - 0.6px), 11.76% calc(100% - 1.4px), 8.82% calc(100% - 0.4px), 5.88% calc(100% - 2.8px),
+        2.94% calc(100% - 2.1px), 9.0px calc(100% - 0.2px), 4.7px calc(100% - 1.6px), 1.6px calc(100% - 4.8px),
+        0.5px calc(100% - 9.0px), 0.7px 98.33%, 2.8px 96.67%, 3.2px 95.0%,
+        1.7px 93.33%, 1.7px 91.67%, 0.5px 90.0%, 0.6px 88.33%,
+        1.3px 86.67%, 1.1px 85.0%, 2.7px 83.33%, 0.8px 81.67%,
+        0.4px 80.0%, 3.1px 78.33%, 1.8px 76.67%, 0.7px 75.0%,
+        1.9px 73.33%, 0.4px 71.67%, 1.8px 70.0%, 3.1px 68.33%,
+        2.8px 66.67%, 2.3px 65.0%, 1.1px 63.33%, 1.4px 61.67%,
+        0.8px 60.0%, 2.5px 58.33%, 1.8px 56.67%, 2.6px 55.0%,
+        1.3px 53.33%, 0.9px 51.67%, 2.7px 50.0%, 3.2px 48.33%,
+        2.8px 46.67%, 2.6px 45.0%, 2.7px 43.33%, 2.4px 41.67%,
+        1.0px 40.0%, 1.8px 38.33%, 1.3px 36.67%, 0.4px 35.0%,
+        0.4px 33.33%, 1.1px 31.67%, 1.1px 30.0%, 2.3px 28.33%,
+        3.1px 26.67%, 1.6px 25.0%, 3.0px 23.33%, 3.2px 21.67%,
+        3.1px 20.0%, 1.4px 18.33%, 0.9px 16.67%, 1.0px 15.0%,
+        0.9px 13.33%, 0.9px 11.67%, 2.1px 10.0%, 2.9px 8.33%,
+        2.7px 6.67%, 1.7px 5.0%, 2.2px 3.33%, 2.6px 1.67%
+      );
   }
 
   /* A red diamond between two short rules: under the title, and again to close the card. */
@@ -74,8 +151,8 @@
     margin: 1.4rem auto 0;
     background:
       var(--tr-diamond) center / 1rem 1rem no-repeat,
-      linear-gradient(var(--tr-red), var(--tr-red)) left center / calc(50% - 1.1rem) 1.5px no-repeat,
-      linear-gradient(var(--tr-red), var(--tr-red)) right center / calc(50% - 1.1rem) 1.5px no-repeat;
+      var(--tr-rule-l) left center / calc(50% - 1.1rem) 4px no-repeat,
+      var(--tr-rule-r) right center / calc(50% - 1.1rem) 4px no-repeat;
   }
   [data-theme='tropical'] .menu::after {
     width: 7rem;
@@ -133,6 +210,7 @@
     /* `round` fits a whole number of tiles, so no motif is ever cut off at either end. */
     background: var(--tr-band) left center / auto 100%;
     background-repeat: round no-repeat;
+    filter: url(#dm-ink); /* carved by hand: the motifs waver a little */
   }
 
   /* ---------- drinks: a watercolour glass, then the name in bold capitals over the ingredients */
@@ -191,6 +269,8 @@
     /* Each sketch leans a little, as if pasted onto the card by hand. Pivots near the foot. */
     rotate: var(--sketch-tilt, 0deg);
     transform-origin: 50% 85%;
+    /* Watercolours that have faded and yellowed with the paper. */
+    filter: saturate(0.8) sepia(0.1);
   }
   [data-theme='tropical'] .drink__glass[data-tint='red'] { --liquid: #c8432f; }
   [data-theme='tropical'] .drink__glass[data-tint='amber'] { --liquid: #b9752b; }
@@ -208,6 +288,10 @@
 
   /* Two drinks to a row when there's room, so neighbours line up across the card. */
   @media (min-width: 46rem) {
+    /* A two-column card is folded once, down the middle, in the gap between the columns. */
+    :root[data-theme='tropical'] {
+      --tr-creases: linear-gradient(90deg, transparent calc(50% - 12px), rgb(120 85 40 / 0.07) calc(50% - 2px), rgb(255 250 235 / 0.28) calc(50% - 0.5px), rgb(120 85 40 / 0.1) calc(50% + 1.5px), transparent calc(50% + 16px));
+    }
     [data-theme='tropical'] .section__drinks {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 3.5rem;
@@ -242,7 +326,7 @@
       background: none;
     }
     [data-theme='tropical'] .menu {
-      box-shadow: none;
+      filter: none;
       margin: 0 auto;
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
