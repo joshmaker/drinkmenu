@@ -1,7 +1,7 @@
 /*
  * Tropical: a mid-century tiki bar menu. Cream paper and brown-black ink on a jungle-green page,
  * a hand-lettered title, bold capitals between carved bands for section names, period serif
- * listings, a hibiscus-red accent, and a watercolour sketch of each drink's glass beside it.
+ * listings, a hibiscus-red accent, and a watercolour sketch of each drink's glass to its left.
  * Drinks flow into two columns on wider screens.
  *
  * Scoped to <html data-theme="tropical"> in the `theme` layer, so it restyles the menu's fixed
@@ -132,23 +132,21 @@
     opacity: 0.85;
   }
 
-  /* A watercolour sketch of the glass beside each drink that names one, to the right of the text. */
-  [data-theme='tropical'] .drink:has(> .drink__glass) {
+  /* A watercolour sketch of the glass to the left of each drink that names one. Once any drink
+     has a sketch, every drink gets the sketch column, so the names all line up. */
+  [data-theme='tropical'] .menu:has(.drink__glass) .drink {
     display: grid;
-    grid-template-columns: 1fr 3.25rem;
+    grid-template-columns: 3.25rem 1fr;
     grid-template-rows: auto 1fr;
-    column-gap: 0.75rem;
+    column-gap: 1rem;
     align-items: start;
   }
-  [data-theme='tropical'] .drink:has(> .drink__glass) > :not(.drink__glass) {
-    grid-column: 1;
-  }
-  [data-theme='tropical'] .drink:has(> .drink__glass) > .drink__controls {
-    grid-column: 1 / -1;
+  [data-theme='tropical'] .menu:has(.drink__glass) .drink > :not(.drink__glass) {
+    grid-column: 2;
   }
   [data-theme='tropical'] .drink__glass {
     display: block;
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1 / span 2;
     align-self: center;
     width: 100%;
