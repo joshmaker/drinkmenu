@@ -162,21 +162,35 @@
   [data-theme='tropical'] .menu:has(.drink__glass) .drink {
     display: grid;
     grid-template-columns: var(--tr-glass) 1fr;
-    grid-template-rows: auto 1fr;
+    /* The name and ingredients sit in the middle rows, centred against the sketch, which spans
+       the spare rows above and below; editing controls go underneath. */
+    grid-template-rows: 1fr auto auto 1fr auto;
     column-gap: 1.1rem;
     align-items: start;
   }
   [data-theme='tropical'] .menu:has(.drink__glass) .drink > :not(.drink__glass) {
     grid-column: 2;
   }
+  [data-theme='tropical'] .menu:has(.drink__glass) .drink > .drink__name {
+    grid-row: 2;
+  }
+  [data-theme='tropical'] .menu:has(.drink__glass) .drink > .drink__ingredients {
+    grid-row: 3;
+  }
+  [data-theme='tropical'] .menu:has(.drink__glass) .drink > .drink__controls {
+    grid-row: 5;
+  }
   [data-theme='tropical'] .drink__glass {
     display: block;
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 4;
     align-self: center;
     width: 100%;
     height: auto;
     overflow: visible;
+    /* Each sketch leans a little, as if pasted onto the card by hand. Pivots near the foot. */
+    rotate: var(--sketch-tilt, 0deg);
+    transform-origin: 50% 85%;
   }
   [data-theme='tropical'] .drink__glass[data-tint='red'] { --liquid: #c8432f; }
   [data-theme='tropical'] .drink__glass[data-tint='amber'] { --liquid: #b9752b; }

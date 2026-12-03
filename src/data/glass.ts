@@ -145,9 +145,22 @@ export interface GlassLook {
   glass: GlassKind;
   tint: Tint;
   garnishes: Garnish[];
+  /** Degrees to tilt the sketch, for themes that want a hand-placed look. */
+  tilt: number;
+}
+
+const TILTS = [-3, -2, 2, 3] as const;
+
+/**
+ * A small tilt that looks random but is fixed for each drink, so a menu looks the same on every
+ * visit and the sketches don't jump about while it's being edited.
+ */
+export function sketchTilt(id: number): number {
+  const hash = Math.imul(id, 0x9e3779b1) >>> 0;
+  return TILTS[(hash >>> 16) % TILTS.length] ?? 0;
 }
 
 /** Everything needed to sketch a drink. */
 export function glassLook(drink: Drink): GlassLook {
-  return { glass: glassKind(drink), tint: drinkTint(drink), garnishes: drinkGarnishes(drink) };
+  return { glass: glassKind(drink), tint: drinkTint(drink), garnishes: drinkGarnishes(drink), tilt: sketchTilt(drink.id) };
 }

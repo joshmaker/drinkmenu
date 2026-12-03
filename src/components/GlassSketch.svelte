@@ -4,7 +4,7 @@
   unless a theme shows `.drink__glass`. The paint and pen effects are the shared SVG filters in
   SketchDefs.svelte.
 
-  Drawn on a 60 × 90 grid with the table at y = 86.
+  Drawn on a 60 × 90 grid with the table at y = 86, then cropped at the top to what's drawn.
 -->
 <script lang="ts" module>
   import type { Citrus, GlassKind, GlassLook } from '../data/glass';
@@ -87,9 +87,26 @@
   // Cherries and olives sit on a pick in stemmed glasses, or float on top in the others.
   const pick = $derived(stemmed && (has('cherry') || has('olive')));
   const fruitAt = $derived<[number, number]>(pick ? [35, top + 2] : [26, top - 1.5]);
+
+  // Crop the picture to what's drawn, so a short glass isn't sitting under empty sky and the
+  // sketch's box centres on the drawing. All glasses keep the same scale (the width is fixed).
+  const reach = $derived(
+    Math.max(
+      2,
+      spec.straw ? 17 : 0,
+      has('pineapple') ? 21 : 0,
+      has('mint') ? 20 : 0,
+      spec.metal ? 15 : 0,
+      pick ? 13 : 0,
+      has('cherry') && !pick ? 9 : 0,
+      wheel ? 7.5 : 0,
+      twist ? 4 : 0,
+    ),
+  );
+  const viewTop = $derived(Math.max(0, rimY - reach));
 </script>
 
-<svg class="drink__glass" data-glass={look.glass} data-tint={look.tint} viewBox="0 0 60 90" aria-hidden="true" focusable="false">
+<svg class="drink__glass" data-glass={look.glass} data-tint={look.tint} style="--sketch-tilt: {look.tilt}deg" viewBox="0 {viewTop} 60 {89 - viewTop}" aria-hidden="true" focusable="false">
   <defs>
     <clipPath id="{uid}-bowl"><path d={spec.bowl} /></clipPath>
   </defs>

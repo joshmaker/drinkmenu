@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Drink } from './dataset';
-import { drinkGarnishes, drinkTint, glassKind, glassLook } from './glass';
+import { drinkGarnishes, drinkTint, glassKind, glassLook, sketchTilt } from './glass';
 
 const ing = (...names: string[]) => names.map((ingredient) => ({ quantity: '1', unit: 'oz', ingredient }));
 const drink = (over: Partial<Drink>): Drink => ({ id: 1, name: 'X', method: '', source: 's', ingredients: [], ...over });
@@ -66,6 +66,15 @@ describe('glassLook', () => {
       glass: 'coupe',
       tint: 'red',
       garnishes: [{ kind: 'twist', citrus: 'orange' }],
+      tilt: sketchTilt(1),
     });
+  });
+});
+
+describe('sketchTilt', () => {
+  it('is 2 or 3 degrees either way, the same every time for a drink', () => {
+    const tilts = Array.from({ length: 200 }, (_, i) => sketchTilt(i + 1));
+    expect(new Set(tilts)).toEqual(new Set([-3, -2, 2, 3]));
+    expect(sketchTilt(42)).toBe(sketchTilt(42));
   });
 });
