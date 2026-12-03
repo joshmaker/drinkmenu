@@ -6,7 +6,8 @@
   import type { DrinkSearch } from './data/search';
   import { decodeMenu, encodeMenu } from './model/codec';
   import { createLinkWriter } from './model/linkWriter';
-  import { emptyMenu, type Menu } from './model/menu';
+  import { emptyMenu, type Menu, type ThemeId } from './model/menu';
+  import { loadTheme } from './themes';
 
   type Page = 'loading' | 'invalid' | 'menu';
 
@@ -16,6 +17,8 @@
   let menu = $state<Menu>(emptyMenu());
   let editing = $state(false);
   let search = $state<DrinkSearch | null>(null);
+  /** The theme whose styles are loaded and showing; lags menu.theme while a new one downloads. */
+  let shownTheme = $state<ThemeId | null>(null);
 
   const linkWriter = createLinkWriter();
 
@@ -66,6 +69,18 @@
     document.title = menu.title || 'Drink Menu';
   });
 
+  // Switch themes only once the new theme's styles have arrived, so the menu never
+  // flashes unstyled. (A theme that fails to load falls back to the plain base styles.)
+  $effect(() => {
+    const theme = menu.theme;
+    loadTheme(theme).then(() => {
+      if (menu.theme === theme) shownTheme = theme;
+    });
+  });
+  $effect(() => {
+    if (shownTheme) document.documentElement.dataset.theme = shownTheme;
+  });
+
   async function copyLink(): Promise<boolean> {
     await linkWriter.flush();
     try {
@@ -95,7 +110,7 @@
     <h1>Drink Menu</h1>
     <p>Couldn't load the cocktail list ({loadError}). Try reloading the page.</p>
   </main>
-{:else if !drinks || page === 'loading'}
+{:else if !drinks || page === 'loading' || (page === 'menu' && !shownTheme)}
   <main class="notice" aria-busy="true"><p>Loading…</p></main>
 {:else if page === 'invalid'}
   <main class="notice">
@@ -107,7 +122,13 @@
   <main>
     <MenuView bind:menu {drinks} {editing} {search} />
   </main>
-  <Toolbar {editing} ontoggle={() => (editing = !editing)} oncopy={copyLink} />
+  <Toolbar
+    {editing}
+    theme={menu.theme}
+    onthemechange={(t) => (menu.theme = t)}
+    ontoggle={() => (editing = !editing)}
+    oncopy={copyLink}
+  />
 {/if}
 
 <style>

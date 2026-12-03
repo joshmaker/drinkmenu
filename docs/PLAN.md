@@ -151,7 +151,7 @@ tests/
 | 2 | ✅ **Model, URL format and read mode:** types, version 1 encoder/decoder with round-trip and golden-fixture tests, dataset loading, plain unthemed menu | A hand-written URL renders a menu |
 | 3 | ✅ **Edit mode, minimum version:** mode toggle, title and subtitle, fuzzy search to add drinks to the default section, remove drinks, Copy link | Usable end to end (unstyled) |
 | 4 | ✅ **Sections:** add, rename, delete sections; move drinks between them; reorder with buttons | Full menu structure works |
-| 5 | **Themes:** theme registry, CSS variables, **Speakeasy** (dark, gold, Art Deco) and **Tropical** (bright, warm, leaf ornaments), dropdown, fonts | v1 meets all requirements |
+| 5 | 🟡 **Themes** (Speakeasy done; Tropical selectable but still unstyled): theme registry, CSS variables, **Speakeasy** (dark, gold, Art Deco) and **Tropical** (bright, warm, leaf ornaments), dropdown, fonts | v1 meets all requirements |
 | 6 | **Polish:** drag and drop, print styles, mobile layout, empty states, accessibility, link-preview meta tags | Ready to share |
 
 ### Backlog (after v1)

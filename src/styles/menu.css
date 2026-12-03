@@ -2,6 +2,22 @@
  * Plain, unthemed menu layout. Themes (Phase 5) restyle these same classes in the `theme` layer.
  */
 @layer base {
+  /*
+   * In edit mode the title, subtitle and section names are <input>s carrying the same classes
+   * as the headings they replace. Undo the browser's form-control typography (with zero
+   * specificity, via :where) so they look like those headings, here and in every theme.
+   */
+  :where(.menu__input) {
+    font: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-align: center;
+  }
+  :where(input.menu__title) {
+    font-weight: bold;
+  }
+
   .menu {
     max-width: 36rem;
     margin: 0 auto;

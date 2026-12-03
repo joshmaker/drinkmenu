@@ -1,0 +1,179 @@
+/*
+ * Speakeasy: Art Deco, after-hours. Deep green-black, brass gold, cream type.
+ * A thin double gold frame around the menu, and section names set sideways beside their drinks.
+ *
+ * Everything is scoped to <html data-theme="speakeasy"> and sits in the `theme` layer, so it
+ * overrides the plain base layout but never the editor's controls.
+ */
+@layer theme {
+  :root[data-theme='speakeasy'] {
+    color-scheme: dark; /* also switches the editor controls to their dark colours */
+    --bg: #0d1512;
+    --ink: #efe4cc;
+    --sp-gold: #c9a65b;
+    --sp-gold-faint: rgb(201 166 91 / 0.45);
+    --sp-display: 'Limelight', 'Poiret One', serif;
+    --sp-deco: 'Poiret One', 'Josefin Sans', sans-serif;
+    --sp-sans: 'Josefin Sans', system-ui, sans-serif;
+    --sp-serif: 'Cormorant Garamond', Georgia, serif;
+    --sp-frame-gap: 6px;
+  }
+
+  [data-theme='speakeasy'] body {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(201 166 91 / 0.08), transparent 60%),
+      var(--bg);
+    font-family: var(--sp-sans);
+  }
+
+  /* ---------- the frame: a thin double gold rule with a diamond at top and bottom */
+  [data-theme='speakeasy'] .menu {
+    position: relative;
+    max-width: 40rem;
+    margin: 2.5rem auto;
+    padding: 3.5rem 2.5rem 3rem;
+    border: 1px solid var(--sp-gold);
+    box-shadow:
+      0 0 0 var(--sp-frame-gap) var(--bg),
+      0 0 0 calc(var(--sp-frame-gap) + 1px) var(--sp-gold);
+  }
+  [data-theme='speakeasy'] .menu::before,
+  [data-theme='speakeasy'] .menu::after {
+    content: '◆';
+    position: absolute;
+    left: 50%;
+    translate: -50% -50%;
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--sp-gold);
+    background: var(--bg);
+  }
+  [data-theme='speakeasy'] .menu::before {
+    top: calc(var(--sp-frame-gap) / -2);
+  }
+  [data-theme='speakeasy'] .menu::after {
+    top: calc(100% + var(--sp-frame-gap) / 2);
+  }
+
+  /* ---------- header */
+  [data-theme='speakeasy'] .menu__header {
+    margin-bottom: 3rem;
+  }
+  [data-theme='speakeasy'] .menu__title {
+    font-family: var(--sp-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 9vw, 3.75rem);
+    letter-spacing: 0.04em;
+    color: var(--sp-gold);
+  }
+  [data-theme='speakeasy'] .menu__subtitle {
+    margin-top: 0.75rem;
+    font-family: var(--sp-sans);
+    font-size: 0.8125rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  /* Rule — ◆ — rule under the title */
+  [data-theme='speakeasy'] .menu__header::after {
+    content: '◆';
+    display: block;
+    width: min(70%, 18rem);
+    margin: 1.75rem auto 0;
+    font-size: 0.6rem;
+    line-height: 1;
+    text-align: center;
+    color: var(--sp-gold);
+    background:
+      linear-gradient(var(--sp-gold), var(--sp-gold)) left center / calc(50% - 1.1rem) 1px no-repeat,
+      linear-gradient(var(--sp-gold), var(--sp-gold)) right center / calc(50% - 1.1rem) 1px no-repeat;
+  }
+
+  /* ---------- sections: once a menu has named sections, names run sideways in a left column */
+  [data-theme='speakeasy'] .menu:has(.section__name) .section {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: 1.5rem;
+  }
+  [data-theme='speakeasy'] .menu:has(.section__name) .section > :not(h2.section__name) {
+    grid-column: 2;
+  }
+  [data-theme='speakeasy'] .section + .section {
+    margin-top: 3rem;
+  }
+
+  [data-theme='speakeasy'] .section__name {
+    font-family: var(--sp-deco);
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sp-gold);
+  }
+  /* The read-mode heading turns sideways and reads bottom-to-top, with a gold rule beside it. */
+  [data-theme='speakeasy'] h2.section__name {
+    grid-column: 1;
+    grid-row: 1 / span 99; /* the full height of the section, so the rule runs alongside every drink */
+    margin: 0;
+    padding-left: 0.6rem; /* becomes the gap between the text and the rule after rotation */
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 1.35rem;
+    line-height: 1;
+    text-align: end; /* "end" is the top once rotated, so the name lines up with the first drink */
+    border-left: 1px solid var(--sp-gold-faint);
+  }
+
+  /* ---------- drinks */
+  [data-theme='speakeasy'] .section__drinks {
+    gap: 1.5rem;
+  }
+  [data-theme='speakeasy'] .menu:has(.section__name) .drink {
+    text-align: left;
+  }
+  [data-theme='speakeasy'] .drink__name {
+    font-family: var(--sp-sans);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  [data-theme='speakeasy'] .drink__ingredients {
+    margin-top: 0.2rem;
+    font-family: var(--sp-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    opacity: 0.8;
+  }
+
+  [data-theme='speakeasy'] .menu__empty {
+    font-family: var(--sp-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+
+  /* ---------- small screens: a tighter frame */
+  @media (max-width: 30rem) {
+    [data-theme='speakeasy'] .menu {
+      margin: 1.25rem 0.75rem;
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    [data-theme='speakeasy'] .menu:has(.section__name) .section {
+      grid-template-columns: 1.75rem 1fr;
+      column-gap: 1rem;
+    }
+    [data-theme='speakeasy'] h2.section__name {
+      font-size: 1.1rem;
+    }
+  }
+
+  /* Printers drop backgrounds by default, which would leave cream text on white paper. */
+  @media print {
+    [data-theme='speakeasy'] body,
+    [data-theme='speakeasy'] .menu {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+}
