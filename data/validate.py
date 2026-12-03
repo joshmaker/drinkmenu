@@ -16,7 +16,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "cocktails.json"
 REQUIRED = {"id": int, "name": str, "method": str, "ingredients": list, "source": str}
-OPTIONAL = {"category": str, "garnish": str, "glassware": str, "hidden": bool}
+OPTIONAL = {"category": str, "garnish": str, "glassware": str, "served_on": str, "hidden": bool}
 INGREDIENT = {"quantity": str, "unit": str, "ingredient": str}
 
 
