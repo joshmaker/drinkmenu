@@ -84,9 +84,9 @@
       var(--tr-mottle),
       radial-gradient(circle at 91% 5.5%, transparent 0 2.55rem, rgb(140 92 38 / 0.07) 2.65rem, rgb(140 92 38 / 0.16) 2.78rem, rgb(140 92 38 / 0.05) 2.9rem, transparent 3.05rem),
       var(--tr-creases),
-      radial-gradient(ellipse at center, transparent 45%, rgb(214 182 120 / 0.35) 85%, rgb(176 128 62 / 0.55) 125%),
+      radial-gradient(ellipse at center, transparent 38%, rgb(218 180 108 / 0.42) 80%, rgb(172 118 48 / 0.68) 125%),
       var(--tr-paper);
-    box-shadow: inset 0 0 26px rgb(168 118 52 / 0.3);
+    box-shadow: inset 0 0 18px rgb(150 98 36 / 0.35), inset 0 0 60px rgb(190 140 66 / 0.25);
     clip-path: polygon(
         0.5px 9.0px, 1.4px 4.6px, 5.0px 2.1px, 9.0px 0.1px,
         2.94% 1.9px, 5.88% 1.4px, 8.82% 0.5px, 11.76% 1.8px,
@@ -170,6 +170,11 @@
     line-height: 1.05;
     color: var(--tr-red);
   }
+  /* Printed on a cheap two-colour press: the red plate didn't quite line up, leaving a faint
+     second impression beside the first. */
+  [data-theme='tropical'] h1.menu__title {
+    text-shadow: 1.5px 1px 0 rgb(196 92 64 / 0.3);
+  }
   [data-theme='tropical'] .menu__subtitle {
     margin-top: 0.5rem;
     font-family: var(--tr-serif);
@@ -177,6 +182,12 @@
     font-size: 1.25rem;
     color: var(--tr-red);
     opacity: 1;
+  }
+
+  /* Letterpress: the ink is pressed into the paper, a little uneven and thin in places. Only when
+     reading, so the editing fields stay crisp. */
+  [data-theme='tropical'] .menu:not(.menu--editing) :is(.menu__title, .menu__subtitle, .section__name, .drink__name, .drink__ingredients) {
+    filter: url(#dm-press);
   }
 
   /* ---------- sections */
@@ -271,6 +282,7 @@
     transform-origin: 50% 85%;
     /* Watercolours that have faded and yellowed with the paper. */
     filter: saturate(0.8) sepia(0.1);
+    opacity: 0.8;
   }
   [data-theme='tropical'] .drink__glass[data-tint='red'] { --liquid: #c8432f; }
   [data-theme='tropical'] .drink__glass[data-tint='amber'] { --liquid: #b9752b; }

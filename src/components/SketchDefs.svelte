@@ -5,6 +5,8 @@
   - dm-line: a pen line drawn by hand, gently wavering.
   - dm-ink: a bolder waver, for ornaments that should look inked or carved by hand, plus a
     hint of ink bleeding into the paper.
+  - dm-press: letterpress printing. Roughens the edges of text very slightly and thins the ink
+    in a fine, uneven speckle.
   - dm-hatch: fine horizontal rules, for themes that fill drinks with engraved lines rather than
     paint. Coloured by --sketch-hatch.
   Not display:none, which would switch the filters off in some browsers.
@@ -32,6 +34,13 @@
     <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="2" seed="5" result="warp" />
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
     <feGaussianBlur stdDeviation="0.3" />
+  </filter>
+  <filter id="dm-press" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="warp" />
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="rough" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="8" result="speckle" />
+    <feColorMatrix in="speckle" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.5 0 0 0 0.75" result="inkAlpha" />
+    <feComposite in="rough" in2="inkAlpha" operator="in" />
   </filter>
   <pattern id="dm-hatch" width="6" height="3" patternUnits="userSpaceOnUse">
     <rect width="6" height="1.2" style="fill: var(--sketch-hatch, currentColor)" />
