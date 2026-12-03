@@ -21,6 +21,7 @@ const THEME_CODES: Record<ThemeId, string> = {
   speakeasy: 'sp',
   'speakeasy-light': 'sl',
   tropical: 'tr',
+  kitsch: 'ki',
 };
 const THEME_BY_CODE = new Map(Object.entries(THEME_CODES).map(([id, code]) => [code, id as ThemeId]));
 

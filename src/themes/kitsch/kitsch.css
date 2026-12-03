@@ -1,0 +1,332 @@
+/*
+ * Kitsch: a 1960s cocktail-book cover and film poster. Flat screen-printed colour with no
+ * texture: a cream card on a violet page, a green header that ends in a slanted stripe, section
+ * names on cut-paper colour blocks, hand-lettered capitals over Futura-style text, and each
+ * drink's glass as a flat silhouette with a few sparkles.
+ */
+@layer theme {
+  :root[data-theme='kitsch'] {
+    color-scheme: light;
+    --bg: #5b56a6;
+    --ink: #22302d;
+    --kt-ink-soft: #4d5754;
+    --kt-cream: #f6f1e4;
+    --kt-green: #1fa35b;
+    --kt-teal: #1d97a6;
+    --kt-violet: #5b56a6;
+    --kt-orange: #e4572e;
+    --kt-mustard: #e3a92f;
+    --kt-title: 'Londrina Solid', 'Impact', sans-serif;
+    --kt-sans: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+    --kt-pad: 3rem; /* the card's padding, which the header and section blocks bleed across */
+    --kt-glass: 4rem;
+    --kt-shadow: 0.75rem;
+    --theme-accent: var(--kt-orange);
+    --theme-accent-ink: #fff;
+
+    /* The header's colour: green, ending in a slanted white stripe and a dark one, like a ceiling
+       seen in perspective. Stretched to fit the header, so the slant scales with it. */
+    --kt-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V72L0 86Z' fill='%231fa35b'/><path d='M0 86L100 72V79L0 93Z' fill='%23f6f1e4'/><path d='M0 93L100 79V86L0 100Z' fill='%2322302d'/></svg>");
+    /* Three four-pointed sparkles, used as a mask so they take the ink colour. */
+    --kt-sparkle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M8 1Q8 8 15 8Q8 8 8 15Q8 8 1 8Q8 8 8 1ZM19 9Q19 13 23 13Q19 13 19 17Q19 13 15 13Q19 13 19 9ZM13 16Q13 19.5 16.5 19.5Q13 19.5 13 23Q13 19.5 9.5 19.5Q13 19.5 13 16Z'/></svg>");
+    /* The sign-off: three cut-paper dots, as on a Saul Bass poster. */
+    --kt-dots: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20'><circle cx='10' cy='10' r='9' fill='%23e4572e'/><circle cx='31' cy='10' r='6' fill='%2322302d'/><circle cx='47' cy='10' r='4' fill='%231d97a6'/><circle cx='58' cy='10' r='2.5' fill='%23e3a92f'/></svg>");
+  }
+
+  /* The page: flat violet, with a big orange circle rising from the lower left and a dark bar
+     down the right, fixed in place like a poster behind the card. */
+  [data-theme='kitsch'] body {
+    background:
+      linear-gradient(90deg, transparent calc(100% - 4.5rem), var(--ink) 0 calc(100% - 3rem), transparent 0),
+      radial-gradient(circle at 0% 100%, var(--kt-orange) 0 min(34vw, 26rem), transparent calc(min(34vw, 26rem) + 1px)),
+      var(--bg);
+    background-attachment: fixed;
+    font-family: var(--kt-sans);
+  }
+
+  /* ---------- the card: cream stock with a hard offset shadow, printed flat */
+  [data-theme='kitsch'] .menu {
+    max-width: 54rem;
+    margin: 3rem auto;
+    padding: var(--kt-pad);
+    color: var(--ink);
+    background: var(--kt-cream);
+    box-shadow: var(--kt-shadow) var(--kt-shadow) 0 var(--ink);
+  }
+
+  /* ---------- header: full-bleed green with the slanted stripes underneath */
+  [data-theme='kitsch'] .menu__header {
+    margin: calc(var(--kt-pad) * -1) calc(var(--kt-pad) * -1) 2.75rem;
+    padding: var(--kt-pad) var(--kt-pad) calc(var(--kt-pad) + 3rem);
+    text-align: left;
+    background: var(--kt-band) 0 0 / 100% 100% no-repeat;
+  }
+  /* Cream capitals with a dark outline and a solid offset shadow, hand-lettered. */
+  [data-theme='kitsch'] .menu__title {
+    font-family: var(--kt-title);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 10vw, 4.75rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--kt-cream);
+    -webkit-text-stroke: 0.07em var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0.07em 0.07em 0 var(--ink);
+  }
+  [data-theme='kitsch'] .menu__subtitle {
+    margin-top: 0.9rem;
+    font-family: var(--kt-sans);
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--kt-cream);
+    opacity: 1;
+  }
+
+  /* ---------- sections: the name on a cut-paper block that runs off the card's left edge */
+  [data-theme='kitsch'] .section + .section {
+    margin-top: 3rem;
+  }
+  [data-theme='kitsch'] .section {
+    --kt-block: var(--kt-teal);
+  }
+  [data-theme='kitsch'] .section:nth-of-type(4n + 3) {
+    --kt-block: var(--kt-violet);
+  }
+  [data-theme='kitsch'] .section:nth-of-type(4n) {
+    --kt-block: var(--kt-orange);
+  }
+  [data-theme='kitsch'] .section:nth-of-type(4n + 1) {
+    --kt-block: var(--kt-green);
+  }
+  [data-theme='kitsch'] .section__name {
+    width: fit-content;
+    max-width: calc(100% + var(--kt-pad));
+    margin: 0 0 1.75rem calc(var(--kt-pad) * -1);
+    padding: 0.6rem 1.5rem 0.55rem var(--kt-pad);
+    font-family: var(--kt-sans);
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--kt-cream);
+    background: var(--kt-block);
+    /* a sliver of dark paper showing past the end of the block */
+    box-shadow: 0.6rem 0 0 var(--ink);
+  }
+
+  /* ---------- drinks */
+  [data-theme='kitsch'] .section__drinks {
+    gap: 1.75rem;
+  }
+  [data-theme='kitsch'] .drink {
+    text-align: left;
+  }
+  [data-theme='kitsch'] .drink__name {
+    font-family: var(--kt-sans);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  [data-theme='kitsch'] .drink__ingredients {
+    margin-top: 0.2rem;
+    font-family: var(--kt-sans);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--kt-ink-soft);
+    opacity: 1;
+  }
+  [data-theme='kitsch'] .menu__empty,
+  [data-theme='kitsch'] .section__hint {
+    color: var(--kt-ink-soft);
+  }
+
+  /* The glass to the left; the name and ingredients centred against it. */
+  [data-theme='kitsch'] .menu:has(.drink__glass) .drink {
+    display: grid;
+    grid-template-columns: var(--kt-glass) 1fr;
+    grid-template-rows: 1fr auto auto 1fr auto;
+    column-gap: 1.1rem;
+    align-items: start;
+  }
+  [data-theme='kitsch'] .menu:has(.drink__glass) .drink > :not(.drink__glass) {
+    grid-column: 2;
+  }
+  [data-theme='kitsch'] .menu:has(.drink__glass) .drink > .drink__name {
+    grid-row: 2;
+  }
+  [data-theme='kitsch'] .menu:has(.drink__glass) .drink > .drink__ingredients {
+    grid-row: 3;
+  }
+  [data-theme='kitsch'] .menu:has(.drink__glass) .drink > .drink__controls {
+    grid-row: 5;
+  }
+  /* Sparkles over the rim, as if the glass had just been polished. */
+  [data-theme='kitsch'] .menu:has(.drink__glass) .drink:has(.drink__glass)::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: start;
+    justify-self: end;
+    width: 1rem;
+    height: 1rem;
+    background: var(--ink);
+    mask: var(--kt-sparkle) center / contain no-repeat;
+  }
+  [data-theme='kitsch'] .menu:has(.drink__glass) .drink:has(.drink__glass):nth-child(even)::before {
+    justify-self: start;
+    margin-top: 0.3rem;
+    scale: -1 1;
+  }
+
+  /* ---------- glasses: flat screen-print silhouettes, one colour each, no outlines */
+  [data-theme='kitsch'] .drink__glass {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    --kt-glass-colour: var(--kt-green);
+  }
+  [data-theme='kitsch'] .drink__glass[data-tint='red'] { --kt-glass-colour: var(--kt-orange); }
+  [data-theme='kitsch'] .drink__glass[data-tint='amber'],
+  [data-theme='kitsch'] .drink__glass[data-tint='gold'] { --kt-glass-colour: var(--kt-mustard); }
+  [data-theme='kitsch'] .drink__glass[data-tint='blue'] { --kt-glass-colour: var(--kt-teal); }
+  [data-theme='kitsch'] .drink__glass[data-tint='cream'] { --kt-glass-colour: var(--kt-violet); }
+  [data-theme='kitsch'] .drink__glass[data-tint='brown'] { --kt-glass-colour: var(--ink); }
+
+  [data-theme='kitsch'] .drink__glass * {
+    filter: none;
+  }
+  [data-theme='kitsch'] .drink__glass .glass__body,
+  [data-theme='kitsch'] .drink__glass .glass__metal {
+    fill: var(--kt-glass-colour);
+  }
+  /* The drink: the same colour a shade deeper, so the fill line shows. */
+  [data-theme='kitsch'] .drink__glass .glass__liquid {
+    fill: color-mix(in srgb, var(--kt-glass-colour) 72%, var(--ink));
+  }
+  [data-theme='kitsch'] .drink__glass .glass__surface {
+    display: none;
+  }
+  /* Stems and feet are drawn as lines: printed solid in the glass colour, a little heavier. */
+  [data-theme='kitsch'] .drink__glass .glass__ink {
+    stroke: var(--kt-glass-colour);
+    stroke-width: 1.8;
+  }
+  [data-theme='kitsch'] .drink__glass .glass__ice {
+    fill: rgb(246 241 228 / 0.55);
+    stroke: none;
+  }
+  [data-theme='kitsch'] .drink__glass .glass__crushed {
+    fill: var(--kt-cream);
+    stroke: none;
+  }
+  [data-theme='kitsch'] .drink__glass .glass__bubbles,
+  [data-theme='kitsch'] .drink__glass .glass__salt {
+    stroke: var(--kt-cream);
+  }
+  [data-theme='kitsch'] .drink__glass .glass__glint {
+    fill: var(--kt-cream);
+    opacity: 0.85;
+  }
+  [data-theme='kitsch'] .drink__glass .glass__straw {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  [data-theme='kitsch'] .drink__glass .glass__pick,
+  [data-theme='kitsch'] .drink__glass .garnish__stem {
+    stroke: var(--ink);
+  }
+  [data-theme='kitsch'] .drink__glass .garnish__fruit {
+    stroke: none;
+  }
+  [data-theme='kitsch'] .drink__glass .garnish__pith {
+    fill: rgb(246 241 228 / 0.7);
+  }
+  [data-theme='kitsch'] .drink__glass .garnish__mint {
+    fill: var(--kt-green);
+  }
+  [data-theme='kitsch'] .drink__glass .garnish__leaf-line {
+    stroke: var(--ink);
+  }
+
+  /* ---------- the sign-off */
+  [data-theme='kitsch'] .menu::after {
+    content: '';
+    display: block;
+    width: 4rem;
+    height: 1.25rem;
+    margin: 3rem auto 0;
+    background: var(--kt-dots) center / contain no-repeat;
+  }
+
+  /* Two drinks to a row when there's room. */
+  @media (min-width: 46rem) {
+    [data-theme='kitsch'] .section__drinks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3.5rem;
+      row-gap: 2rem;
+    }
+  }
+
+  /* ---------- small screens */
+  @media (max-width: 30rem) {
+    :root[data-theme='kitsch'] {
+      --kt-pad: 1.25rem;
+      --kt-glass: 2.85rem;
+      --kt-shadow: 0.4rem;
+    }
+    /* Just the orange circle: there's no room for the dark bar beside the card. */
+    [data-theme='kitsch'] body {
+      background:
+        radial-gradient(circle at 0% 100%, var(--kt-orange) 0 55vw, transparent calc(55vw + 1px)),
+        var(--bg);
+    }
+    /* A text field can't wrap, so it gets a size that fits the screen. */
+    [data-theme='kitsch'] input.menu__title {
+      font-size: 8vw;
+    }
+    [data-theme='kitsch'] .menu__subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+    }
+    [data-theme='kitsch'] .menu {
+      margin: 1rem 0.9rem 1.5rem 0.5rem;
+      padding-top: 2.25rem;
+    }
+    [data-theme='kitsch'] .menu__header {
+      margin-top: -2.25rem;
+      padding-top: 2.25rem;
+      padding-bottom: 4rem;
+    }
+    [data-theme='kitsch'] .section__name {
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+    }
+    [data-theme='kitsch'] .menu:has(.drink__glass) .drink {
+      column-gap: 0.9rem;
+    }
+  }
+
+  @media print {
+    [data-theme='kitsch'] body {
+      background: none;
+    }
+    [data-theme='kitsch'] .menu {
+      margin: 0 auto;
+      box-shadow: none;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+}

@@ -18,6 +18,7 @@ export const THEME_INFO: Record<ThemeId, ThemeInfo> = {
   speakeasy: { label: 'Speakeasy', load: () => import('./speakeasy') },
   'speakeasy-light': { label: 'Speakeasy Light', load: () => import('./speakeasy-light') },
   tropical: { label: 'Tropical', load: () => import('./tropical') },
+  kitsch: { label: 'Kitsch', load: () => import('./kitsch') },
 };
 
 const loaded = new Map<ThemeId, Promise<unknown>>();
