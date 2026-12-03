@@ -232,15 +232,16 @@
     color: var(--tr-red);
   }
   [data-theme='tropical'] h2.section__name {
-    display: flex;
+    /* The name sits at its natural width and the poles share what's left: a whole tile each at
+       least, and on a small screen half a tile, so a name that nearly fills the line stays on one. */
+    display: grid;
+    grid-template-columns: minmax(var(--tr-pole-min, calc(var(--tr-band-height) * 4)), 1fr) auto minmax(var(--tr-pole-min, calc(var(--tr-band-height) * 4)), 1fr);
     align-items: center;
     gap: 0.6em;
   }
   [data-theme='tropical'] h2.section__name::before,
   [data-theme='tropical'] h2.section__name::after {
     content: '';
-    /* At least one whole tile, and otherwise a share of the spare width. */
-    flex: 1 0 calc(var(--tr-band-height) * 4);
     height: var(--tr-band-height);
     translate: 0 -0.06em; /* centre on the capitals rather than the whole line box */
     /* `round` fits a whole number of tiles, so no motif is ever cut off at either end. It stretches
@@ -351,11 +352,11 @@
     }
     [data-theme='tropical'] .section__name {
       font-size: 1.3rem;
+      letter-spacing: 0.05em;
     }
-    /* Exactly one tile either side: there's rarely room for more, and never a cut motif. */
-    [data-theme='tropical'] h2.section__name::before,
-    [data-theme='tropical'] h2.section__name::after {
-      flex: 0 0 calc(var(--tr-band-height) * 4);
+    [data-theme='tropical'] h2.section__name {
+      --tr-pole-min: calc(var(--tr-band-height) * 2);
+      gap: 0.45em;
     }
     [data-theme='tropical'] .menu:has(.drink__glass) .drink {
       column-gap: 0.9rem;
