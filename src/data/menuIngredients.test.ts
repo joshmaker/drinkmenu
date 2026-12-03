@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Drink, menuIngredients } from './dataset';
+import { type Drink, ingredientLine, menuIngredients } from './dataset';
 
 const drink = (...names: string[]): Drink => ({
   id: 1,
@@ -22,5 +22,11 @@ describe('menuIngredients', () => {
 
   it('removes repeats', () => {
     expect(menuIngredients(drink('Lemon Juice', 'Gin', 'Lemon Juice'))).toEqual(['Lemon Juice', 'Gin']);
+  });
+});
+
+describe('ingredientLine', () => {
+  it('joins the names and capitalises only the first letter', () => {
+    expect(ingredientLine(drink('dark rum', 'lime juice', 'Angostura bitters'))).toBe('Dark rum, lime juice, Angostura bitters');
   });
 });

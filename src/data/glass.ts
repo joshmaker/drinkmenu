@@ -1,6 +1,6 @@
 /**
  * What a drink looks like, for the themes that sketch it: the glass it's served in, the colour of
- * the drink, and what's on top. All read from the recipe data, with null/empty when it doesn't say.
+ * the drink, and what's on top. All read from the recipe data; the glass is guessed when it isn't given.
  */
 import type { Drink } from './dataset';
 
@@ -44,8 +44,37 @@ const GLASSES: Record<string, GlassKind> = {
   shot: 'shot',
 };
 
-export function glassKind(drink: Pick<Drink, 'glassware'>): GlassKind | null {
-  return (drink.glassware && GLASSES[drink.glassware.toLowerCase()]) || null;
+/**
+ * The recipe's own glass, or else a likely one guessed from the drink's name, ingredients and
+ * method, so every drink can be sketched. A third of the recipes don't name a glass.
+ */
+export function glassKind(drink: Pick<Drink, 'glassware'> & Partial<Pick<Drink, 'name' | 'ingredients' | 'method'>>): GlassKind {
+  return (drink.glassware && GLASSES[drink.glassware.toLowerCase()]) || guessGlass(drink);
+}
+
+// Drink families whose name says how they're served, checked before anything else.
+const BY_NAME: [GlassKind, RegExp][] = [
+  ['mug', /toddy|\bhot\b|irish coffee/],
+  ['julep', /julep/],
+  ['highball', /collins|fizz|rickey|cooler|\bbuck\b|mule|highball|swizzle|zombie|mojito|sling|cuba libre|stormy/],
+  ['rocks', /mai tai|\bgrog\b|punch|cobbler|smash|old[- ]fashioned|sazerac|negroni|painkiller/],
+  ['margarita', /margarita/],
+  ['martini', /martini|manhattan|gibson/],
+];
+
+function guessGlass(drink: Partial<Pick<Drink, 'name' | 'ingredients' | 'method'>>): GlassKind {
+  const name = drink.name?.toLowerCase() ?? '';
+  const method = drink.method?.toLowerCase() ?? '';
+  const ingredients = (drink.ingredients ?? []).map((i) => i.ingredient.toLowerCase());
+  const anyIngredient = (re: RegExp) => ingredients.some((n) => re.test(n));
+
+  for (const [kind, re] of BY_NAME) if (re.test(name)) return kind;
+  if (anyIngredient(/^(hot|boiling|warm)\b|\b(black|hot) coffee|^coffee$|^tea$/) || /\b(boiling|hot water|warm)\b/.test(method)) return 'mug';
+  if (anyIngredient(/champagne|sparkling|prosecco|\bcava\b|cr[eé]mant/)) return 'flute';
+  if (anyIngredient(/soda|tonic|ginger (ale|beer)|\bcola\b|lemonade|\bipa\b|\bbeer\b|lager|seltzer/)) return 'highball';
+  if (/over ice|filled with (cracked |crushed |fresh )?ice|add ice|on the rocks|crushed ice|cracked ice|fill (the )?glass/.test(method)) return 'rocks';
+  if (/strain/.test(method)) return 'coupe';
+  return 'rocks';
 }
 
 /** A rough colour for the drink, named so each theme can choose its own shade. */
@@ -118,9 +147,7 @@ export interface GlassLook {
   garnishes: Garnish[];
 }
 
-/** Everything needed to sketch a drink, or null if the recipe doesn't say which glass. */
-export function glassLook(drink: Drink): GlassLook | null {
-  const glass = glassKind(drink);
-  if (!glass) return null;
-  return { glass, tint: drinkTint(drink), garnishes: drinkGarnishes(drink) };
+/** Everything needed to sketch a drink. */
+export function glassLook(drink: Drink): GlassLook {
+  return { glass: glassKind(drink), tint: drinkTint(drink), garnishes: drinkGarnishes(drink) };
 }

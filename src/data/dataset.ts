@@ -36,7 +36,8 @@ function isMethodOnly(name: string): boolean {
 
 /**
  * Ingredient names as they should read on a menu: no quantities, no ice or plain water,
- * "Lemon (juiced)" shown as "Lemon juice", and no repeats.
+ * "lemon (juiced)" shown as "lemon juice", and no repeats. Names are stored in lower case
+ * except for brands and places ("dark Jamaican rum", "Angostura bitters").
  */
 export function menuIngredients(drink: Drink): string[] {
   const names = drink.ingredients
@@ -44,6 +45,12 @@ export function menuIngredients(drink: Drink): string[] {
     .filter((name) => name && !isMethodOnly(name))
     .map((name) => name.replace(/^(.+?)s? \(juiced\)$/i, '$1 juice'));
   return [...new Set(names)];
+}
+
+/** The ingredients as one line of menu text: "Dark rum, lime juice, Angostura bitters". */
+export function ingredientLine(drink: Drink): string {
+  const line = menuIngredients(drink).join(', ');
+  return line.charAt(0).toUpperCase() + line.slice(1);
 }
 
 export async function loadDrinks(fetchFn: typeof fetch = fetch): Promise<Drink[]> {

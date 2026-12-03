@@ -1,8 +1,10 @@
 /*
- * Tropical: a mid-century tiki bar menu. Cream paper and brown-black ink on a jungle-green page,
- * a hand-lettered title, bold capitals between carved bands for section names, period serif
- * listings, a hibiscus-red accent, and a watercolour sketch of each drink's glass to its left.
- * Drinks flow into two columns on wider screens.
+ * Tropical: a mid-century tiki bar menu. A cream paper card on a jungle-green page printed with
+ * tapa-cloth motifs; a hand-lettered red title; bold capitals between carved bands for section
+ * names; drinks listed in a period serif, each beside a watercolour sketch of its glass.
+ *
+ * One ornament language throughout: the carved motifs of the section bands also make the page
+ * pattern and, in hibiscus red, the diamond marks under the title and at the foot of the card.
  *
  * Scoped to <html data-theme="tropical"> in the `theme` layer, so it restyles the menu's fixed
  * class names but never the editor's controls.
@@ -12,33 +14,48 @@
     color-scheme: light;
     --bg: #23402f;
     --ink: #2b2118;
+    --tr-ink-soft: #5b4636; /* ingredients: the same ink, thinned */
     --tr-paper: #f5eedd;
-    --tr-paper-edge: #e6dbc2;
+    --tr-paper-edge: #e4d7bb;
     --tr-red: #b4412c;
-    --tr-green: #3f6b3a;
     --tr-display: 'Kavoon', 'Lilita One', fantasy;
     --tr-heading: 'League Spartan', 'Futura', 'Century Gothic', sans-serif;
     --tr-serif: 'Old Standard TT', 'Century Schoolbook', Georgia, serif;
-    /* A dark band carved with tapa-style motifs (bars, X, square spiral, zigzag, diamond); the
-       motifs are cut out, so the paper shows through. Drawn for this site. */
-    --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><path d='M16 4L26 16M26 4L16 16' fill='none' stroke='black' stroke-width='2'/><path d='M31 16V4H43V14H34V7H40V11H37' fill='none' stroke='black' stroke-width='1.6'/><path d='M47 14L50.5 6L54 14L57.5 6L61 14' fill='none' stroke='black' stroke-width='1.8'/><path d='M71 3.5L77.5 10L71 16.5L64.5 10Z' fill='none' stroke='black' stroke-width='1.6'/><circle cx='71' cy='10' r='1.7'/></g></mask><rect width='80' height='20' fill='%232b2118' mask='url(%23m)'/></svg>");
-    --tr-wave: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' fill='none' stroke='%23b4412c' stroke-width='2' stroke-linecap='round'><path d='M0 6Q5 0 10 6T20 6'/></svg>");
+    --tr-glass: 4rem;
+    --tr-band-height: 0.72em;
+    /* The editing toolbar's primary button, in the menu's red. */
+    --theme-accent: var(--tr-red);
+    --theme-accent-ink: #fff;
+
+    /* A warm-brown band carved with tapa-style motifs (bars, X, square spiral, zigzag, diamond);
+       the motifs are cut out, so the paper shows through. One tile is 4 × its height. */
+    --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><path d='M16 4L26 16M26 4L16 16' fill='none' stroke='black' stroke-width='2'/><path d='M31 16V4H43V14H34V7H40V11H37' fill='none' stroke='black' stroke-width='1.6'/><path d='M47 14L50.5 6L54 14L57.5 6L61 14' fill='none' stroke='black' stroke-width='1.8'/><path d='M71 3.5L77.5 10L71 16.5L64.5 10Z' fill='none' stroke='black' stroke-width='1.6'/><circle cx='71' cy='10' r='1.7'/></g></mask><rect width='80' height='20' fill='%235e4130' mask='url(%23m)'/></svg>");
+    /* The band's diamond motif on its own, in red, for the ornaments. */
+    --tr-diamond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1.5L14.5 8L8 14.5L1.5 8Z' fill='none' stroke='%23b4412c' stroke-width='1.6'/><circle cx='8' cy='8' r='1.9' fill='%23b4412c'/></svg>");
+    /* The same motifs, printed faintly on the green page, with a zigzag row between. */
+    --tr-tapa: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40' fill='none' stroke='%231c3526' stroke-width='1.6'><g fill='%231c3526' stroke='none'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><circle cx='71' cy='10' r='1.7'/></g><path d='M16 4L26 16M26 4L16 16M31 16V4H43V14H34V7H40V11H37M47 14L50.5 6L54 14L57.5 6L61 14M71 3.5L77.5 10L71 16.5L64.5 10Z'/><path d='M0 21.5H80M0 38.5H80' stroke-width='1'/><path d='M0 34L5 26L10 34L15 26L20 34L25 26L30 34L35 26L40 34L45 26L50 34L55 26L60 34L65 26L70 34L75 26L80 34'/></svg>");
+    /* Paper: a fine grain, and a broad mottle like the uneven tone of old card stock. */
+    --tr-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.1 0'/></filter><rect width='240' height='240' filter='url(%23g)'/></svg>");
+    --tr-mottle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.24  0 0 0 0.22 -0.07'/></filter><rect width='600' height='600' filter='url(%23m)'/></svg>");
   }
 
   [data-theme='tropical'] body {
     background:
       radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.06), transparent 55%),
+      var(--tr-tapa) center top / 11rem auto,
       var(--bg);
     font-family: var(--tr-serif);
   }
 
   /* ---------- the paper card */
   [data-theme='tropical'] .menu {
-    max-width: 52rem;
+    max-width: 54rem;
     margin: 2.5rem auto;
-    padding: 3.5rem 3.5rem 3rem;
+    padding: 3.5rem 3.5rem 2.75rem;
     color: var(--ink);
     background:
+      var(--tr-grain),
+      var(--tr-mottle),
       radial-gradient(ellipse at center, transparent 55%, var(--tr-paper-edge) 130%),
       var(--tr-paper);
     border-radius: 3px;
@@ -46,9 +63,28 @@
       0 1px 2px rgb(0 0 0 / 0.25),
       0 18px 40px rgb(0 0 0 / 0.35);
   }
+
+  /* A red diamond between two short rules: under the title, and again to close the card. */
+  [data-theme='tropical'] .menu__header::after,
+  [data-theme='tropical'] .menu::after {
+    content: '';
+    display: block;
+    width: 11rem;
+    height: 1rem;
+    margin: 1.4rem auto 0;
+    background:
+      var(--tr-diamond) center / 1rem 1rem no-repeat,
+      linear-gradient(var(--tr-red), var(--tr-red)) left center / calc(50% - 1.1rem) 1.5px no-repeat,
+      linear-gradient(var(--tr-red), var(--tr-red)) right center / calc(50% - 1.1rem) 1.5px no-repeat;
+  }
+  [data-theme='tropical'] .menu::after {
+    width: 7rem;
+    margin-top: 3rem;
+  }
+
   /* ---------- header */
   [data-theme='tropical'] .menu__header {
-    margin-bottom: 2.75rem;
+    margin-bottom: 3rem;
   }
   [data-theme='tropical'] .menu__title {
     font-family: var(--tr-display);
@@ -58,29 +94,21 @@
     color: var(--tr-red);
   }
   [data-theme='tropical'] .menu__subtitle {
-    margin-top: 0.6rem;
+    margin-top: 0.5rem;
     font-family: var(--tr-serif);
     font-style: italic;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
+    color: var(--tr-red);
     opacity: 1;
-  }
-  /* A short hand-drawn wave under the title */
-  [data-theme='tropical'] .menu__header::after {
-    content: '';
-    display: block;
-    width: 7.5rem;
-    height: 0.75rem;
-    margin: 1.25rem auto 0;
-    background: var(--tr-wave) left center / 1.25rem 0.75rem repeat-x;
   }
 
   /* ---------- sections */
   [data-theme='tropical'] .section + .section {
-    margin-top: 2.75rem;
+    margin-top: 3rem;
   }
   /* Bold geometric capitals, centred, with a carved band filling the space on either side. */
   [data-theme='tropical'] .section__name {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
     font-family: var(--tr-heading);
     font-weight: 800;
     font-size: 1.6rem;
@@ -93,52 +121,49 @@
   [data-theme='tropical'] h2.section__name {
     display: flex;
     align-items: center;
-    gap: 0.55em;
+    gap: 0.6em;
   }
   [data-theme='tropical'] h2.section__name::before,
   [data-theme='tropical'] h2.section__name::after {
     content: '';
-    flex: 1 0 2.5rem; /* share the spare width, but never vanish beside a long name */
-    height: 0.8em;
+    /* At least one whole tile, and otherwise a share of the spare width. */
+    flex: 1 0 calc(var(--tr-band-height) * 4);
+    height: var(--tr-band-height);
     translate: 0 -0.06em; /* centre on the capitals rather than the whole line box */
-    /* Anchored at the text, so a whole motif always meets the name; any cut-off tile is at the edge. */
-    background: var(--tr-band) right center / auto 100% repeat-x;
-  }
-  [data-theme='tropical'] h2.section__name::after {
-    background-position: left center;
+    /* `round` fits a whole number of tiles, so no motif is ever cut off at either end. */
+    background: var(--tr-band) left center / auto 100%;
+    background-repeat: round no-repeat;
   }
 
-  /* ---------- drinks: period listings, name in capitals with the ingredients indented below */
+  /* ---------- drinks: a watercolour glass, then the name in bold capitals over the ingredients */
   [data-theme='tropical'] .section__drinks {
-    gap: 1.35rem;
+    gap: 1.75rem;
   }
   [data-theme='tropical'] .drink {
     text-align: left;
-    break-inside: avoid;
   }
   [data-theme='tropical'] .drink__name {
     font-family: var(--tr-serif);
-    font-weight: 400;
-    font-size: 1.15rem;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   [data-theme='tropical'] .drink__ingredients {
-    margin-top: 0.1rem;
-    padding-left: 1.25rem;
+    margin-top: 0.2rem;
     font-family: var(--tr-serif);
     font-size: 1rem;
     line-height: 1.4;
-    opacity: 0.85;
+    color: var(--tr-ink-soft);
+    opacity: 1;
   }
 
-  /* A watercolour sketch of the glass to the left of each drink that names one. Once any drink
-     has a sketch, every drink gets the sketch column, so the names all line up. */
+  /* Every drink gets the sketch column (an unavailable drink leaves it empty), so names line up. */
   [data-theme='tropical'] .menu:has(.drink__glass) .drink {
     display: grid;
-    grid-template-columns: 3.25rem 1fr;
+    grid-template-columns: var(--tr-glass) 1fr;
     grid-template-rows: auto 1fr;
-    column-gap: 1rem;
+    column-gap: 1.1rem;
     align-items: start;
   }
   [data-theme='tropical'] .menu:has(.drink__glass) .drink > :not(.drink__glass) {
@@ -164,28 +189,37 @@
 
   [data-theme='tropical'] .menu__empty {
     font-style: italic;
+    color: var(--tr-ink-soft);
   }
 
-  /* Two columns of drinks when there's room, like a fold-out menu */
+  /* Two drinks to a row when there's room, so neighbours line up across the card. */
   @media (min-width: 46rem) {
     [data-theme='tropical'] .section__drinks {
-      display: block;
-      columns: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 3.5rem;
-    }
-    [data-theme='tropical'] .section__drinks > .drink {
-      margin-bottom: 1.35rem;
+      row-gap: 2rem;
     }
   }
 
   /* ---------- small screens */
   @media (max-width: 30rem) {
+    :root[data-theme='tropical'] {
+      --tr-glass: 2.75rem;
+    }
     [data-theme='tropical'] .menu {
       margin: 1rem 0.5rem;
-      padding: 2.75rem 1.5rem 2.5rem;
+      padding: 2.75rem 1.25rem 2.25rem;
     }
     [data-theme='tropical'] .section__name {
       font-size: 1.3rem;
+    }
+    /* Exactly one tile either side: there's rarely room for more, and never a cut motif. */
+    [data-theme='tropical'] h2.section__name::before,
+    [data-theme='tropical'] h2.section__name::after {
+      flex: 0 0 calc(var(--tr-band-height) * 4);
+    }
+    [data-theme='tropical'] .menu:has(.drink__glass) .drink {
+      column-gap: 0.9rem;
     }
   }
 

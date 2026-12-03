@@ -13,9 +13,17 @@ describe('glassKind', () => {
     expect(glassKind({ glassware: 'pousse-café' })).toBe('cordial');
     expect(glassKind({ glassware: 'julep cup' })).toBe('julep');
   });
-  it('is null when the glass is unknown or not given', () => {
-    expect(glassKind({})).toBeNull();
-    expect(glassKind({ glassware: 'boot' })).toBeNull();
+  it('guesses from the name when no glass is given', () => {
+    expect(glassKind({ name: 'Mai Tai' })).toBe('rocks');
+    expect(glassKind({ name: 'Tom Collins' })).toBe('highball');
+    expect(glassKind({ name: 'Hot Toddy', method: 'Stir on ice.' })).toBe('mug');
+  });
+  it('guesses from the ingredients, then the method', () => {
+    expect(glassKind({ name: 'Bellini', ingredients: ing('Peach puree', 'Prosecco') })).toBe('flute');
+    expect(glassKind({ name: 'Bitter End', ingredients: ing('Campari', 'IPA') })).toBe('highball');
+    expect(glassKind({ name: 'X', method: 'Shake, strain into glass filled with ice.' })).toBe('rocks');
+    expect(glassKind({ name: 'Bijou', method: 'Stir with ice and strain.' })).toBe('coupe');
+    expect(glassKind({ glassware: 'boot' })).toBe('rocks');
   });
 });
 
@@ -53,9 +61,6 @@ describe('drinkGarnishes', () => {
 });
 
 describe('glassLook', () => {
-  it('is null without a glass', () => {
-    expect(glassLook(drink({ ingredients: ing('Gin') }))).toBeNull();
-  });
   it('combines glass, tint and garnish', () => {
     expect(glassLook(drink({ glassware: 'coupe', ingredients: ing('Campari'), garnish: 'Garnish with orange peel.' }))).toEqual({
       glass: 'coupe',

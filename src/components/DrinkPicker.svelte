@@ -3,7 +3,7 @@
   Keyboard: ↑/↓ to move, Enter to add, Escape to clear.
 -->
 <script lang="ts">
-  import { type Drink, menuIngredients } from '../data/dataset';
+  import { type Drink, ingredientLine } from '../data/dataset';
   import type { DrinkSearch } from '../data/search';
 
   let {
@@ -91,7 +91,7 @@
         >
           <span class="picker__name">{drink.name}</span>
           {#if onMenu}<span class="picker__badge">On menu</span>{/if}
-          <span class="picker__detail">{menuIngredients(drink).join(', ')}</span>
+          <span class="picker__detail">{ingredientLine(drink)}</span>
           <span class="picker__source">{drink.source || 'Unknown source'}</span>
         </li>
       {:else}

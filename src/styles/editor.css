@@ -7,13 +7,17 @@
    * light-dark() follows the page's color-scheme, so a dark theme (which sets
    * `color-scheme: dark`) gets dark editing controls even when the OS is in light mode.
    */
+  /*
+   * A theme may set --theme-accent (and --theme-accent-ink, the text on it) to colour the
+   * primary button and focus rings to match; everything else stays neutral.
+   */
   :root {
     --ed-bg: light-dark(#ffffff, #24211b);
     --ed-ink: light-dark(#1f1d1a, #f1ece2);
     --ed-muted: light-dark(#6b665d, #a9a294);
     --ed-line: light-dark(#d9d4ca, #4a453c);
-    --ed-accent: light-dark(#2f5bd3, #7d9cf0);
-    --ed-accent-ink: light-dark(#ffffff, #10131c);
+    --ed-accent: var(--theme-accent, light-dark(#2f5bd3, #7d9cf0));
+    --ed-accent-ink: var(--theme-accent-ink, light-dark(#ffffff, #10131c));
     --ed-hover: light-dark(#eef2fc, #2f3343);
     --ed-shadow: 0 6px 24px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.5));
     --ed-font: system-ui, sans-serif;

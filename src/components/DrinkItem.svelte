@@ -11,7 +11,7 @@
 </script>
 
 <script lang="ts">
-  import { type Drink, menuIngredients } from '../data/dataset';
+  import { type Drink, ingredientLine } from '../data/dataset';
   import { glassLook } from '../data/glass';
   import GlassSketch from './GlassSketch.svelte';
 
@@ -24,7 +24,7 @@
 <li class={['drink', !drink && 'drink--missing']} data-drink-id={id}>
   {#if drink}
     <h3 class="drink__name">{drink.name}</h3>
-    <p class="drink__ingredients">{menuIngredients(drink).join(', ')}</p>
+    <p class="drink__ingredients">{ingredientLine(drink)}</p>
     {#if look}<GlassSketch {look} />{/if}
   {:else}
     <!-- An id this build doesn't know: most likely a link made with newer data. -->
