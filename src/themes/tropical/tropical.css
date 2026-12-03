@@ -1,9 +1,9 @@
 /*
- * Tropical: a mid-century tiki bar menu. A cream paper card on a jungle-green page printed with
- * tapa-cloth motifs; a hand-lettered red title; bold capitals between carved bands for section
- * names; drinks listed in a period serif, each beside a watercolour sketch of its glass.
+ * Tropical: a 1940s tiki bar menu. A cream paper card on a jungle-green page printed with
+ * tapa-cloth motifs; a red brush-script title; slab capitals between carved bands for section
+ * names; drinks listed in Caslon, each beside a watercolour sketch of its glass.
  *
- * One ornament language throughout: the carved motifs of the section bands also make the page
+ * Ornaments: bamboo poles either side of the section names; the carved tapa motifs make the page
  * pattern and, in hibiscus red, the diamond marks under the title and at the foot of the card.
  *
  * Scoped to <html data-theme="tropical"> in the `theme` layer, so it restyles the menu's fixed
@@ -18,18 +18,20 @@
     --tr-paper: #f5eedd;
     --tr-paper-edge: #e4d7bb;
     --tr-red: #a84b35; /* a red faded by years of sun */
-    --tr-display: 'Kavoon', 'Lilita One', fantasy;
-    --tr-heading: 'League Spartan', 'Futura', 'Century Gothic', sans-serif;
-    --tr-serif: 'Old Standard TT', 'Century Schoolbook', Georgia, serif;
+    /* Type a 1940s job printer would have had: a brush script for the name, slab capitals for the
+       sections (Stymie, Memphis), and Caslon for everything else. */
+    --tr-display: 'Yesteryear', 'Brush Script MT', cursive;
+    --tr-heading: 'Rokkitt', 'Rockwell', 'Memphis', serif;
+    --tr-serif: 'Libre Caslon Text', 'Big Caslon', 'Adobe Caslon Pro', Georgia, serif;
     --tr-glass: 4rem;
     --tr-band-height: 0.72em;
     /* The editing toolbar's primary button, in the menu's red. */
     --theme-accent: var(--tr-red);
     --theme-accent-ink: #fff;
 
-    /* A warm-brown band carved with tapa-style motifs (bars, X, square spiral, zigzag, diamond);
-       the motifs are cut out, so the paper shows through. One tile is 4 × its height. */
-    --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><path d='M16 4L26 16M26 4L16 16' fill='none' stroke='black' stroke-width='2'/><path d='M31 16V4H43V14H34V7H40V11H37' fill='none' stroke='black' stroke-width='1.6'/><path d='M47 14L50.5 6L54 14L57.5 6L61 14' fill='none' stroke='black' stroke-width='1.8'/><path d='M71 3.5L77.5 10L71 16.5L64.5 10Z' fill='none' stroke='black' stroke-width='1.6'/><circle cx='71' cy='10' r='1.7'/></g></mask><rect width='80' height='20' fill='%23664a39' mask='url(%23m)'/></svg>");
+    /* Bamboo, reduced to a printer's ornament: a flat pole in the title's red, with square collars for the nodes and the paper showing through for the seams and
+       a stripe or two of highlight. Tiles join collar to collar; one tile is 4 × its height. */
+    --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20' preserveAspectRatio='none'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect width='0.8' height='20'/><rect x='79.2' width='0.8' height='20'/><rect x='8' y='7.2' width='62' height='1.7' rx='0.85'/><rect x='24' y='11.3' width='26' height='1.1' rx='0.55'/></g></mask><g fill='%23a84b35' mask='url(%23m)'><rect y='5' width='80' height='10'/><rect y='3' width='3.6' height='14' rx='0.8'/><rect x='76.4' y='3' width='3.6' height='14' rx='0.8'/></g></svg>");
     /* The band's diamond motif on its own, in red, for the ornaments: drawn freehand, a touch lopsided. */
     --tr-diamond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8.2 1.5Q11.3 4.6 14.5 7.9Q11.2 11.1 7.9 14.6Q4.9 11.4 1.6 8.2Q4.8 4.9 8.2 1.5Z' fill='none' stroke='%23a84b35' stroke-width='1.6' stroke-linejoin='round'/><circle cx='8.1' cy='8.1' r='1.85' fill='%23a84b35'/></svg>");
     /* A pen rule either side of it, wavering a little; stretched to fit. */
@@ -45,6 +47,12 @@
       linear-gradient(180deg, transparent calc(25% - 12px), rgb(120 85 40 / 0.07) calc(25% - 2px), rgb(255 250 235 / 0.28) calc(25% - 0.5px), rgb(120 85 40 / 0.1) calc(25% + 1.5px), transparent calc(25% + 16px)),
       linear-gradient(180deg, transparent calc(50% - 12px), rgb(120 85 40 / 0.07) calc(50% - 2px), rgb(255 250 235 / 0.28) calc(50% - 0.5px), rgb(120 85 40 / 0.1) calc(50% + 1.5px), transparent calc(50% + 16px)),
       linear-gradient(180deg, transparent calc(75% - 12px), rgb(120 85 40 / 0.07) calc(75% - 2px), rgb(255 250 235 / 0.28) calc(75% - 0.5px), rgb(120 85 40 / 0.1) calc(75% + 1.5px), transparent calc(75% + 16px));
+    /* Watermark: an old navigator's chart of imaginary islands, with reefs, a voyaging route and a
+       compass rose. Drawn at a tenth strength, so it only shows on a second look. */
+    --tr-map: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='none' stroke='%235e4130' stroke-linecap='round' stroke-linejoin='round'><g opacity='0.14'><path d='M0 100H400M0 200H400M133 0V300M266 0V300' stroke-width='0.5' stroke-dasharray='4 4'/><path d='M340 88Q341 93 339 96Q338 100 331 99Q325 99 319 96Q312 93 309 93Q305 93 301 92Q297 92 293 90Q290 87 288 83Q286 80 283 78Q281 76 278 73Q275 71 274 68Q272 65 273 63Q273 61 276 60Q279 59 279 57Q279 54 279 50Q278 46 281 45Q284 44 288 44Q292 44 297 44Q301 45 305 49Q308 53 311 56Q314 58 319 60Q325 61 329 65Q333 68 334 72Q335 75 337 79Q338 83 340 88ZM350 93Q352 99 350 104Q348 109 340 108Q332 107 323 103Q315 99 310 99Q306 99 301 99Q295 99 291 95Q286 92 283 87Q281 83 278 80Q275 77 271 74Q267 71 265 67Q264 64 264 61Q265 58 269 57Q272 55 272 52Q273 49 272 44Q271 39 275 37Q279 36 284 36Q289 36 295 37Q301 37 305 43Q310 48 313 51Q317 55 324 57Q331 58 336 63Q342 67 343 72Q345 77 347 82Q349 87 350 93ZM286 55Q286 57 284 58Q283 58 281 59Q280 60 278 60Q277 61 276 61Q274 61 272 61Q271 61 269 60Q268 59 267 58Q266 57 264 57Q262 57 260 56Q258 55 257 54Q257 53 257 51Q257 50 257 49Q258 48 259 48Q261 47 262 47Q263 47 263 45Q264 44 265 43Q266 42 268 43Q269 44 270 46Q272 47 272 47Q273 48 274 48Q275 49 277 49Q278 49 280 50Q283 51 284 52Q286 54 286 55ZM257 39Q257 40 256 41Q256 41 255 42Q255 43 255 44Q254 44 254 45Q254 46 253 47Q252 47 251 46Q250 45 249 45Q249 45 248 46Q246 46 245 46Q244 46 244 45Q243 44 244 43Q244 42 243 41Q243 40 242 39Q242 38 242 37Q243 36 244 35Q245 34 245 34Q246 34 247 34Q248 33 249 34Q250 34 251 35Q251 35 252 35Q253 35 254 35Q255 35 256 35Q258 36 258 37Q258 38 257 39ZM151 174Q154 175 155 178Q157 180 155 183Q153 186 152 189Q151 192 147 195Q142 198 138 200Q134 202 130 204Q126 206 122 206Q118 206 116 205Q113 203 111 203Q108 203 105 203Q102 204 99 204Q95 204 90 205Q84 205 84 202Q83 200 90 196Q96 193 99 191Q102 189 103 187Q104 185 106 183Q108 181 111 179Q113 176 117 174Q121 172 124 173Q128 173 131 173Q135 172 140 171Q144 170 146 172Q149 173 151 174ZM160 170Q164 171 165 174Q167 177 165 181Q163 185 161 189Q159 193 154 196Q148 200 143 203Q137 205 132 208Q128 211 122 211Q117 211 114 209Q111 207 108 207Q105 207 101 208Q97 208 92 208Q88 209 80 209Q73 209 73 206Q72 203 80 199Q88 194 92 191Q96 189 97 186Q98 184 101 181Q104 179 108 175Q111 172 116 169Q121 167 125 168Q129 169 134 168Q139 167 145 166Q151 164 154 166Q156 168 160 170ZM158 204Q159 205 160 206Q161 208 161 210Q161 211 160 213Q159 214 157 214Q155 215 154 215Q153 215 151 215Q150 216 148 216Q147 216 146 215Q145 214 145 212Q144 211 144 210Q143 209 142 208Q141 207 140 206Q139 205 140 204Q140 202 140 201Q141 200 142 199Q143 198 144 198Q146 197 147 197Q148 196 149 196Q150 196 151 195Q153 195 154 195Q155 196 156 197Q157 198 158 199Q159 200 158 201Q158 203 158 204ZM220 160Q219 161 217 161Q216 162 214 161Q213 161 211 161Q210 162 208 161Q207 161 205 160Q204 159 203 158Q202 156 202 155Q202 153 201 152Q200 150 199 149Q198 147 198 146Q199 144 199 143Q199 141 201 140Q202 139 203 139Q204 139 206 139Q207 139 209 139Q210 139 211 140Q213 141 214 141Q215 142 217 143Q218 143 220 145Q221 146 222 148Q223 149 223 151Q223 153 222 154Q222 156 221 157Q221 159 220 160ZM223 163Q221 164 219 165Q217 165 215 165Q213 164 212 165Q210 165 208 165Q206 164 204 163Q202 162 201 160Q199 158 199 156Q199 154 198 152Q197 150 195 148Q194 146 195 144Q195 142 196 141Q196 139 198 137Q199 136 201 136Q203 135 205 136Q206 136 208 136Q210 136 212 137Q213 138 215 139Q216 140 218 141Q221 141 223 143Q224 145 225 147Q226 149 226 151Q227 154 226 156Q225 158 225 160Q224 161 223 163ZM346 226Q348 228 348 231Q348 233 347 234Q345 236 344 238Q343 241 341 243Q339 244 335 244Q332 243 329 243Q326 243 324 242Q321 241 319 239Q317 237 317 234Q316 232 316 230Q315 228 315 227Q314 225 313 223Q312 221 311 219Q310 216 313 215Q315 214 318 213Q320 213 322 211Q323 209 326 208Q328 207 331 207Q334 208 336 210Q338 211 339 213Q340 215 341 217Q341 219 342 220Q342 222 343 223Q344 225 346 226ZM350 227Q353 229 353 232Q354 235 352 237Q349 239 348 242Q347 245 344 248Q341 250 337 249Q333 249 329 248Q325 248 322 247Q318 246 316 243Q314 240 313 237Q312 234 312 232Q311 229 310 227Q310 225 308 222Q306 220 305 216Q304 213 308 212Q311 210 314 210Q317 209 319 207Q321 205 324 203Q327 201 331 202Q335 203 337 205Q340 207 342 210Q343 212 344 215Q345 217 345 219Q346 221 347 223Q348 224 350 227ZM74 103Q73 104 73 105Q73 107 71 106Q69 106 67 105Q65 104 63 104Q62 103 60 103Q59 102 57 102Q56 102 54 101Q51 100 50 98Q48 97 48 95Q47 94 46 92Q46 91 45 89Q45 88 45 86Q44 84 46 84Q48 84 50 84Q52 85 53 85Q54 84 56 85Q58 85 59 87Q61 88 63 88Q64 89 66 90Q68 91 69 92Q70 94 71 95Q73 96 74 98Q74 99 74 101Q74 102 74 103Z' stroke-width='0.5'/><path d='M330 84Q331 87 330 90Q329 92 324 92Q319 91 314 89Q310 87 307 87Q304 87 301 87Q299 87 296 85Q293 83 292 80Q290 78 288 76Q287 74 284 73Q282 71 281 69Q280 67 281 65Q281 63 283 63Q285 62 285 60Q285 59 285 56Q284 53 287 52Q289 51 292 51Q295 51 298 51Q302 52 304 55Q307 58 309 60Q311 62 315 63Q319 64 322 66Q325 69 326 71Q327 74 328 77Q329 80 330 84ZM282 55Q282 56 281 56Q279 57 278 57Q277 58 276 58Q275 58 274 59Q273 59 272 59Q271 59 269 58Q268 57 268 56Q267 56 266 56Q264 56 263 55Q261 55 261 54Q260 53 260 52Q260 51 261 50Q261 49 262 49Q263 49 264 48Q265 48 265 47Q265 46 266 46Q267 45 268 46Q270 46 270 47Q271 48 272 49Q272 49 273 49Q274 50 275 50Q276 50 278 51Q279 51 281 52Q282 54 282 55ZM256 39Q255 40 255 41Q254 41 254 42Q254 42 253 43Q253 43 253 44Q253 45 252 45Q251 45 251 44Q250 44 249 44Q249 44 248 44Q247 45 246 45Q246 44 245 44Q245 43 245 42Q245 41 245 41Q245 40 244 39Q244 38 244 38Q245 37 245 36Q246 36 247 36Q247 35 248 35Q249 35 249 35Q250 36 250 36Q251 36 251 36Q252 36 253 36Q254 36 255 36Q256 37 256 38Q256 38 256 39ZM144 178Q146 179 147 181Q148 182 146 185Q145 187 144 189Q143 191 140 194Q137 196 134 197Q131 199 128 200Q125 202 122 202Q119 202 117 201Q115 199 114 199Q112 199 110 200Q107 200 105 200Q102 201 98 201Q94 201 94 199Q93 197 98 195Q103 192 105 191Q107 189 108 188Q108 186 110 185Q112 183 114 181Q116 180 118 178Q121 176 124 177Q126 178 129 177Q131 177 135 176Q138 175 140 176Q142 177 144 178ZM156 204Q156 205 157 206Q158 207 158 208Q158 210 157 211Q157 212 155 212Q154 212 153 212Q152 212 151 213Q150 213 149 213Q148 213 147 213Q146 212 146 210Q146 209 145 209Q145 208 144 207Q143 207 143 206Q142 205 142 204Q143 203 143 202Q143 201 144 200Q145 200 146 200Q147 199 148 199Q148 199 149 198Q150 198 151 198Q152 198 153 198Q154 198 155 199Q155 200 156 200Q156 201 156 202Q156 203 156 204ZM217 157Q217 158 215 158Q214 159 213 158Q212 158 211 158Q210 159 209 158Q208 158 207 158Q205 157 205 156Q204 155 204 153Q204 152 203 151Q202 150 202 149Q201 148 201 147Q202 146 202 145Q202 144 203 143Q204 142 205 142Q206 142 207 142Q208 142 209 142Q210 142 211 143Q212 143 213 144Q214 144 215 145Q216 145 217 146Q218 147 219 148Q219 150 219 151Q220 152 219 153Q219 154 218 156Q218 157 217 157ZM341 226Q343 228 343 229Q344 231 342 232Q341 233 340 235Q340 237 338 238Q336 239 334 239Q332 239 329 239Q327 239 325 238Q323 237 322 236Q321 234 320 232Q320 230 319 229Q319 228 319 226Q318 225 317 224Q316 222 316 220Q315 218 317 218Q319 217 321 216Q323 216 324 215Q325 214 327 213Q328 212 330 212Q333 213 334 214Q336 215 337 216Q338 218 338 219Q338 221 339 222Q339 223 339 224Q340 225 341 226ZM70 101Q70 102 70 103Q69 104 68 103Q67 103 65 102Q63 102 62 101Q61 101 60 101Q59 101 58 100Q57 100 55 99Q54 99 52 97Q51 96 51 95Q50 94 50 93Q49 92 49 91Q49 90 49 88Q48 87 50 87Q51 87 53 87Q54 88 55 87Q56 87 57 87Q58 88 60 89Q61 90 62 90Q63 90 64 91Q66 92 67 93Q67 94 68 95Q69 96 70 97Q71 98 70 99Q70 100 70 101ZM25 41Q26 42 25 42Q25 43 25 44Q24 44 23 44Q22 44 22 44Q22 43 22 42Q21 42 21 41Q22 40 22 40Q23 40 23 39Q24 39 25 40Q25 40 25 41ZM37 45Q38 46 37 47Q37 48 36 49Q35 49 34 49Q33 49 33 48Q32 48 32 47Q32 46 32 45Q32 44 33 44Q33 43 34 43Q35 43 36 44Q37 44 37 45ZM46 51Q46 51 46 52Q45 53 45 54Q44 54 43 55Q42 55 41 54Q40 53 40 52Q40 51 40 50Q40 49 41 49Q42 48 43 48Q44 48 45 49Q45 50 46 51ZM55 56Q55 56 55 57Q55 58 54 58Q54 59 53 59Q52 59 52 58Q51 58 51 57Q51 56 51 56Q51 55 52 55Q52 54 53 54Q54 54 54 55Q55 55 55 56ZM64 59Q64 60 64 61Q64 61 63 62Q62 63 61 63Q60 63 60 62Q59 61 58 61Q58 60 58 59Q58 57 59 57Q60 56 61 56Q62 56 63 57Q64 58 64 59ZM233 201Q233 202 233 203Q233 203 232 204Q231 204 230 204Q230 204 229 204Q228 203 228 202Q228 202 228 201Q229 200 229 200Q230 200 230 200Q231 200 232 200Q232 200 233 201ZM242 194Q242 195 242 196Q242 197 241 197Q240 198 239 198Q238 198 237 197Q236 197 236 196Q236 195 236 194Q236 193 237 192Q238 192 239 192Q240 192 241 193Q241 193 242 194ZM247 188Q247 189 247 189Q247 190 246 191Q245 191 245 191Q244 191 243 191Q242 190 242 189Q242 189 242 188Q242 187 243 186Q244 186 245 186Q245 186 246 187Q246 187 247 188ZM257 182Q257 183 257 184Q256 185 256 185Q255 186 254 186Q253 186 253 185Q252 185 252 184Q251 183 252 182Q252 182 253 181Q253 180 254 180Q255 180 256 181Q257 181 257 182ZM303 281Q303 282 303 282Q303 283 303 283Q302 284 302 284Q301 284 301 283Q300 283 300 283Q299 282 300 281Q300 280 300 280Q301 280 302 280Q302 280 303 280Q303 281 303 281ZM315 278Q315 279 315 279Q314 280 314 281Q313 281 312 281Q311 281 310 281Q310 280 309 279Q309 279 310 278Q310 277 311 277Q311 276 312 276Q313 276 314 277Q314 277 315 278ZM324 273Q324 274 324 275Q324 275 323 276Q323 276 322 276Q321 276 321 276Q320 275 320 275Q320 274 320 273Q320 273 321 272Q321 272 322 272Q323 272 323 272Q324 273 324 273ZM334 273Q334 274 334 274Q334 275 333 276Q332 276 332 276Q331 276 330 276Q329 275 329 275Q329 274 329 273Q329 272 330 271Q331 271 332 271Q333 271 333 271Q334 272 334 273Z' stroke-width='1.2' fill='%235e4130' fill-opacity='0.25'/><ellipse stroke-width='0.8' cx='180' cy='95' rx='9' ry='6'/><ellipse stroke-width='0.8' cx='180' cy='95' rx='13' ry='9' stroke-dasharray='1.5 2.5'/><ellipse stroke-width='0.8' cx='85' cy='245' rx='7' ry='5'/><ellipse stroke-width='0.8' cx='85' cy='245' rx='11' ry='8' stroke-dasharray='1.5 2.5'/><ellipse stroke-width='0.8' cx='360' cy='140' rx='8' ry='5'/><ellipse stroke-width='0.8' cx='360' cy='140' rx='12' ry='8' stroke-dasharray='1.5 2.5'/><ellipse stroke-width='0.8' cx='240' cy='255' rx='6' ry='4'/><ellipse stroke-width='0.8' cx='240' cy='255' rx='10' ry='7' stroke-dasharray='1.5 2.5'/><path d='M79 174h0.1M371 182h0.1M180 154h0.1M313 158h0.1M218 176h0.1M356 229h0.1M324 93h0.1M240 235h0.1M281 268h0.1M350 58h0.1M208 116h0.1M102 153h0.1M374 221h0.1M65 88h0.1M159 251h0.1M191 66h0.1' stroke-width='2.4'/><path d='M60 95C110 70 150 80 180 95S230 130 210 150S150 185 120 190M210 150C250 120 280 95 300 70M210 150C260 175 300 200 330 225' stroke-width='0.8' stroke-dasharray='0.1 3.5'/><circle cx='45' cy='260' r='15' stroke-width='0.6'/><circle cx='45' cy='260' r='26' stroke-width='0.5' stroke-dasharray='1 2'/><path d='M41.0 260.0L45.0 238.0L49.0 260.0M42.9 257.9L53.5 251.5L47.1 262.1M45.0 256.0L67.0 260.0L45.0 264.0M47.1 257.9L53.5 268.5L42.9 262.1M49.0 260.0L45.0 282.0L41.0 260.0M47.1 262.1L36.5 268.5L42.9 257.9M45.0 264.0L23.0 260.0L45.0 256.0M42.9 262.1L36.5 251.5L47.1 257.9Z' stroke-width='0.8' fill='%235e4130' fill-opacity='0.3'/></g></svg>");
+    /* Worn ink, used as a mask: pinholes where the ink didn't take, over broad patches where the
+       red printed thin. Noise thresholded to alpha; the two layers multiply. */
+    --tr-wear: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='80'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' seed='3' stitchTiles='stitch' result='s'/><feColorMatrix in='s' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -24 0 0 0 17.8' result='sa'/><feTurbulence type='fractalNoise' baseFrequency='0.02 0.05' numOctaves='2' seed='8' stitchTiles='stitch' result='b'/><feColorMatrix in='b' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.2 0 0 0 1.5' result='ba'/><feComposite in='sa' in2='ba' operator='arithmetic' k1='1'/></filter><rect width='240' height='80' filter='url(%23w)'/></svg>");
     /* Foxing: scattered rust-brown spots, from noise cut off at a high threshold. */
     --tr-foxing: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.11' numOctaves='2' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.3  0 0 0 0 0.12  24 0 0 0 -17.6'/><feComponentTransfer><feFuncA type='linear' slope='0.16'/></feComponentTransfer></filter><rect width='520' height='520' filter='url(%23f)'/></svg>");
   }
@@ -75,12 +83,13 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    /* Old paper, top to bottom: grain; foxing spots; a broad mottle; a faint ring where a glass
+    /* Old paper, top to bottom: grain; foxing spots; the chart watermark; a broad mottle; a faint ring where a glass
        once stood; a soft fold or three (see --tr-creases); edges toasted darker and yellower than the
        centre; and the paper itself. */
     background:
       var(--tr-grain),
       var(--tr-foxing) 0 0 / 520px 520px,
+      var(--tr-map) left 50% bottom 0.75rem / min(92%, 46rem) auto no-repeat,
       var(--tr-mottle),
       radial-gradient(circle at 91% 5.5%, transparent 0 2.55rem, rgb(140 92 38 / 0.07) 2.65rem, rgb(140 92 38 / 0.16) 2.78rem, rgb(140 92 38 / 0.05) 2.9rem, transparent 3.05rem),
       var(--tr-creases),
@@ -166,9 +175,13 @@
   [data-theme='tropical'] .menu__title {
     font-family: var(--tr-display);
     font-weight: 400;
-    font-size: clamp(2rem, 9vw, 4rem);
-    line-height: 1.05;
+    font-size: clamp(2.6rem, 11vw, 4.75rem);
+    line-height: 1.1;
     color: var(--tr-red);
+  }
+  /* Brush lettering rides uphill, as a sign painter's script does. */
+  [data-theme='tropical'] h1.menu__title {
+    rotate: -3deg;
   }
   /* Printed on a cheap two-colour press: the red plate didn't quite line up, leaving a faint
      second impression beside the first. */
@@ -176,10 +189,10 @@
     text-shadow: 1.5px 1px 0 rgb(196 92 64 / 0.3);
   }
   [data-theme='tropical'] .menu__subtitle {
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
     font-family: var(--tr-serif);
     font-style: italic;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     color: var(--tr-red);
     opacity: 1;
   }
@@ -189,22 +202,30 @@
   [data-theme='tropical'] .menu:not(.menu--editing) :is(.menu__title, .menu__subtitle, .section__name, .drink__name, .drink__ingredients) {
     filter: url(#dm-press);
   }
+  /* Everything printed from the red plate is worn: spotty, and paler in patches. `no-clip` so the
+     mask doesn't crop script swashes or the misregistered shadow that spill past the box. */
+  [data-theme='tropical'] .menu:not(.menu--editing) :is(h1.menu__title, .menu__subtitle, h2.section__name),
+  [data-theme='tropical'] .menu:not(.menu--editing) .menu__header::after,
+  [data-theme='tropical'] .menu:not(.menu--editing)::after {
+    mask: var(--tr-wear) 0 0 / 240px 80px repeat;
+    mask-clip: no-clip;
+  }
 
   /* ---------- sections */
   [data-theme='tropical'] .section + .section {
     margin-top: 3rem;
   }
-  /* Bold geometric capitals, centred, with a carved band filling the space on either side. */
+  /* Heavy slab capitals, centred, with a bamboo pole filling the space on either side. */
   [data-theme='tropical'] .section__name {
     margin-bottom: 1.75rem;
     font-family: var(--tr-heading);
     font-weight: 800;
-    font-size: 1.6rem;
+    font-size: 1.7rem;
     line-height: 1.05;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     text-align: center;
-    color: var(--ink);
+    color: var(--tr-red);
   }
   [data-theme='tropical'] h2.section__name {
     display: flex;
@@ -218,10 +239,13 @@
     flex: 1 0 calc(var(--tr-band-height) * 4);
     height: var(--tr-band-height);
     translate: 0 -0.06em; /* centre on the capitals rather than the whole line box */
-    /* `round` fits a whole number of tiles, so no motif is ever cut off at either end. */
-    background: var(--tr-band) left center / auto 100%;
+    /* `round` fits a whole number of tiles, so no motif is ever cut off at either end. It stretches
+       each tile a little to do so; the band's SVG has preserveAspectRatio='none' so its drawing
+       stretches with the tile, rather than sitting centred in it with gaps either side. That also
+       drops the SVG's own proportions, so the tile's width is given here, not left to `auto`. */
+    background: var(--tr-band) left center / calc(var(--tr-band-height) * 4) 100%;
     background-repeat: round no-repeat;
-    filter: url(#dm-ink); /* carved by hand: the motifs waver a little */
+    filter: url(#dm-ink); /* drawn by hand: the pole wavers a little */
   }
 
   /* ---------- drinks: a watercolour glass, then the name in bold capitals over the ingredients */
@@ -234,15 +258,15 @@
   [data-theme='tropical'] .drink__name {
     font-family: var(--tr-serif);
     font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.06em;
+    font-size: 0.98rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   [data-theme='tropical'] .drink__ingredients {
-    margin-top: 0.2rem;
+    margin-top: 0.25rem;
     font-family: var(--tr-serif);
-    font-size: 1rem;
-    line-height: 1.4;
+    font-size: 0.95rem;
+    line-height: 1.5;
     color: var(--tr-ink-soft);
     opacity: 1;
   }
