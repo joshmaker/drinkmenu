@@ -3,6 +3,8 @@
   - dm-wash: watercolour. Wobbles the edges, mottles the paint a little,
     and darkens the rim of each wash where the pigment would pool as it dries.
   - dm-line: a pen line drawn by hand, gently wavering.
+  - dm-hatch: fine horizontal rules, for themes that fill drinks with engraved lines rather than
+    paint. Coloured by --sketch-hatch.
   Not display:none, which would switch the filters off in some browsers.
 -->
 <svg class="sketch-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -24,6 +26,9 @@
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="2" result="warp" />
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
   </filter>
+  <pattern id="dm-hatch" width="6" height="3" patternUnits="userSpaceOnUse">
+    <rect width="6" height="1.2" style="fill: var(--sketch-hatch, currentColor)" />
+  </pattern>
 </svg>
 
 <style>

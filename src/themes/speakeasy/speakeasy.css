@@ -1,6 +1,7 @@
 /*
  * Speakeasy: Art Deco, after-hours. Deep green-black, brass gold, cream type.
- * A thin double gold frame around the menu, and section names set sideways beside their drinks.
+ * A thin double gold frame around the menu, section names set sideways beside their drinks, and
+ * each drink's glass drawn in fine gold line work.
  *
  * Everything is scoped to <html data-theme="speakeasy"> and sits in the `theme` layer, so it
  * overrides the plain base layout but never the editor's controls.
@@ -16,7 +17,11 @@
     --sp-deco: 'Poiret One', 'Josefin Sans', sans-serif;
     --sp-sans: 'Josefin Sans', system-ui, sans-serif;
     --sp-serif: 'Cormorant Garamond', Georgia, serif;
-    --sp-frame-gap: 6px;
+    --sp-frame-gap: 7px; /* outer rule to inner rule */
+    --sp-frame-cut: 28px; /* how far the outer rule's diagonal corners cut in */
+    --sp-frame-hole: 1rem; /* half the break in the top and bottom rules around each diamond */
+    --sp-glass: 2.75rem;
+    --sketch-hatch: var(--sp-gold);
   }
 
   [data-theme='speakeasy'] body {
@@ -26,34 +31,69 @@
     font-family: var(--sp-sans);
   }
 
-  /* ---------- the frame: a thin double gold rule with a diamond at top and bottom */
+  /* ---------- the frame: two thin gold rules with a diamond at top and bottom. The outer rule's
+     corners are cut on the diagonal, deep enough to cross the inner rule's square corners.
+     The lines and diamonds are a mask over one gold gradient, so the metal's sheen runs smoothly
+     across the whole frame, and the lines stay 1px at any size. */
   [data-theme='speakeasy'] .menu {
     position: relative;
     max-width: 40rem;
     margin: 2.5rem auto;
-    padding: 3.5rem 2.5rem 3rem;
-    border: 1px solid var(--sp-gold);
-    box-shadow:
-      0 0 0 var(--sp-frame-gap) var(--bg),
-      0 0 0 calc(var(--sp-frame-gap) + 1px) var(--sp-gold);
-  }
-  [data-theme='speakeasy'] .menu::before,
-  [data-theme='speakeasy'] .menu::after {
-    content: '◆';
-    position: absolute;
-    left: 50%;
-    translate: -50% -50%;
-    padding: 0 0.6rem;
-    font-size: 0.85rem;
-    line-height: 1;
-    color: var(--sp-gold);
-    background: var(--bg);
+    padding: calc(3.5rem + var(--sp-frame-gap)) calc(2.5rem + var(--sp-frame-gap)) calc(3rem + var(--sp-frame-gap));
   }
   [data-theme='speakeasy'] .menu::before {
-    top: calc(var(--sp-frame-gap) / -2);
-  }
-  [data-theme='speakeasy'] .menu::after {
-    top: calc(100% + var(--sp-frame-gap) / 2);
+    --line: linear-gradient(#000, #000);
+    --cut-edge: calc(100% - 2 * var(--sp-frame-cut));
+    --inner-edge: calc(100% - 2 * var(--sp-frame-gap));
+    /* top and bottom rules stop short of the middle, leaving room for the diamonds */
+    --cut-half: calc(50% - var(--sp-frame-cut) - var(--sp-frame-hole));
+    --inner-half: calc(50% - var(--sp-frame-gap) - var(--sp-frame-hole));
+    /* a 1px diagonal across a corner square; the direction picks which diagonal */
+    --diag-a: linear-gradient(to bottom right, transparent calc(50% - 0.6px), #000 calc(50% - 0.6px), #000 calc(50% + 0.6px), transparent calc(50% + 0.6px));
+    --diag-b: linear-gradient(to bottom left, transparent calc(50% - 0.6px), #000 calc(50% - 0.6px), #000 calc(50% + 0.6px), transparent calc(50% + 0.6px));
+    --diamond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 0L10 5L5 10L0 5Z'/></svg>");
+    --diamond-size: 9px;
+    --diamond-inset: calc(var(--sp-frame-gap) / 2 + 0.5px - var(--diamond-size) / 2);
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* Mask positions use only the two- and four-value forms: Firefox rejects three-value
+       positions in a mask (Chrome allows them), which voids the whole mask and floods the menu
+       with gold. */
+    /* A soft sweep of light and shade across the gold, like brushed brass. */
+    background: linear-gradient(
+      125deg,
+      #a8843f 0%,
+      #d9bb76 22%,
+      #b8944c 42%,
+      #e6cf94 60%,
+      #b38f48 80%,
+      #cfae67 100%
+    );
+    mask:
+      /* outer rule: straight runs between the cut corners (top and bottom in two halves) */
+      var(--line) left var(--sp-frame-cut) top 0 / var(--cut-half) 1px no-repeat,
+      var(--line) right var(--sp-frame-cut) top 0 / var(--cut-half) 1px no-repeat,
+      var(--line) left var(--sp-frame-cut) bottom 0 / var(--cut-half) 1px no-repeat,
+      var(--line) right var(--sp-frame-cut) bottom 0 / var(--cut-half) 1px no-repeat,
+      var(--line) left center / 1px var(--cut-edge) no-repeat,
+      var(--line) right center / 1px var(--cut-edge) no-repeat,
+      /* outer rule: the diagonal corners */
+      var(--diag-a) left top / var(--sp-frame-cut) var(--sp-frame-cut) no-repeat,
+      var(--diag-b) right top / var(--sp-frame-cut) var(--sp-frame-cut) no-repeat,
+      var(--diag-b) left bottom / var(--sp-frame-cut) var(--sp-frame-cut) no-repeat,
+      var(--diag-a) right bottom / var(--sp-frame-cut) var(--sp-frame-cut) no-repeat,
+      /* inner rule: a plain rectangle, inset by the gap */
+      var(--line) left var(--sp-frame-gap) top var(--sp-frame-gap) / var(--inner-half) 1px no-repeat,
+      var(--line) right var(--sp-frame-gap) top var(--sp-frame-gap) / var(--inner-half) 1px no-repeat,
+      var(--line) left var(--sp-frame-gap) bottom var(--sp-frame-gap) / var(--inner-half) 1px no-repeat,
+      var(--line) right var(--sp-frame-gap) bottom var(--sp-frame-gap) / var(--inner-half) 1px no-repeat,
+      var(--line) left var(--sp-frame-gap) top var(--sp-frame-gap) / 1px var(--inner-edge) no-repeat,
+      var(--line) right var(--sp-frame-gap) top var(--sp-frame-gap) / 1px var(--inner-edge) no-repeat,
+      /* the diamonds, centred between the rules in the breaks left for them */
+      var(--diamond) left 50% top var(--diamond-inset) / var(--diamond-size) var(--diamond-size) no-repeat,
+      var(--diamond) left 50% bottom var(--diamond-inset) / var(--diamond-size) var(--diamond-size) no-repeat;
   }
 
   /* ---------- header */
@@ -147,6 +187,92 @@
     opacity: 0.8;
   }
 
+  /* ---------- glass illustrations: crisp gold line work, like an engraved Deco bar card.
+     One colour (gold, with the page's black for cut-outs), no paint, no tilt. */
+  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink {
+    display: grid;
+    grid-template-columns: 1fr var(--sp-glass);
+    grid-template-rows: 1fr auto auto 1fr auto; /* name and ingredients centred on the glass */
+    column-gap: 1.25rem;
+    align-items: start;
+    text-align: left;
+  }
+  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > :not(.drink__glass) {
+    grid-column: 1;
+  }
+  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > .drink__name {
+    grid-row: 2;
+  }
+  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > .drink__ingredients {
+    grid-row: 3;
+  }
+  [data-theme='speakeasy'] .menu:has(.drink__glass) .drink > .drink__controls {
+    grid-row: 5;
+  }
+  [data-theme='speakeasy'] .drink__glass {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  [data-theme='speakeasy'] .drink__glass * {
+    filter: none; /* no watercolour or wobble: clean, ruled lines */
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__body,
+  [data-theme='speakeasy'] .drink__glass .garnish__pith,
+  [data-theme='speakeasy'] .drink__glass .garnish__shine,
+  [data-theme='speakeasy'] .drink__glass .glass__glint {
+    fill: none;
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__liquid {
+    fill: url(#dm-hatch);
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__surface {
+    fill: var(--sp-gold);
+    opacity: 1;
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__ink {
+    stroke: var(--sp-gold);
+    stroke-width: 1.1;
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__metal {
+    fill: url(#dm-hatch);
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__ice,
+  [data-theme='speakeasy'] .drink__glass .glass__crushed,
+  [data-theme='speakeasy'] .drink__glass .garnish__fruit {
+    fill: var(--bg); /* cut out of the hatching */
+    stroke: var(--sp-gold);
+    stroke-width: 0.8;
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__bubbles,
+  [data-theme='speakeasy'] .drink__glass .garnish__segments,
+  [data-theme='speakeasy'] .drink__glass .garnish__leaf-line,
+  [data-theme='speakeasy'] .drink__glass .glass__pick {
+    stroke: var(--sp-gold);
+    stroke-width: 0.6;
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__straw,
+  [data-theme='speakeasy'] .drink__glass .garnish__twist {
+    stroke: var(--sp-gold);
+    stroke-width: 1.1;
+  }
+  [data-theme='speakeasy'] .drink__glass .glass__salt {
+    stroke: var(--ink);
+    stroke-width: 1.1;
+  }
+  [data-theme='speakeasy'] .drink__glass .garnish__mint {
+    fill: var(--bg);
+    stroke: var(--sp-gold);
+    stroke-width: 0.6;
+  }
+  [data-theme='speakeasy'] .drink__glass .garnish__dust {
+    fill: var(--sp-gold);
+  }
+
   [data-theme='speakeasy'] .menu__empty {
     font-family: var(--sp-serif);
     font-style: italic;
@@ -156,8 +282,9 @@
   /* ---------- small screens: a tighter frame */
   @media (max-width: 30rem) {
     [data-theme='speakeasy'] .menu {
-      margin: 1.25rem 0.75rem;
-      padding: 2.5rem 1.25rem 2rem;
+      --sp-frame-cut: 20px;
+      margin: 1rem 0.5rem;
+      padding: calc(2.5rem + var(--sp-frame-gap)) calc(1.25rem + var(--sp-frame-gap)) calc(2rem + var(--sp-frame-gap));
     }
     [data-theme='speakeasy'] .menu:has(.section__name) .section {
       grid-template-columns: 1.75rem 1fr;
@@ -165,6 +292,12 @@
     }
     [data-theme='speakeasy'] h2.section__name {
       font-size: 1.1rem;
+    }
+    :root[data-theme='speakeasy'] {
+      --sp-glass: 2.25rem;
+    }
+    [data-theme='speakeasy'] .menu:has(.drink__glass) .drink {
+      column-gap: 0.9rem;
     }
   }
 
