@@ -1,15 +1,23 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import MenuView from './components/MenuView.svelte';
+  import Toolbar from './components/Toolbar.svelte';
   import { type DrinkIndex, indexDrinks, loadDrinks } from './data/dataset';
+  import type { DrinkSearch } from './data/search';
   import { decodeMenu, encodeMenu } from './model/codec';
-  import type { Menu } from './model/menu';
+  import { createLinkWriter } from './model/linkWriter';
+  import { emptyMenu, type Menu } from './model/menu';
 
-  type Link = { status: 'loading' } | { status: 'none' } | { status: 'invalid' } | { status: 'ok'; menu: Menu };
+  type Page = 'loading' | 'invalid' | 'menu';
 
   let drinks = $state<DrinkIndex | null>(null);
   let loadError = $state<string | null>(null);
-  let link = $state<Link>({ status: 'loading' });
+  let page = $state<Page>('loading');
+  let menu = $state<Menu>(emptyMenu());
+  let editing = $state(false);
+  let search = $state<DrinkSearch | null>(null);
+
+  const linkWriter = createLinkWriter();
 
   loadDrinks()
     .then((d) => (drinks = indexDrinks(d)))
@@ -20,10 +28,18 @@
   async function readLink() {
     const run = ++latest;
     const hash = location.hash.slice(1);
-    const result: Link = hash
-      ? await decodeMenu(hash).then((menu) => (menu ? { status: 'ok', menu } : { status: 'invalid' }))
-      : { status: 'none' };
-    if (run === latest) link = result;
+    const decoded = hash ? await decodeMenu(hash) : emptyMenu();
+    if (run !== latest) return;
+    linkWriter.cancel();
+    if (!decoded) {
+      page = 'invalid';
+      editing = false;
+      return;
+    }
+    menu = decoded;
+    page = 'menu';
+    // A link with a menu opens for reading; no menu at all means someone is starting one.
+    editing = !hash;
   }
 
   onMount(() => {
@@ -32,26 +48,40 @@
     return () => removeEventListener('hashchange', readLink);
   });
 
+  // While editing, every change to the menu is written to the address bar.
+  // (Only while editing, so just opening a link never rewrites it.)
   $effect(() => {
-    document.title = link.status === 'ok' && link.menu.title ? link.menu.title : 'Drink Menu';
+    if (editing) linkWriter.update($state.snapshot(menu) as Menu);
   });
 
-  /** Until the editor exists (Phase 3), a way to see a menu without hand-crafting a link. */
-  async function openSample() {
-    if (!drinks) return;
-    const all = [...drinks.values()].filter((d) => !d.hidden);
-    const pick = (...names: string[]) =>
-      names.map((n) => all.find((d) => d.name === n)?.id).filter((id): id is number => id !== undefined);
-    location.hash = await encodeMenu({
-      title: 'The Velvet Room',
-      subtitle: 'Cocktails & Conversation',
-      theme: 'speakeasy',
-      sections: [
-        { drinks: pick('Negroni', 'Daiquiri') },
-        { name: 'Stirred', drinks: pick('Manhattan', 'Martinez', 'Boulevardier') },
-        { name: 'Shaken', drinks: pick('Last Word', 'Pisco Sour', 'Bramble') },
-      ],
-    });
+  // Search code and its index are only needed once someone edits.
+  $effect(() => {
+    if (editing && drinks && !search) {
+      const all = drinks;
+      import('./data/search').then((m) => (search = m.createDrinkSearch(all.values())));
+    }
+  });
+
+  $effect(() => {
+    document.title = menu.title || 'Drink Menu';
+  });
+
+  async function copyLink(): Promise<boolean> {
+    await linkWriter.flush();
+    try {
+      await navigator.clipboard.writeText(location.href);
+      return true;
+    } catch {
+      // Clipboard can be blocked (permissions, insecure context): let the person copy it by hand.
+      prompt('Copy this link to share your menu:', location.href);
+      return false;
+    }
+  }
+
+  function startNew() {
+    menu = emptyMenu();
+    page = 'menu';
+    editing = true;
   }
 
   if (import.meta.env.DEV) {
@@ -65,20 +95,19 @@
     <h1>Drink Menu</h1>
     <p>Couldn't load the cocktail list ({loadError}). Try reloading the page.</p>
   </main>
-{:else if !drinks || link.status === 'loading'}
+{:else if !drinks || page === 'loading'}
   <main class="notice" aria-busy="true"><p>Loading…</p></main>
-{:else if link.status === 'ok'}
-  <main><MenuView menu={link.menu} {drinks} /></main>
-{:else}
+{:else if page === 'invalid'}
   <main class="notice">
     <h1>Drink Menu</h1>
-    {#if link.status === 'invalid'}
-      <p role="alert">This menu link looks damaged or incomplete. Check that it was copied in full.</p>
-    {:else}
-      <p>There's no menu in this link yet. The menu editor is coming soon.</p>
-    {/if}
-    <p><button type="button" onclick={openSample}>Open a sample menu</button></p>
+    <p role="alert">This menu link looks damaged or incomplete. Check that it was copied in full.</p>
+    <p><button type="button" onclick={startNew}>Start a new menu</button></p>
   </main>
+{:else}
+  <main>
+    <MenuView bind:menu {drinks} {editing} {search} />
+  </main>
+  <Toolbar {editing} ontoggle={() => (editing = !editing)} oncopy={copyLink} />
 {/if}
 
 <style>
