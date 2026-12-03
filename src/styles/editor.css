@@ -69,7 +69,7 @@
     height: 2rem;
     padding: 0 0.5rem;
     border-radius: 999px;
-    max-width: 11rem;
+    max-width: 9rem;
   }
   .ed-icon:hover:not(:disabled),
   .ed-button:hover,

@@ -1,6 +1,6 @@
 /*
  * Tropical: a mid-century tiki bar menu. Cream paper and brown-black ink on a jungle-green page,
- * chunky hand-lettered headings, period serif listings, a hibiscus-red accent and grey palm-frond
+ * a hand-lettered title, bold capitals between carved bands for section names, period serif listings, a hibiscus-red accent and grey palm-frond
  * sketches in the corners. Drinks flow into two columns on wider screens.
  *
  * Scoped to <html data-theme="tropical"> in the `theme` layer, so it restyles the menu's fixed
@@ -16,9 +16,13 @@
     --tr-red: #b4412c;
     --tr-green: #3f6b3a;
     --tr-display: 'Kavoon', 'Lilita One', fantasy;
+    --tr-heading: 'League Spartan', 'Futura', 'Century Gothic', sans-serif;
     --tr-serif: 'Old Standard TT', 'Century Schoolbook', Georgia, serif;
     --tr-frond-size: clamp(4.5rem, 16vw, 9rem);
     --tr-frond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none' stroke='%237d7566' stroke-width='2.2' stroke-linecap='round'><path d='M18 228Q60 110 228 46M46 173Q85 184 119 165M46 173Q23 140 49 117M57 159Q93 172 127 157M57 159Q37 127 64 106M68 146Q101 160 135 148M68 146Q51 114 79 97M81 133Q111 148 144 139M81 133Q67 102 95 88M94 121Q122 137 153 130M94 121Q83 92 111 80M109 109Q133 125 163 121M109 109Q101 82 127 72M125 98Q146 114 174 111M125 98Q119 72 143 65M142 87Q160 102 186 101M142 87Q137 64 160 58M160 77Q176 91 198 91M160 77Q157 56 178 52M179 67Q192 79 212 80M179 67Q178 49 195 47M200 57Q209 68 225 69M200 57Q199 44 213 42'/></svg>");
+    /* A dark band carved with tapa-style motifs (bars, X, square spiral, zigzag, diamond); the
+       motifs are cut out, so the paper shows through. Drawn for this site. */
+    --tr-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'><mask id='m'><rect width='80' height='20' fill='white'/><g fill='black'><rect x='3' y='4' width='2' height='12'/><rect x='6.5' y='4' width='2' height='12'/><rect x='10' y='4' width='2' height='12'/><path d='M16 4L26 16M26 4L16 16' fill='none' stroke='black' stroke-width='2'/><path d='M31 16V4H43V14H34V7H40V11H37' fill='none' stroke='black' stroke-width='1.6'/><path d='M47 14L50.5 6L54 14L57.5 6L61 14' fill='none' stroke='black' stroke-width='1.8'/><path d='M71 3.5L77.5 10L71 16.5L64.5 10Z' fill='none' stroke='black' stroke-width='1.6'/><circle cx='71' cy='10' r='1.7'/></g></mask><rect width='80' height='20' fill='%232b2118' mask='url(%23m)'/></svg>");
     --tr-wave: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' fill='none' stroke='%23b4412c' stroke-width='2' stroke-linecap='round'><path d='M0 6Q5 0 10 6T20 6'/></svg>");
   }
 
@@ -99,16 +103,34 @@
   [data-theme='tropical'] .section + .section {
     margin-top: 2.75rem;
   }
+  /* Bold geometric capitals, centred, with a carved band filling the space on either side. */
   [data-theme='tropical'] .section__name {
-    margin-bottom: 1.25rem;
-    font-family: var(--tr-display);
-    font-weight: 400;
-    font-size: 2.1rem;
-    line-height: 1.1;
-    letter-spacing: 0;
-    text-transform: none;
-    text-align: left;
+    margin-bottom: 1.5rem;
+    font-family: var(--tr-heading);
+    font-weight: 800;
+    font-size: 1.6rem;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
     color: var(--ink);
+  }
+  [data-theme='tropical'] h2.section__name {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  [data-theme='tropical'] h2.section__name::before,
+  [data-theme='tropical'] h2.section__name::after {
+    content: '';
+    flex: 1 0 2.5rem; /* share the spare width, but never vanish beside a long name */
+    height: 0.8em;
+    translate: 0 -0.06em; /* centre on the capitals rather than the whole line box */
+    /* Anchored at the text, so a whole motif always meets the name; any cut-off tile is at the edge. */
+    background: var(--tr-band) right center / auto 100% repeat-x;
+  }
+  [data-theme='tropical'] h2.section__name::after {
+    background-position: left center;
   }
 
   /* ---------- drinks: period listings, name in capitals with the ingredients indented below */
@@ -161,7 +183,7 @@
       padding-top: calc(var(--tr-frond-size) * 0.55);
     }
     [data-theme='tropical'] .section__name {
-      font-size: 1.75rem;
+      font-size: 1.3rem;
     }
   }
 
