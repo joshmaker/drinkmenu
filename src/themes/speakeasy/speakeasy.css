@@ -20,6 +20,10 @@
     --sp-frame-gap: 7px; /* outer rule to inner rule */
     --sp-frame-cut: 28px; /* how far the outer rule's diagonal corners cut in */
     --sp-frame-hole: 1rem; /* half the break in the top and bottom rules around each diamond */
+    /* A soft sweep of light and shade across the gold, like brushed brass. Painted through masks,
+       so the sheen runs across a whole ornament rather than restarting on each line. */
+    --sp-sheen: linear-gradient(125deg, #a8843f 0%, #d9bb76 22%, #b8944c 42%, #e6cf94 60%, #b38f48 80%, #cfae67 100%);
+    --sp-diamond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 0L10 5L5 10L0 5Z'/></svg>");
     --sp-glass: 2.75rem;
     --sketch-hatch: var(--sp-gold);
   }
@@ -51,7 +55,6 @@
     /* a 1px diagonal across a corner square; the direction picks which diagonal */
     --diag-a: linear-gradient(to bottom right, transparent calc(50% - 0.6px), #000 calc(50% - 0.6px), #000 calc(50% + 0.6px), transparent calc(50% + 0.6px));
     --diag-b: linear-gradient(to bottom left, transparent calc(50% - 0.6px), #000 calc(50% - 0.6px), #000 calc(50% + 0.6px), transparent calc(50% + 0.6px));
-    --diamond: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 0L10 5L5 10L0 5Z'/></svg>");
     --diamond-size: 9px;
     --diamond-inset: calc(var(--sp-frame-gap) / 2 + 0.5px - var(--diamond-size) / 2);
     content: '';
@@ -61,16 +64,7 @@
     /* Mask positions use only the two- and four-value forms: Firefox rejects three-value
        positions in a mask (Chrome allows them), which voids the whole mask and floods the menu
        with gold. */
-    /* A soft sweep of light and shade across the gold, like brushed brass. */
-    background: linear-gradient(
-      125deg,
-      #a8843f 0%,
-      #d9bb76 22%,
-      #b8944c 42%,
-      #e6cf94 60%,
-      #b38f48 80%,
-      #cfae67 100%
-    );
+    background: var(--sp-sheen);
     mask:
       /* outer rule: straight runs between the cut corners (top and bottom in two halves) */
       var(--line) left var(--sp-frame-cut) top 0 / var(--cut-half) 1px no-repeat,
@@ -92,8 +86,8 @@
       var(--line) left var(--sp-frame-gap) top var(--sp-frame-gap) / 1px var(--inner-edge) no-repeat,
       var(--line) right var(--sp-frame-gap) top var(--sp-frame-gap) / 1px var(--inner-edge) no-repeat,
       /* the diamonds, centred between the rules in the breaks left for them */
-      var(--diamond) left 50% top var(--diamond-inset) / var(--diamond-size) var(--diamond-size) no-repeat,
-      var(--diamond) left 50% bottom var(--diamond-inset) / var(--diamond-size) var(--diamond-size) no-repeat;
+      var(--sp-diamond) left 50% top var(--diamond-inset) / var(--diamond-size) var(--diamond-size) no-repeat,
+      var(--sp-diamond) left 50% bottom var(--diamond-inset) / var(--diamond-size) var(--diamond-size) no-repeat;
   }
 
   /* ---------- header */
@@ -115,19 +109,19 @@
     text-transform: uppercase;
     opacity: 0.85;
   }
-  /* Rule — ◆ — rule under the title */
+  /* Rule — ◆ — rule under the title, in the same brushed gold as the frame */
   [data-theme='speakeasy'] .menu__header::after {
-    content: '◆';
+    --mark: 7px;
+    content: '';
     display: block;
     width: min(70%, 18rem);
+    height: var(--mark);
     margin: 1.75rem auto 0;
-    font-size: 0.6rem;
-    line-height: 1;
-    text-align: center;
-    color: var(--sp-gold);
-    background:
-      linear-gradient(var(--sp-gold), var(--sp-gold)) left center / calc(50% - 1.1rem) 1px no-repeat,
-      linear-gradient(var(--sp-gold), var(--sp-gold)) right center / calc(50% - 1.1rem) 1px no-repeat;
+    background: var(--sp-sheen);
+    mask:
+      linear-gradient(#000, #000) left center / calc(50% - 1.1rem) 1px no-repeat,
+      linear-gradient(#000, #000) right center / calc(50% - 1.1rem) 1px no-repeat,
+      var(--sp-diamond) center / var(--mark) var(--mark) no-repeat;
   }
 
   /* ---------- sections: once a menu has named sections, names run sideways in a left column */
