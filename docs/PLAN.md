@@ -36,7 +36,7 @@ As of the latest dataset (end of 2026-12-03):
 | UI | **Svelte 5** (alt: Preact + Signals) | Edit mode is mostly form fields bound to nested lists; little code, scoped CSS, small bundle |
 | Fuzzy search | **Fuse.js** | Weighted fields (name ≫ ingredients > source); add accent-stripped search text so "creme" matches "Crème" |
 | URL compression | **None:** native `CompressionStream('deflate-raw')` + base64url | No dependency; supported in all current browsers |
-| Drag and drop (later) | **SortableJS** (not yet added) | Cross-list moves, touch support. ↑/↓ buttons and a "move to section" menu for now |
+| Drag and drop | **SortableJS** | Cross-list moves, touch support (a short press starts a drag, so swipes still scroll). Loaded only in edit mode. The ↑/↓ buttons and "Move to…" menu stay as the keyboard way |
 | Tests | **Vitest** | Mainly to prove old URLs keep decoding |
 
 ### CSS / HTML
@@ -154,7 +154,7 @@ src/
 | 3 | ✅ **Edit mode, minimum version:** mode toggle, title and subtitle, fuzzy search to add drinks to the default section, remove drinks, Copy link (later removed in favour of the browser's own share) | Usable end to end (unstyled) |
 | 4 | ✅ **Sections:** add, rename, delete sections; move drinks between them; reorder with buttons | Full menu structure works |
 | 5 | ✅ **Themes:** registry, dropdown, fonts, glass sketches. **Speakeasy** (dark, gold Art Deco, chamfered frame), **Speakeasy Light**, **Tropical** (aged 1940s tiki card: watercolour glasses, bamboo dividers, letterpress wear, stains, chart watermark), **Kitsch** (1960s cover/poster: flat colour blocks, outlined title, silhouette glasses) | v1 meets all requirements |
-| 6 | 🟡 **Polish:** done: print styles, mobile layouts, empty states, link-preview tags. Still to do: drag and drop, an accessibility pass | Ready to share |
+| 6 | ✅ **Polish:** print styles, mobile layouts, empty states, link-preview tags, drag and drop, accessibility pass (axe clean on every theme in read and edit mode; text contrast at least 4.5:1; one h1 and a hidden h2 per section; the toolbar in a labelled `aside`, first in tab order; the drink search announces match counts and added drinks; focus stays put after removing or moving) | Ready to share |
 
 ### Backlog (after v1)
 

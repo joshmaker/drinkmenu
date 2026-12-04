@@ -33,6 +33,8 @@
 
   {#if controls}
     <div class="drink__controls" role="group" aria-label="Arrange {name}">
+      <!-- A cue that the drink can be dragged (the whole drink is the drag target). Keyboard users have the buttons. -->
+      <span class="drink__grip" aria-hidden="true" title="Drag to move">⠿</span>
       <button type="button" class="ed-icon" data-control="up" aria-label="Move {name} up" title="Move up" disabled={!controls.up} onclick={controls.up}>↑</button>
       <button type="button" class="ed-icon" data-control="down" aria-label="Move {name} down" title="Move down" disabled={!controls.down} onclick={controls.down}>↓</button>
       {#if controls.targets.length}

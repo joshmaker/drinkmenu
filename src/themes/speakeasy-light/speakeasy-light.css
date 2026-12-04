@@ -10,8 +10,8 @@
     color-scheme: light; /* light editing controls too */
     --bg: #f3ecdf;
     --ink: #1e1b17;
-    --sp-gold: #8a6829;
-    --sp-gold-faint: rgb(138 104 41 / 0.45);
+    --sp-gold: #806026; /* dark enough for 4.5:1 on the paper */
+    --sp-gold-faint: rgb(128 96 38 / 0.45);
     --sp-glow: rgb(255 255 255 / 0.6);
     --sp-sheen: linear-gradient(125deg, #6f5120 0%, #a1803c 22%, #7c5d25 42%, #b08d48 60%, #765823 80%, #94743a 100%);
   }

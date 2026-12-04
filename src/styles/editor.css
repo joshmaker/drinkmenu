@@ -107,6 +107,52 @@
   .menu--editing .drink {
     padding-bottom: 1rem;
     border-bottom: 1px dashed var(--ed-line);
+    cursor: grab;
+    /* stop a long press on a phone selecting the text instead of starting a drag */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .menu--editing .drink :is(button, select) {
+    cursor: pointer;
+  }
+
+  /* ---------- drag and drop (see components/sortDrinks.ts) */
+  .drink__grip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    font-size: 1.1rem;
+    color: var(--ed-muted);
+    cursor: grab;
+  }
+  .is-dragging-drink,
+  .is-dragging-drink * {
+    cursor: grabbing !important;
+  }
+  /* The gap where the drink will land. */
+  .drink--ghost {
+    opacity: 0.35;
+    outline: 2px dashed var(--ed-accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  /* An empty section, waiting for drinks to be dragged in. */
+  .menu--editing .section__drinks--empty {
+    min-height: 3rem;
+    /* stronger than --ed-line, which nearly vanishes on cream paper themes */
+    border: 2px dashed color-mix(in srgb, var(--ed-muted) 55%, transparent);
+    border-radius: 10px;
+  }
+  .menu--editing .section__drinks--empty:not(:has(.drink))::before {
+    content: 'Drag drinks here';
+    display: block;
+    padding: 0.85rem;
+    text-align: center;
+    font: 0.875rem/1.2 system-ui, sans-serif;
+    color: var(--ed-muted);
+    grid-column: 1 / -1;
   }
 
   /* ---------- sections */

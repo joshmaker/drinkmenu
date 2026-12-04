@@ -18,7 +18,8 @@
   const uid = $props.id();
 </script>
 
-<div class="toolbar" role="toolbar" aria-label="Menu tools">
+<!-- A labelled landmark, so screen-reader users can jump straight to it. -->
+<aside class="toolbar" aria-label="Menu tools">
   {#if editing}
     <label class="toolbar__theme">
       <span class="toolbar__theme-label" id="{uid}-theme">Theme</span>
@@ -37,4 +38,4 @@
   <button type="button" class="toolbar__button toolbar__button--primary" onclick={ontoggle}>
     {editing ? 'Done' : 'Edit'}
   </button>
-</div>
+</aside>

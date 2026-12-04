@@ -22,6 +22,8 @@
   let query = $state('');
   let active = $state(0);
   let open = $state(false);
+  // The last thing added, announced once the list closes.
+  let added = $state('');
 
   const results = $derived(search && open ? search.search(query) : []);
   const showList = $derived(open && query.trim() !== '');
@@ -35,6 +37,7 @@
   function pick(drink: Drink | undefined) {
     if (!drink || isOnMenu(drink.id)) return;
     onpick(drink);
+    added = `${drink.name} added`;
     query = '';
   }
 
@@ -70,9 +73,16 @@
     bind:value={query}
     onfocus={() => (open = true)}
     onblur={() => (open = false)}
-    oninput={() => (open = true)}
+    oninput={() => {
+      open = true;
+      added = '';
+    }}
     {onkeydown}
   />
+  <!-- Says how many drinks match, or what was just added, for screen readers. -->
+  <p class="visually-hidden" role="status">
+    {#if showList}{results.length ? `${results.length} ${results.length === 1 ? 'drink' : 'drinks'} found` : 'No drinks match'}{:else}{added}{/if}
+  </p>
   {#if showList}
     <ul class="picker__results" id="{uid}-list" role="listbox" aria-label="Matching drinks">
       {#each results as drink, i (drink.id)}

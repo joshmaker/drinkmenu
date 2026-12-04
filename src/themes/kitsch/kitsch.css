@@ -15,18 +15,23 @@
     --kt-teal: #1d97a6;
     --kt-violet: #5b56a6;
     --kt-orange: #e4572e;
+    /* Deeper shades for colour that has text on it, so cream text reaches 4.5:1 contrast.
+       The brighter shades above stay on shapes with no text: glasses, the page's circle. */
+    --kt-green-deep: #167a45;
+    --kt-teal-deep: #147682;
+    --kt-orange-deep: #bf4119;
     --kt-mustard: #e3a92f;
     --kt-title: 'Londrina Solid', 'Impact', sans-serif;
     --kt-sans: 'Jost', 'Futura', 'Century Gothic', sans-serif;
     --kt-pad: 3rem; /* the card's padding, which the header and section blocks bleed across */
     --kt-glass: 4rem;
     --kt-shadow: 0.75rem;
-    --theme-accent: var(--kt-orange);
+    --theme-accent: var(--kt-orange-deep);
     --theme-accent-ink: #fff;
 
     /* The header's colour: green, ending in a slanted white stripe and a dark one, like a ceiling
        seen in perspective. Stretched to fit the header, so the slant scales with it. */
-    --kt-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V72L0 86Z' fill='%231fa35b'/><path d='M0 86L100 72V79L0 93Z' fill='%23f6f1e4'/><path d='M0 93L100 79V86L0 100Z' fill='%2322302d'/></svg>");
+    --kt-band: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V72L0 86Z' fill='%23167a45'/><path d='M0 86L100 72V79L0 93Z' fill='%23f6f1e4'/><path d='M0 93L100 79V86L0 100Z' fill='%2322302d'/></svg>");
     /* Three four-pointed sparkles, used as a mask so they take the ink colour. */
     --kt-sparkle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M8 1Q8 8 15 8Q8 8 8 15Q8 8 1 8Q8 8 8 1ZM19 9Q19 13 23 13Q19 13 19 17Q19 13 15 13Q19 13 19 9ZM13 16Q13 19.5 16.5 19.5Q13 19.5 13 23Q13 19.5 9.5 19.5Q13 19.5 13 16Z'/></svg>");
     /* The sign-off: three cut-paper dots, as on a Saul Bass poster. */
@@ -92,16 +97,16 @@
     margin-top: 3rem;
   }
   [data-theme='kitsch'] .section {
-    --kt-block: var(--kt-teal);
+    --kt-block: var(--kt-teal-deep);
   }
   [data-theme='kitsch'] .section:nth-of-type(4n + 3) {
     --kt-block: var(--kt-violet);
   }
   [data-theme='kitsch'] .section:nth-of-type(4n) {
-    --kt-block: var(--kt-orange);
+    --kt-block: var(--kt-orange-deep);
   }
   [data-theme='kitsch'] .section:nth-of-type(4n + 1) {
-    --kt-block: var(--kt-green);
+    --kt-block: var(--kt-green-deep);
   }
   [data-theme='kitsch'] .section__name {
     width: fit-content;

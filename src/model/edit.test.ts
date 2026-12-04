@@ -9,6 +9,7 @@ import {
   isEmptyMenu,
   moveDrinkBy,
   moveDrinkTo,
+  moveDrinkToPosition,
   moveSection,
   removeDrink,
   removeSection,
@@ -143,5 +144,38 @@ describe('moving drinks', () => {
     expect(moveDrinkTo(menu, { section: 0, position: 0 }, 1)).toEqual({ section: 1, position: 2 });
     expect(ids(menu)).toEqual([[], [2, 3, 1], [], [4]]);
     expect(moveDrinkTo(menu, { section: 1, position: 0 }, 1)).toBeNull();
+  });
+});
+
+describe('moving a drink to an exact place (drag and drop)', () => {
+  const twoSections = (): Menu => ({ theme: 'speakeasy', sections: [{ drinks: [1, 2, 3] }, { name: 'B', drinks: [4, 5] }] });
+
+  it('reorders within a section, forwards and back', () => {
+    const menu = twoSections();
+    expect(moveDrinkToPosition(menu, { section: 0, position: 0 }, { section: 0, position: 2 })).toBe(true);
+    expect(menu.sections[0].drinks).toEqual([2, 3, 1]);
+    moveDrinkToPosition(menu, { section: 0, position: 2 }, { section: 0, position: 0 });
+    expect(menu.sections[0].drinks).toEqual([1, 2, 3]);
+  });
+
+  it('moves into another section at the given place', () => {
+    const menu = twoSections();
+    moveDrinkToPosition(menu, { section: 0, position: 1 }, { section: 1, position: 1 });
+    expect(menu.sections[0].drinks).toEqual([1, 3]);
+    expect(menu.sections[1]!.drinks).toEqual([4, 2, 5]);
+  });
+
+  it('can fill an empty section, and clamps a position past the end', () => {
+    const menu = menuWith(1, 2);
+    moveDrinkToPosition(menu, { section: 0, position: 0 }, { section: 1, position: 9 });
+    expect(menu.sections[0].drinks).toEqual([2]);
+    expect(menu.sections[1]!.drinks).toEqual([1]);
+  });
+
+  it('does nothing for a drink or section that is not there', () => {
+    const menu = twoSections();
+    expect(moveDrinkToPosition(menu, { section: 0, position: 5 }, { section: 1, position: 0 })).toBe(false);
+    expect(moveDrinkToPosition(menu, { section: 0, position: 0 }, { section: 7, position: 0 })).toBe(false);
+    expect(menu).toEqual(twoSections());
   });
 });

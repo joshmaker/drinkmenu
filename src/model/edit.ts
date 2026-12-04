@@ -118,3 +118,17 @@ export function moveDrinkTo(menu: Menu, from: DrinkPosition, section: number): D
   if (id === undefined) return null;
   return { section, position: target.drinks.push(id) - 1 };
 }
+
+/**
+ * Moves a drink to an exact place, in the same section or another one: what a drag and drop
+ * does. `to.position` is counted after the drink has been taken out, so it's the index the drink
+ * ends up at; it's clamped to the section's length. Returns false if `from` isn't a drink.
+ */
+export function moveDrinkToPosition(menu: Menu, from: DrinkPosition, to: DrinkPosition): boolean {
+  const source = menu.sections[from.section];
+  const target = menu.sections[to.section];
+  if (!source || !target || from.position < 0 || from.position >= source.drinks.length) return false;
+  const [id] = source.drinks.splice(from.position, 1);
+  target.drinks.splice(Math.max(0, Math.min(to.position, target.drinks.length)), 0, id!);
+  return true;
+}

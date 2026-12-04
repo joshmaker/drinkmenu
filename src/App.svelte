@@ -113,15 +113,16 @@
     <p><button type="button" onclick={startNew}>Start a new menu</button></p>
   </main>
 {:else}
-  <main>
-    <MenuView bind:menu {drinks} {editing} {search} />
-  </main>
+  <!-- First in the page (though it floats at the bottom), so Edit → Tab goes straight into the menu. -->
   <Toolbar
     {editing}
     theme={menu.theme}
     onthemechange={(t) => (menu.theme = t)}
     ontoggle={toggleEditing}
   />
+  <main>
+    <MenuView bind:menu {drinks} {editing} {search} />
+  </main>
 {/if}
 
 <style>
