@@ -55,6 +55,8 @@ jobs:
         env:
           # "/drinkmenu" for a project site, "" for a custom domain.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          # The full address, for the link-preview tags (empty on pull requests: the default is used).
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

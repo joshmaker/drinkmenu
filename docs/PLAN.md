@@ -122,10 +122,13 @@ The custom text format is ~20% shorter, but every new feature would need syntax 
 
 GitHub Actions (`.github/workflows/deploy.yml`) on push to `main`: validate data (IDs compared with the previous commit) → `npm ci` → type-check → Vitest → Vite build → `actions/upload-pages-artifact` → `actions/deploy-pages`. Pull requests run everything except the deploy.
 
+**Link previews:** `index.html` has Open Graph and X/Twitter tags with one shared card, `public/og-image.png` (1200 × 630: three sample menus fanned out, Kitsch at the back, then Tropical, with Speakeasy on top). Preview services never see the URL hash, so a per-menu preview would need a server. The tags need absolute URLs: a small plugin in `vite.config.ts` replaces `__SITE_URL__` with `SITE_URL`, which CI sets from the Pages URL.
+
 ### Layout
 
 ```
-index.html
+index.html                  # includes the link-preview tags
+public/og-image.png         # link-preview card
 vite.config.ts
 data/
   cocktails.json            # dataset with stable ids (generated; committed)
@@ -151,7 +154,7 @@ src/
 | 3 | ✅ **Edit mode, minimum version:** mode toggle, title and subtitle, fuzzy search to add drinks to the default section, remove drinks, Copy link (later removed in favour of the browser's own share) | Usable end to end (unstyled) |
 | 4 | ✅ **Sections:** add, rename, delete sections; move drinks between them; reorder with buttons | Full menu structure works |
 | 5 | ✅ **Themes:** registry, dropdown, fonts, glass sketches. **Speakeasy** (dark, gold Art Deco, chamfered frame), **Speakeasy Light**, **Tropical** (aged 1940s tiki card: watercolour glasses, bamboo dividers, letterpress wear, stains, chart watermark), **Kitsch** (1960s cover/poster: flat colour blocks, outlined title, silhouette glasses) | v1 meets all requirements |
-| 6 | 🟡 **Polish:** done: print styles, mobile layouts, empty states. Still to do: drag and drop, an accessibility pass, link-preview meta tags | Ready to share |
+| 6 | 🟡 **Polish:** done: print styles, mobile layouts, empty states, link-preview tags. Still to do: drag and drop, an accessibility pass | Ready to share |
 
 ### Backlog (after v1)
 
