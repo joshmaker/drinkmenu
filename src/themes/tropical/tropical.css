@@ -23,7 +23,7 @@
     --tr-display: 'Yesteryear', 'Brush Script MT', cursive;
     --tr-heading: 'Rokkitt', 'Rockwell', 'Memphis', serif;
     --tr-serif: 'Libre Caslon Text', 'Big Caslon', 'Adobe Caslon Pro', Georgia, serif;
-    --tr-glass: 4rem;
+    --tr-glass: 4.75rem;
     --tr-band-height: 0.72em;
     /* The editing toolbar's primary button, in the menu's red. */
     --theme-accent: var(--tr-red);
@@ -310,8 +310,8 @@
     rotate: var(--sketch-tilt, 0deg);
     transform-origin: 50% 85%;
     /* Watercolours that have faded and yellowed with the paper. */
-    filter: saturate(0.8) sepia(0.1);
-    opacity: 0.8;
+    filter: saturate(0.85) sepia(0.08);
+    opacity: 0.92;
   }
   [data-theme='tropical'] .drink__glass[data-tint='red'] { --liquid: #c8432f; }
   [data-theme='tropical'] .drink__glass[data-tint='amber'] { --liquid: #b9752b; }
@@ -321,6 +321,156 @@
   [data-theme='tropical'] .drink__glass[data-tint='brown'] { --liquid: #6e4124; }
   [data-theme='tropical'] .drink__glass[data-tint='blue'] { --liquid: #4189b8; }
   [data-theme='tropical'] .drink__glass[data-tint='pale'] { --liquid: #e8dea4; }
+
+  /* The sketch itself, after a mid-century magazine illustration: a fine pen line that thickens on
+     the shadow side, with loose watercolour laid in under it, not quite inside the lines, and the
+     paper left bare for the highlights. */
+  [data-theme='tropical'] .drink__glass {
+    --tr-pen: #3b2a1d;
+    --tr-glass-wash: #a9c0c6;
+  }
+  [data-theme='tropical'] .drink__glass .glass__ink {
+    display: none;
+  }
+  [data-theme='tropical'] .drink__glass .glass__contour {
+    display: inline;
+    fill: none;
+    stroke: var(--tr-pen);
+    stroke-width: 0.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    /* The pen lifts here and there, as a quick hand does. */
+    stroke-dasharray: 34 1.8 21 1.4 47 2.2 13 1.2;
+    filter: url(#dm-line);
+  }
+  [data-theme='tropical'] .drink__glass .glass__contour--heavy {
+    stroke-width: 1.9;
+    stroke-dasharray: none;
+    mask: url(#dm-shade);
+  }
+  [data-theme='tropical'] .drink__glass .glass__rim-back {
+    stroke-width: 0.4;
+    opacity: 0.7;
+  }
+  /* The glass: a pale blue-grey wash, darker on the shadow side. */
+  [data-theme='tropical'] .drink__glass .glass__body {
+    fill: var(--tr-glass-wash);
+    opacity: 0.85;
+    mask: url(#dm-shade);
+    filter: url(#dm-paint);
+  }
+  [data-theme='tropical'] .drink__glass .glass__metal {
+    fill: #bfc4c0;
+    filter: url(#dm-paint);
+  }
+  /* The drink: washed in loosely and set a touch off the line, with a second glaze in the shadow. */
+  [data-theme='tropical'] .drink__glass .glass__wash {
+    filter: none;
+  }
+  [data-theme='tropical'] .drink__glass .glass__paint {
+    filter: url(#dm-paint);
+    translate: 0.7px -0.5px;
+  }
+  [data-theme='tropical'] .drink__glass .glass__glaze {
+    display: inline;
+    fill: var(--liquid, #d9d48a);
+    mask: url(#dm-shade);
+    filter: brightness(0.75) saturate(1.2);
+  }
+  [data-theme='tropical'] .drink__glass .glass__surface {
+    fill: var(--tr-paper);
+    opacity: 0.45;
+    filter: none;
+  }
+  /* Ice and highlights are bare paper, picked out with a little blue-grey. */
+  [data-theme='tropical'] .drink__glass .glass__ice {
+    fill: var(--tr-paper);
+    fill-opacity: 0.85;
+    stroke: #7d9399;
+    stroke-width: 0.45;
+    filter: url(#dm-paint);
+  }
+  /* Crushed ice is only hinted at: dabs of bare paper, no outlines. */
+  [data-theme='tropical'] .drink__glass .glass__chips {
+    stroke: none;
+    fill-opacity: 0.65;
+  }
+  /* Fewer of them, so they read as glints in the drink rather than a pattern. */
+  [data-theme='tropical'] .drink__glass .glass__chips > :is(:nth-child(3n + 1), :nth-child(4n)) {
+    display: none;
+  }
+  [data-theme='tropical'] .drink__glass .glass__glint {
+    fill: var(--tr-paper);
+    opacity: 0.7;
+    filter: url(#dm-paint);
+  }
+  [data-theme='tropical'] .drink__glass .glass__crushed {
+    fill: var(--tr-paper);
+    stroke: var(--tr-pen);
+    stroke-width: 0.5;
+  }
+  [data-theme='tropical'] .drink__glass .glass__frost {
+    fill: var(--liquid, #d9d48a);
+    filter: url(#dm-paint);
+  }
+  [data-theme='tropical'] .drink__glass .glass__bubbles {
+    stroke: var(--tr-pen);
+    stroke-width: 0.3;
+    opacity: 0.6;
+  }
+  [data-theme='tropical'] .drink__glass .glass__salt {
+    stroke: var(--tr-paper);
+  }
+  /* A paper straw, outlined in pen. */
+  [data-theme='tropical'] .drink__glass .glass__straw {
+    stroke: #d9c9a3;
+    stroke-width: 1.9;
+    filter: url(#dm-line) drop-shadow(0.35px 0 0 var(--tr-pen)) drop-shadow(-0.25px 0 0 var(--tr-pen));
+  }
+  [data-theme='tropical'] .drink__glass .glass__pick {
+    stroke: var(--tr-pen);
+    stroke-width: 0.5;
+  }
+  [data-theme='tropical'] .drink__glass .garnish__fruit {
+    stroke: var(--tr-pen);
+    stroke-width: 0.45;
+    filter: url(#dm-paint);
+  }
+  [data-theme='tropical'] .drink__glass .garnish__pith {
+    fill: var(--tr-paper);
+    opacity: 0.6;
+  }
+  [data-theme='tropical'] .drink__glass .garnish__segments {
+    stroke: var(--tr-paper);
+    stroke-width: 0.5;
+  }
+  [data-theme='tropical'] .drink__glass .garnish__twist {
+    stroke-width: 1.5;
+    filter: url(#dm-paint);
+  }
+  /* Mint in two greens, each leaf with a vein in pen. */
+  [data-theme='tropical'] .drink__glass .garnish__mint {
+    fill: #7aa451;
+    filter: url(#dm-paint);
+  }
+  [data-theme='tropical'] .drink__glass .garnish__mint > :nth-child(3n + 1) {
+    fill: #4f8a3c;
+  }
+  [data-theme='tropical'] .drink__glass .garnish__veins {
+    display: inline;
+    fill: none;
+    stroke: #2f4a22;
+    stroke-width: 0.35;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  [data-theme='tropical'] .drink__glass .garnish__leaf-line {
+    stroke: #2f4a22;
+    stroke-width: 0.5;
+  }
+  [data-theme='tropical'] .drink__glass .garnish__stem {
+    stroke: #5a3d22;
+  }
 
   [data-theme='tropical'] .menu__empty {
     font-style: italic;
@@ -343,7 +493,7 @@
   /* ---------- small screens */
   @media (max-width: 30rem) {
     :root[data-theme='tropical'] {
-      --tr-glass: 2.75rem;
+      --tr-glass: 3.25rem;
       --tr-stain-size: 7rem;
     }
     [data-theme='tropical'] .menu {

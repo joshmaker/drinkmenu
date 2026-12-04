@@ -43,7 +43,7 @@ Old links must keep working forever.
 - `src/components/`:
   - `MenuView` renders the menu, with editing controls in edit mode.
   - `DrinkItem`, `DrinkPicker` (search) and `Toolbar`.
-  - `GlassSketch` draws the SVG glass; `SketchDefs` holds the shared SVG filters (`dm-wash`, `dm-line`, `dm-ink`, `dm-press`, `dm-hatch`).
+  - `GlassSketch` draws the SVG glass; `SketchDefs` holds the shared SVG filters and masks (`dm-wash`, `dm-paint`, `dm-line`, `dm-ink`, `dm-press`, `dm-shade`, `dm-hatch`).
 - `src/styles/`: `base.css`, `menu.css` (plain layout), `sketch.css` (default sketch look) and `editor.css`.
 - `src/themes/`: `index.ts` is the registry. There's one folder per theme, with an `index.ts` that imports its fonts and its CSS.
 

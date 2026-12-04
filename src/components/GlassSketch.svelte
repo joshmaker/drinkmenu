@@ -129,6 +129,32 @@
     ),
   );
   const viewTop = $derived(Math.max(0, rimY - reach));
+
+  // The glass's outline left open across the top, with the rim drawn as an ellipse instead, for
+  // themes that draw the glass in perspective (hidden unless a theme shows `.glass__contour`).
+  const open = $derived(spec.bowl.replace(/Z$/, ''));
+  const rimRx = $derived((rimR - rimL) / 2);
+  const rimRy = $derived(Math.min(2.6, Math.max(1.3, rimRx * 0.11)));
+  const rimFront = $derived(`M${rimL} ${rimY}A${rimRx} ${rimRy} 0 0 0 ${rimR} ${rimY}`);
+  // The far side of the rim is hidden behind anything heaped above it.
+  const rimBack = $derived(mound || frost ? '' : `M${rimL} ${rimY}A${rimRx} ${rimRy} 0 0 1 ${rimR} ${rimY}`);
+
+  // Mint leaves: [x, y, half-length, angle], radiating from the top of the sprig.
+  const MINT: [number, number, number, number][] = [
+    [-7, -9, 4.4, -55],
+    [9, -8, 4.4, 55],
+    [-4.5, -7, 4.6, -30],
+    [6, -6, 4.6, 35],
+    [-2.5, -12, 4.4, -18],
+    [3.5, -12, 4.4, 20],
+    [0.5, -15, 3.8, 3],
+    [0.5, -8, 4.2, 0],
+  ];
+  /** A pointed leaf, tip upward, centred on the origin. */
+  const leaf = (l: number) => {
+    const w = l * 0.78;
+    return `M0 ${-l}C${w} ${-l * 0.45} ${w * 0.85} ${l * 0.55} 0 ${l}C${-w * 0.85} ${l * 0.55} ${-w} ${-l * 0.45} 0 ${-l}Z`;
+  };
 </script>
 
 <svg class="drink__glass" data-glass={look.glass} data-tint={look.tint} data-ice={look.ice} style="--sketch-tilt: {look.tilt}deg" viewBox="0 {viewTop} 60 {89 - viewTop}" aria-hidden="true" focusable="false">
@@ -155,9 +181,14 @@
   <!-- the glass itself and the drink in it -->
   <path d={spec.bowl} class={spec.metal ? 'glass__metal' : 'glass__body'} />
   {#if !spec.metal}
-    <g class="glass__wash" clip-path="url(#{uid}-bowl)">
-      <rect x="0" y={liquidTop} width="60" height={bottom - liquidTop} class="glass__liquid" />
-      <ellipse cx="30" cy={liquidTop} rx="30" ry="1.6" class="glass__surface" />
+    <!-- the paint is clipped to the glass first, so a theme can soften that edge with a filter here -->
+    <g class="glass__paint">
+      <g class="glass__wash" clip-path="url(#{uid}-bowl)">
+        <rect x="0" y={liquidTop} width="60" height={bottom - liquidTop} class="glass__liquid" />
+        <!-- a second, darker glaze on the shadow side (hidden unless a theme shows it) -->
+        <rect x="0" y={liquidTop} width="60" height={bottom - liquidTop} class="glass__glaze" />
+        <ellipse cx="30" cy={liquidTop} rx="30" ry="1.6" class="glass__surface" />
+      </g>
     </g>
   {/if}
 
@@ -208,6 +239,16 @@
     <path d={spec.bowl} />
     {#if spec.extras}<path d={spec.extras} />{/if}
   </g>
+  <!-- or, for themes that show it, the glass in perspective: a fine outline under a heavier
+       stroke that a theme can fade in toward the shadow side -->
+  {#snippet contour(back: boolean)}
+    <path d={open} />
+    {#if spec.extras}<path d={spec.extras} />{/if}
+    <path d={rimFront} />
+    {#if back && rimBack}<path d={rimBack} class="glass__rim-back" />{/if}
+  {/snippet}
+  <g class="glass__contour">{@render contour(true)}</g>
+  <g class="glass__contour glass__contour--heavy">{@render contour(false)}</g>
 
   {#if spec.salt}
     <path d="M{rimL + 1} {rimY - 0.6}h3m3 -0.3h2.5m3 0.2h3m3 -0.2h2.5m3 0.3h3m3 -0.3h2.5m3 0.2h3m3 -0.1h2.5" class="glass__salt" />
@@ -228,16 +269,19 @@
     </g>
   {/if}
   {#if has('mint')}
-    <g transform="translate({rimL + 9} {rimY - 3})" class="garnish__mint">
+    <g transform="translate({rimL + 9} {rimY - 3})">
       <path d="M0 4C-1 -2 0 -6 1 -10M0 3C-4 -1 -6 -4 -7 -7M1 3C5 -1 7 -4 8 -6" class="garnish__leaf-line" />
-      <ellipse cx="-7" cy="-9" rx="2.6" ry="4.4" transform="rotate(-55 -7 -9)" />
-      <ellipse cx="9" cy="-8" rx="2.6" ry="4.4" transform="rotate(55 9 -8)" />
-      <ellipse cx="-4.5" cy="-7" rx="2.6" ry="4.6" transform="rotate(-30 -4.5 -7)" />
-      <ellipse cx="6" cy="-6" rx="2.6" ry="4.6" transform="rotate(35 6 -6)" />
-      <ellipse cx="-2.5" cy="-12" rx="2.4" ry="4.4" transform="rotate(-18 -2.5 -12)" />
-      <ellipse cx="3.5" cy="-12" rx="2.4" ry="4.4" transform="rotate(20 3.5 -12)" />
-      <ellipse cx="0.5" cy="-15" rx="2" ry="3.8" transform="rotate(3 0.5 -15)" />
-      <ellipse cx="0.5" cy="-8" rx="2.4" ry="4.2" />
+      <g class="garnish__mint">
+        {#each MINT as [x, y, l, a]}
+          <path d={leaf(l)} transform="translate({x} {y}) rotate({a})" />
+        {/each}
+      </g>
+      <!-- a vein down each leaf (hidden unless a theme shows it) -->
+      <g class="garnish__veins">
+        {#each MINT as [x, y, l, a]}
+          <path d="M0 {l * 0.8}Q{l * 0.08} 0 0 {-l * 0.7}" transform="translate({x} {y}) rotate({a})" />
+        {/each}
+      </g>
     </g>
   {/if}
   {#if has('cherry')}

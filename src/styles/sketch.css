@@ -110,4 +110,11 @@
   .drink__glass .garnish__dust {
     fill: #7a4b28;
   }
+  /* Parts only some themes draw: a perspective outline with a rim ellipse, a shadow-side glaze on
+     the drink, and veins on the mint. */
+  .drink__glass .glass__contour,
+  .drink__glass .glass__glaze,
+  .drink__glass .garnish__veins {
+    display: none;
+  }
 }
