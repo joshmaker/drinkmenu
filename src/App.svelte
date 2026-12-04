@@ -81,16 +81,10 @@
     if (shownTheme) document.documentElement.dataset.theme = shownTheme;
   });
 
-  async function copyLink(): Promise<boolean> {
-    await linkWriter.flush();
-    try {
-      await navigator.clipboard.writeText(location.href);
-      return true;
-    } catch {
-      // Clipboard can be blocked (permissions, insecure context): let the person copy it by hand.
-      prompt('Copy this link to share your menu:', location.href);
-      return false;
-    }
+  function toggleEditing() {
+    // Write the link right away on Done, so it's current if they share it straight off.
+    if (editing) linkWriter.flush();
+    editing = !editing;
   }
 
   function startNew() {
@@ -126,8 +120,7 @@
     {editing}
     theme={menu.theme}
     onthemechange={(t) => (menu.theme = t)}
-    ontoggle={() => (editing = !editing)}
-    oncopy={copyLink}
+    ontoggle={toggleEditing}
   />
 {/if}
 

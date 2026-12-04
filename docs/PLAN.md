@@ -114,7 +114,7 @@ The custom text format is ~20% shorter, but every new feature would need syntax 
 
 1. **Load:** decode the hash. No menu → blank menu in edit mode. Fetch the dataset (built as a cache-busted asset) and index drinks by ID. Unknown IDs render a placeholder instead of crashing.
 2. **Read mode:** render the menu; set `data-theme` and load that theme's CSS and fonts.
-3. **Edit mode:** edit in place on the themed menu (title inline, "+ Add drink" per section) so the theme preview is always live. A floating toolbar holds the mode toggle, theme dropdown and **Copy link** (clipboard, with a prompt to copy by hand as a fallback). The search index is built the first time edit mode opens.
+3. **Edit mode:** edit in place on the themed menu (title inline, "+ Add drink" per section) so the theme preview is always live. A floating toolbar holds the mode toggle and theme dropdown. There is no Copy link button: people share the address bar or use the browser's own share sheet, and Done writes the link immediately so it's current. The search index is built the first time edit mode opens.
 4. **Saving:** each change is encoded and written to the address bar after a ~300 ms debounce with `history.replaceState`. Read/edit mode is never stored in the URL.
 
 ### Build and deploy
@@ -147,7 +147,7 @@ src/
 | 0 | ✅ **Data prep:** add stable IDs, fix typo duplicates, validation script (IDs unique, required fields present, no IDs removed) | Every drink has a permanent ID |
 | 1 | ✅ **Skeleton and deploy:** Vite + TS + Svelte, CI workflow to GitHub Pages | Live at joshmaker.github.io/drinkmenu |
 | 2 | ✅ **Model, URL format and read mode:** types, version 1 encoder/decoder with round-trip and golden-fixture tests, dataset loading, plain unthemed menu | A hand-written URL renders a menu |
-| 3 | ✅ **Edit mode, minimum version:** mode toggle, title and subtitle, fuzzy search to add drinks to the default section, remove drinks, Copy link | Usable end to end (unstyled) |
+| 3 | ✅ **Edit mode, minimum version:** mode toggle, title and subtitle, fuzzy search to add drinks to the default section, remove drinks, Copy link (later removed in favour of the browser's own share) | Usable end to end (unstyled) |
 | 4 | ✅ **Sections:** add, rename, delete sections; move drinks between them; reorder with buttons | Full menu structure works |
 | 5 | ✅ **Themes:** registry, dropdown, fonts, glass sketches. **Speakeasy** (dark, gold Art Deco, chamfered frame), **Speakeasy Light**, **Tropical** (aged 1940s tiki card: watercolour glasses, bamboo dividers, letterpress wear, stains, chart watermark), **Kitsch** (1960s cover/poster: flat colour blocks, outlined title, silhouette glasses) | v1 meets all requirements |
 | 6 | 🟡 **Polish:** done: print styles, mobile layouts, empty states. Still to do: drag and drop, an accessibility pass, link-preview meta tags | Ready to share |

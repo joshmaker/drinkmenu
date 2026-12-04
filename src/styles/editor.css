@@ -166,6 +166,15 @@
     outline: 2px solid var(--ed-accent);
     outline-offset: 1px;
   }
+  /*
+   * While the search results are open, lift the whole menu above the floating toolbar.
+   * Raising the list alone isn't enough: a theme's .menu can be its own stacking context
+   * (Tropical uses isolation and filter), which traps the list's z-index inside the card.
+   */
+  .menu:has(.picker__results) {
+    position: relative;
+    z-index: 30;
+  }
   .picker__results {
     position: absolute;
     z-index: 10;
@@ -238,14 +247,6 @@
   .toolbar > * {
     pointer-events: auto;
   }
-  .toolbar__status:not(:empty) {
-    padding: 0.4rem 0.7rem;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    color: var(--ed-ink);
-    background: var(--ed-bg);
-    box-shadow: var(--ed-shadow);
-  }
   .toolbar__button {
     font: inherit;
     font-size: 0.9375rem;
@@ -292,6 +293,44 @@
   /* Leave room so the toolbar never covers the end of the menu. */
   body:has(.toolbar) {
     padding-bottom: 5rem;
+  }
+
+  /*
+   * Phones: keep every control on one short row hugging the bottom edge. The bar
+   * steps aside while the drink search has focus so it can't sit over the results.
+   */
+  @media (max-width: 30rem) {
+    .toolbar {
+      flex-wrap: nowrap;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: max(0.5rem, env(safe-area-inset-bottom));
+      gap: 0.375rem;
+    }
+    .toolbar__button {
+      flex: none;
+      font-size: 0.8125rem;
+      padding: 0.35rem 0.75rem;
+      white-space: nowrap;
+    }
+    .toolbar__theme {
+      min-width: 0;
+      padding: 0 0.15rem 0 0.7rem;
+      font-size: 0.8125rem;
+    }
+    .toolbar__select {
+      min-width: 0;
+      max-width: 9.5rem;
+      font-size: 0.8125rem;
+      padding: 0.3rem 0.2rem;
+      text-overflow: ellipsis;
+    }
+    body:has(.picker__input:focus) .toolbar {
+      visibility: hidden;
+    }
+    body:has(.toolbar) {
+      padding-bottom: 3.5rem;
+    }
   }
 
   @media print {

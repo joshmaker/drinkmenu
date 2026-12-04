@@ -2,7 +2,7 @@
  * Keeps the address bar in step with the menu being edited.
  *
  * Typing changes the menu on every keystroke, so writes wait until editing pauses.
- * `flush()` writes immediately, for when the link is about to be copied.
+ * `flush()` writes immediately, for when the person leaves edit mode and may share the link.
  * Writes use history.replaceState: the back button isn't flooded with edits, and
  * unlike setting location.hash it doesn't fire `hashchange`, so the app doesn't
  * re-read its own link.
