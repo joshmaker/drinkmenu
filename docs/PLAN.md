@@ -10,7 +10,7 @@ A static site (no backend, no database) that builds shareable cocktail menus. Th
 - Edit mode lets the user:
   - set an optional title and subtitle
   - add cocktails via fuzzy search over the dataset
-  - group cocktails into named sections, plus an unnamed **default section** shown at the top
+  - group cocktails into sections; every section works the same way, and one with a blank name simply has no heading
   - pick a theme from a dropdown (now **Speakeasy**, **Speakeasy Light**, **Tropical** and **Kitsch**)
 - Later iterations add more themes and visual options.
 
@@ -72,7 +72,7 @@ type DrinkId = number;
 type ThemeId = 'speakeasy' | 'speakeasy-light' | 'tropical' | 'kitsch';
 
 interface Section {
-  name?: string;      // no name = the default section
+  name?: string;      // undefined or blank = no heading
   drinks: DrinkId[];
 }
 
@@ -80,7 +80,7 @@ interface Menu {
   title?: string;
   subtitle?: string;
   theme: ThemeId;
-  sections: [Section, ...Section[]]; // sections[0] is always the unnamed default section
+  sections: [Section, ...Section[]]; // always at least one; all sections are equal
 }
 ```
 
@@ -90,12 +90,13 @@ interface Menu {
 #1<base64url(deflateRaw(JSON))>
 
 JSON = ["The Velvet Room", "Cocktails & Conversation", "sp",
-        [412, 87, 233],                 // default section
+        [412, 87, 233],                 // first section, when it has no heading ([] when it has one)
         ["Stirred", 501, 34, 612],      // named sections: [name, ...ids]
         ["Tiki", 5, 640]]
 ```
 
 - The leading character is the **format version**; later formats coexist with this one.
+- A first section **with** a heading is written as an empty leading list followed by `[name, ...ids]` entries for every section. The decoder drops an empty leading list when other sections follow, so old links (where that list was the unnamed "default section") still decode the same, and links made now still open in older builds.
 - **Themes use permanent short codes** (`sp` Speakeasy, `sl` Speakeasy Light, `tr` Tropical, `ki` Kitsch), never list positions, so adding or reordering themes never breaks old links.
 - **Every format version keeps its decoder forever.** Saved example URLs ("golden fixtures") in the tests guarantee old links still decode.
 

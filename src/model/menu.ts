@@ -7,10 +7,7 @@ export type ThemeId = (typeof THEMES)[number];
 export const DEFAULT_THEME: ThemeId = 'speakeasy';
 
 export interface Section {
-  /**
-   * Undefined for the default section at the top of the menu (sections[0]). Every other section
-   * has a name, though it may be '' while someone is still typing it.
-   */
+  /** The section's heading. Undefined or blank means the section has no heading. */
   name?: string;
   drinks: DrinkId[];
 }
@@ -19,7 +16,7 @@ export interface Menu {
   title?: string;
   subtitle?: string;
   theme: ThemeId;
-  /** sections[0] is always the unnamed default section; the rest are named. */
+  /** Every section works the same way; a menu always has at least one. */
   sections: [Section, ...Section[]];
 }
 

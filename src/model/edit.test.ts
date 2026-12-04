@@ -4,6 +4,7 @@ import {
   addSection,
   canMoveDrink,
   canMoveSection,
+  canRemoveSection,
   hasDrink,
   isEmptyMenu,
   moveDrinkBy,
@@ -54,7 +55,8 @@ describe('menu editing', () => {
     expect(isEmptyMenu(emptyMenu())).toBe(true);
     expect(isEmptyMenu({ ...emptyMenu(), subtitle: 'x' })).toBe(false);
     expect(isEmptyMenu(menuWith(1))).toBe(false);
-    expect(isEmptyMenu(menuWith())).toBe(false); // has a named section
+    expect(isEmptyMenu(menuWith())).toBe(false); // has a second section
+    expect(isEmptyMenu({ ...emptyMenu(), sections: [{ name: 'Tiki', drinks: [] }] })).toBe(false);
   });
 });
 
@@ -71,22 +73,35 @@ describe('sections', () => {
     expect(menu.sections).toEqual([{ drinks: [] }, { name: 'Tiki', drinks: [] }]);
   });
 
-  it('never renames, moves or deletes the default section', () => {
+  it('renames, moves and deletes the first section like any other', () => {
     const menu = menu3();
-    renameSection(menu, 0, 'x');
+    renameSection(menu, 0, 'Classics');
+    expect(menu.sections[0].name).toBe('Classics');
+    expect(canMoveSection(menu, 0, -1)).toBe(false);
+    expect(moveSection(menu, 0, 1)).toBe(true);
+    expect(menu.sections.map((s) => s.name)).toEqual(['A', 'Classics', 'B']);
+  });
+
+  it('moves the drinks of a deleted section into the section above', () => {
+    const menu = menu3();
+    removeSection(menu, 2);
+    expect(menu.sections).toEqual([{ drinks: [1] }, { name: 'A', drinks: [2, 3, 4] }]);
+  });
+
+  it('moves the drinks of a deleted first section to the start of the next', () => {
+    const menu = menu3();
     removeSection(menu, 0);
-    expect(moveSection(menu, 0, 1)).toBe(false);
-    expect(moveSection(menu, 1, -1)).toBe(false);
-    expect(menu).toEqual(menu3());
+    expect(menu.sections).toEqual([{ name: 'A', drinks: [1, 2, 3] }, { name: 'B', drinks: [4] }]);
   });
 
-  it('moves the drinks of a deleted section into the default section', () => {
-    const menu = menu3();
-    removeSection(menu, 1);
-    expect(menu.sections).toEqual([{ drinks: [1, 2, 3] }, { name: 'B', drinks: [4] }]);
+  it('never deletes the last section', () => {
+    const menu = emptyMenu();
+    expect(canRemoveSection(menu, 0)).toBe(false);
+    removeSection(menu, 0);
+    expect(menu.sections).toHaveLength(1);
   });
 
-  it('reorders named sections', () => {
+  it('reorders sections', () => {
     const menu = menu3();
     expect(canMoveSection(menu, 2, 1)).toBe(false);
     expect(moveSection(menu, 2, -1)).toBe(true);

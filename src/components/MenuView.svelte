@@ -12,6 +12,7 @@
     addSection,
     canMoveDrink,
     canMoveSection,
+    canRemoveSection,
     type DrinkPosition,
     hasDrink,
     moveDrinkBy,
@@ -42,7 +43,7 @@
   );
 
   function sectionLabel(section: Section, index: number): string {
-    return index === 0 ? 'Top of menu' : section.name?.trim() || 'Untitled section';
+    return section.name?.trim() || `Section ${index + 1}`;
   }
 
   /** After something moves, put keyboard focus back on the same control in its new place. */
@@ -109,30 +110,31 @@
   {/if}
 
   {#each sections as { section, index } (index)}
-    <section class={['section', index === 0 && 'section--default']} data-section-index={index}>
-      {#if editing && index > 0}
+    <section class="section" data-section-index={index}>
+      {#if editing}
         <div class="section__edit">
           <input
             class="section__name menu__input"
             aria-label="Section name"
-            placeholder="Section name"
+            placeholder="Section name (optional)"
             value={section.name ?? ''}
             oninput={(e) => renameSection(menu, index, e.currentTarget.value)}
           />
-          <div class="section__controls" role="group" aria-label="Arrange {sectionLabel(section, index)}">
-            <button type="button" class="ed-icon" data-control="up" aria-label="Move section up" title="Move section up" disabled={!canMoveSection(menu, index, -1)} onclick={() => onMoveSection(index, -1)}>↑</button>
-            <button type="button" class="ed-icon" data-control="down" aria-label="Move section down" title="Move section down" disabled={!canMoveSection(menu, index, 1)} onclick={() => onMoveSection(index, 1)}>↓</button>
-            <button
-              type="button"
-              class="ed-button ed-button--danger"
-              title={section.drinks.length ? 'Delete section (its drinks move to the top of the menu)' : 'Delete section'}
-              onclick={() => removeSection(menu, index)}>Delete section</button
-            >
-          </div>
+          {#if menu.sections.length > 1}
+            <div class="section__controls" role="group" aria-label="Arrange {sectionLabel(section, index)}">
+              <button type="button" class="ed-icon" data-control="up" aria-label="Move section up" title="Move section up" disabled={!canMoveSection(menu, index, -1)} onclick={() => onMoveSection(index, -1)}>↑</button>
+              <button type="button" class="ed-icon" data-control="down" aria-label="Move section down" title="Move section down" disabled={!canMoveSection(menu, index, 1)} onclick={() => onMoveSection(index, 1)}>↓</button>
+              <button
+                type="button"
+                class="ed-button ed-button--danger"
+                title={section.drinks.length ? `Delete section (its drinks move to the section ${index > 0 ? 'above' : 'below'})` : 'Delete section'}
+                disabled={!canRemoveSection(menu, index)}
+                onclick={() => removeSection(menu, index)}>Delete section</button
+              >
+            </div>
+          {/if}
         </div>
-      {:else if editing && menu.sections.length > 1}
-        <p class="section__hint">Top of menu · no heading</p>
-      {:else if section.name}
+      {:else if section.name?.trim()}
         <h2 class="section__name">{section.name}</h2>
       {/if}
 
@@ -142,14 +144,14 @@
             <DrinkItem {id} drink={drinks.get(id)} controls={editing ? drinkControls(id, { section: index, position }) : undefined} />
           {/each}
         </ul>
-      {:else if editing && index === 0 && menu.sections.length === 1}
+      {:else if editing && menu.sections.length === 1}
         <p class="menu__empty">No drinks yet. Search below to add some.</p>
       {/if}
 
       {#if editing}
         <DrinkPicker
           {search}
-          label={index === 0 ? 'Add a drink' : `Add a drink to ${sectionLabel(section, index)}`}
+          label={menu.sections.length === 1 ? 'Add a drink' : `Add a drink to ${sectionLabel(section, index)}`}
           isOnMenu={(id) => hasDrink(menu, id)}
           onpick={(d) => addDrink(menu, index, d.id)}
         />

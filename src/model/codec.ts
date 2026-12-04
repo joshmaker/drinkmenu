@@ -5,9 +5,13 @@
  *
  *   "1" + base64url(deflate-raw(JSON.stringify(payload)))
  *
- *   payload = [title, subtitle, themeCode, [defaultSectionIds...], [name, ...ids], [name, ...ids], ...]
+ *   payload = [title, subtitle, themeCode, [leadingIds...], [name, ...ids], [name, ...ids], ...]
  *
  * - Missing title/subtitle are "".
+ * - The first list holds the drinks of a first section without a heading. When the first
+ *   section has a heading, that list is empty and every section is written as [name, ...ids].
+ *   On decode an empty leading list is dropped when other sections follow (it would show
+ *   nothing anyway), so both shapes come back as the same menu.
  * - Themes are stored as permanent short codes (THEME_CODES), never as list positions.
  * - The leading character is the format version. Shared links live forever, so a decoder
  *   for every version ever released must stay in DECODERS, with golden tests in codec.test.ts.
@@ -31,12 +35,14 @@ const MAX_DECODED_BYTES = 64 * 1024;
 const CURRENT_VERSION = '1';
 
 export async function encodeMenu(menu: Menu): Promise<string> {
-  const [defaults, ...named] = menu.sections;
+  const [first, ...rest] = menu.sections;
+  const leading = first.name?.trim() ? [] : first.drinks;
+  const named = first.name?.trim() ? menu.sections : rest;
   const payload = [
     menu.title ?? '',
     menu.subtitle ?? '',
     THEME_CODES[menu.theme],
-    defaults.drinks,
+    leading,
     ...named.map((s) => [s.name ?? '', ...s.drinks]),
   ];
   const bytes = await deflate(new TextEncoder().encode(JSON.stringify(payload)));
@@ -62,11 +68,13 @@ async function decodeV1(body: string): Promise<Menu | null> {
   const payload: unknown = JSON.parse(json);
   if (!Array.isArray(payload) || payload.length < 4) return null;
 
-  const [title, subtitle, themeCode, defaults, ...named] = payload as unknown[];
+  const [title, subtitle, themeCode, leading, ...named] = payload as unknown[];
   if (typeof title !== 'string' || typeof subtitle !== 'string') return null;
-  if (!Array.isArray(defaults)) return null;
+  if (!Array.isArray(leading)) return null;
 
-  const sections: [Section, ...Section[]] = [{ drinks: drinkIds(defaults) }];
+  const sections: Section[] = [];
+  const leadingIds = drinkIds(leading);
+  if (leadingIds.length || named.length === 0) sections.push({ drinks: leadingIds });
   for (const entry of named) {
     if (!Array.isArray(entry) || typeof entry[0] !== 'string') return null;
     sections.push({ name: entry[0], drinks: drinkIds(entry.slice(1)) });
@@ -75,7 +83,7 @@ async function decodeV1(body: string): Promise<Menu | null> {
   const menu: Menu = {
     // An unknown code most likely comes from a newer version of the app; fall back rather than fail.
     theme: (typeof themeCode === 'string' && THEME_BY_CODE.get(themeCode)) || DEFAULT_THEME,
-    sections,
+    sections: sections as [Section, ...Section[]],
   };
   if (title) menu.title = title;
   if (subtitle) menu.subtitle = subtitle;

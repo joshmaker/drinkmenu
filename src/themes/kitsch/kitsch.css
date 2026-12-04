@@ -143,8 +143,7 @@
     color: var(--kt-ink-soft);
     opacity: 1;
   }
-  [data-theme='kitsch'] .menu__empty,
-  [data-theme='kitsch'] .section__hint {
+  [data-theme='kitsch'] .menu__empty {
     color: var(--kt-ink-soft);
   }
 

@@ -28,7 +28,10 @@ describe('menu codec', () => {
   it.each([
     ['full', FULL],
     ['minimal', MINIMAL],
-    ['only a named section', { theme: 'speakeasy', sections: [{ drinks: [] }, { name: 'Tiki', drinks: [5] }] }],
+    ['only a named section', { theme: 'speakeasy', sections: [{ name: 'Tiki', drinks: [5] }] }],
+    ['named first section', { theme: 'speakeasy', sections: [{ name: 'Stirred', drinks: [1, 2] }, { name: 'Shaken', drinks: [3] }] }],
+    ['named first section, no drinks', { theme: 'speakeasy', sections: [{ name: 'Soon', drinks: [] }] }],
+    ['unnamed sections after the first', { theme: 'speakeasy', sections: [{ drinks: [1] }, { name: '', drinks: [2] }] }],
     ['light theme', { theme: 'speakeasy-light', sections: [{ drinks: [3] }] }],
     ['kitsch theme', { theme: 'kitsch', sections: [{ drinks: [3] }] }],
     ['awkward text', { title: '"quotes", [brackets] & #hash?', subtitle: 'line\nbreak', theme: 'tropical', sections: [{ drinks: [1] }] }],
@@ -76,6 +79,11 @@ describe('menu codec', () => {
     it('refuses to inflate oversized data', async () => {
       expect(await decodeMenu(await rawV1(['x'.repeat(100_000), '', 'sp', []]))).toBeNull();
     });
+  });
+
+  it('drops an empty leading section when other sections follow', async () => {
+    const menu = await decodeMenu(await rawV1(['', '', 'sp', [], ['Tiki', 5]]));
+    expect(menu).toEqual({ theme: 'speakeasy', sections: [{ name: 'Tiki', drinks: [5] }] });
   });
 
   it('tolerates things a newer app version might write', async () => {

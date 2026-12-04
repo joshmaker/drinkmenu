@@ -28,41 +28,50 @@ export function setText(menu: Menu, field: 'title' | 'subtitle', value: string):
 
 /** True for a menu with nothing in it, which doesn't need a link at all. */
 export function isEmptyMenu(menu: Menu): boolean {
-  return !menu.title && !menu.subtitle && menu.sections.length === 1 && menu.sections[0].drinks.length === 0;
+  const [only] = menu.sections;
+  return !menu.title && !menu.subtitle && menu.sections.length === 1 && only.drinks.length === 0 && !only.name?.trim();
 }
 
 // ---------------------------------------------------------------- sections
-// Section 0 is the unnamed default section: it can't be renamed, moved or deleted.
+// All sections are equal: any can be renamed, moved or deleted, but a menu keeps at least one.
 
-/** Adds an empty named section at the end and returns its index. */
+/** Adds an empty section at the end and returns its index. */
 export function addSection(menu: Menu, name = ''): number {
   return menu.sections.push({ name, drinks: [] }) - 1;
 }
 
 export function renameSection(menu: Menu, index: number, name: string): void {
   const section = menu.sections[index];
-  if (index > 0 && section) section.name = name;
+  if (section) section.name = name;
 }
 
-/** Deletes a named section. Its drinks aren't lost: they move to the end of the default section. */
+export function canRemoveSection(menu: Menu, index: number): boolean {
+  return menu.sections.length > 1 && index >= 0 && index < menu.sections.length;
+}
+
+/**
+ * Deletes a section. Its drinks aren't lost: they move to the end of the section above,
+ * or to the start of the section below when the first section is deleted.
+ */
 export function removeSection(menu: Menu, index: number): void {
-  if (index < 1 || index >= menu.sections.length) return;
+  if (!canRemoveSection(menu, index)) return;
   const [removed] = menu.sections.splice(index, 1);
-  menu.sections[0].drinks.push(...(removed?.drinks ?? []));
+  const drinks = removed?.drinks ?? [];
+  if (index > 0) menu.sections[index - 1]!.drinks.push(...drinks);
+  else menu.sections[0].drinks.unshift(...drinks);
 }
 
-/** Moves a named section up (-1) or down (+1) among the named sections. */
+/** Moves a section up (-1) or down (+1). */
 export function moveSection(menu: Menu, index: number, delta: -1 | 1): boolean {
-  const target = index + delta;
-  if (index < 1 || target < 1 || target >= menu.sections.length) return false;
+  if (!canMoveSection(menu, index, delta)) return false;
   const [section] = menu.sections.splice(index, 1);
-  menu.sections.splice(target, 0, section!);
+  menu.sections.splice(index + delta, 0, section!);
   return true;
 }
 
 export function canMoveSection(menu: Menu, index: number, delta: -1 | 1): boolean {
   const target = index + delta;
-  return index >= 1 && target >= 1 && target < menu.sections.length;
+  return index >= 0 && index < menu.sections.length && target >= 0 && target < menu.sections.length;
 }
 
 // ---------------------------------------------------------------- moving drinks
