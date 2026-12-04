@@ -3,6 +3,7 @@ import App from './App.svelte';
 import './styles/base.css';
 import './styles/menu.css';
 import './styles/sketch.css';
+import './styles/recipe.css';
 import './styles/editor.css';
 
 const target = document.getElementById('app');

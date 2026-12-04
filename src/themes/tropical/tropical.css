@@ -524,4 +524,65 @@
       -webkit-print-color-adjust: exact;
     }
   }
+
+  /* ---------- recipe modal: a recipe card from the same old paper, in the bar's red ink */
+  [data-theme='tropical'] .recipe {
+    --recipe-bg: var(--tr-paper);
+    --recipe-accent: var(--tr-red);
+    --recipe-font: var(--tr-serif);
+    --recipe-display: var(--tr-display);
+    background:
+      radial-gradient(ellipse at center, transparent 45%, rgb(218 180 108 / 0.35) 95%, rgb(172 118 48 / 0.5) 130%),
+      var(--tr-paper);
+    border-radius: 2px;
+    font-size: 0.95rem;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 18px 40px rgb(0 0 0 / 0.45);
+  }
+  [data-theme='tropical'] .recipe::backdrop {
+    background: rgb(14 30 20 / 0.7);
+  }
+  [data-theme='tropical'] .recipe__header {
+    text-align: center;
+    margin: 0 1.5rem 1rem;
+  }
+  [data-theme='tropical'] .recipe__name {
+    font-weight: 400;
+    font-size: 2.6rem;
+    line-height: 1.05;
+    color: var(--tr-red);
+  }
+  [data-theme='tropical'] .recipe__credit {
+    font-style: italic;
+    color: var(--tr-ink-soft);
+    opacity: 1;
+  }
+  [data-theme='tropical'] .recipe__heading {
+    font-family: var(--tr-heading);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid var(--tr-red);
+    padding-bottom: 0.15rem;
+  }
+  [data-theme='tropical'] .recipe__amount {
+    font-weight: 700;
+  }
+  [data-theme='tropical'] .recipe__note {
+    color: var(--tr-ink-soft);
+    opacity: 1;
+  }
+  [data-theme='tropical'] .recipe__steps li::marker {
+    font-weight: 700;
+    color: var(--tr-red);
+  }
+  [data-theme='tropical'] .recipe__serve {
+    font-style: italic;
+  }
+  [data-theme='tropical'] .recipe__play-icon {
+    background: var(--tr-red);
+  }
+  [data-theme='tropical'] .recipe__source {
+    border-top: 1px dashed var(--tr-ink-soft);
+    font-style: italic;
+  }
 }

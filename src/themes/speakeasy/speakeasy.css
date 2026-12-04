@@ -305,4 +305,90 @@
       -webkit-print-color-adjust: exact;
     }
   }
+
+  /* ---------- recipe modal: a black card with a gold double rule, like the menu's frame */
+  [data-theme^='speakeasy'] .recipe {
+    --recipe-accent: var(--sp-gold);
+    --recipe-font: var(--sp-sans);
+    --recipe-display: var(--sp-display);
+    border: 1px solid var(--sp-gold-faint);
+    border-radius: 0;
+    outline: 1px solid var(--sp-gold-faint);
+    outline-offset: -7px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  }
+  [data-theme^='speakeasy'] .recipe::backdrop {
+    background: rgb(4 8 6 / 0.72);
+  }
+  [data-theme^='speakeasy'] .recipe__card {
+    padding: 2.25rem 2.25rem 2rem;
+  }
+  [data-theme^='speakeasy'] .recipe__header {
+    margin: 0 1.5rem 1.25rem;
+    text-align: center;
+  }
+  [data-theme^='speakeasy'] .recipe__name {
+    font-weight: 400;
+    font-size: 2rem;
+    letter-spacing: 0.03em;
+    color: var(--sp-gold);
+  }
+  [data-theme^='speakeasy'] .recipe__credit {
+    font-family: var(--sp-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+  }
+  [data-theme^='speakeasy'] .recipe__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+  }
+  [data-theme^='speakeasy'] .recipe__heading::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--sp-gold-faint);
+  }
+  [data-theme^='speakeasy'] .recipe__amount {
+    color: var(--sp-gold);
+    font-weight: 600;
+    font-size: 0.92em;
+  }
+  [data-theme^='speakeasy'] .recipe__note {
+    font-family: var(--sp-serif);
+    font-size: 1.1em;
+  }
+  [data-theme^='speakeasy'] .recipe__steps li::marker {
+    color: var(--sp-gold);
+  }
+  [data-theme^='speakeasy'] .recipe__close {
+    color: var(--sp-gold);
+  }
+  [data-theme^='speakeasy'] .recipe__video {
+    border: 1px solid var(--sp-gold-faint);
+    border-radius: 0;
+  }
+  [data-theme^='speakeasy'] .recipe__play-icon {
+    background: var(--sp-gold);
+    color: #0d1512;
+  }
+  [data-theme^='speakeasy'] .recipe__play:hover .recipe__play-icon,
+  [data-theme^='speakeasy'] .recipe__play:focus-visible .recipe__play-icon {
+    background: #e6cf94;
+  }
+  [data-theme^='speakeasy'] .recipe__source {
+    border-top-color: var(--sp-gold-faint);
+    font-family: var(--sp-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+  @media (max-width: 30rem) {
+    [data-theme^='speakeasy'] .recipe {
+      outline-offset: -5px;
+    }
+    [data-theme^='speakeasy'] .recipe__card {
+      padding: 1.75rem 1.25rem 2rem;
+    }
+  }
 }

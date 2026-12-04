@@ -1,0 +1,253 @@
+/*
+ * The recipe modal (RecipeDialog.svelte) and the button that opens it on each drink.
+ * Plain defaults in the base layer; each theme restyles the same classes in `theme`.
+ *
+ * A theme can also just set these on the dialog:
+ *   --recipe-bg, --recipe-ink       the card's colours (default: the page's --bg and --ink)
+ *   --recipe-accent                 headings, links, the play button
+ *   --recipe-font, --recipe-display body and title fonts
+ */
+@layer base {
+  /* ---- the drink as a button (read mode) */
+  .drink--openable {
+    position: relative;
+  }
+  .drink__open {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  /* The whole drink (glass and ingredients too) is the click target. */
+  .drink__open::after {
+    content: '';
+    position: absolute;
+    inset: -0.35rem;
+  }
+  .drink__open:focus-visible {
+    outline: none;
+  }
+  .drink--openable:has(.drink__open:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 0.35rem;
+    border-radius: 2px;
+  }
+  @media (hover: hover) {
+    .drink--openable:hover .drink__open {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  /* ---- the dialog */
+  :root:has(.recipe[open]) {
+    overflow: hidden; /* the menu behind doesn't scroll */
+  }
+  .recipe {
+    --recipe-bg: var(--bg);
+    --recipe-ink: var(--ink);
+    --recipe-accent: currentColor;
+    --recipe-font: inherit;
+    --recipe-display: inherit;
+    width: min(34rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 3rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--recipe-bg);
+    color: var(--recipe-ink);
+    font-family: var(--recipe-font);
+    text-align: left;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+  }
+  .recipe::backdrop {
+    background: rgb(10 8 5 / 0.6);
+  }
+  .recipe__card {
+    position: relative;
+    padding: 2rem 2rem 1.75rem;
+  }
+  .recipe__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font: 1.75rem/1 system-ui, sans-serif;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  .recipe__close:hover,
+  .recipe__close:focus-visible {
+    opacity: 1;
+  }
+  .recipe__header {
+    margin: 0 2rem 1.25rem 0;
+  }
+  .recipe__name {
+    margin: 0;
+    font-family: var(--recipe-display);
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+  .recipe__credit {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+  .recipe__heading {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--recipe-accent);
+  }
+  .recipe__ingredients {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .recipe__ingredients li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: 0.75rem;
+    padding: 0.2rem 0;
+  }
+  .recipe__amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .recipe__note {
+    opacity: 0.75;
+    font-style: italic;
+  }
+  .recipe__servings,
+  .recipe__serve {
+    margin: 0.75rem 0 0;
+  }
+  .recipe__steps {
+    margin: 0;
+    padding-left: 1.4rem;
+  }
+  .recipe__steps li + li {
+    margin-top: 0.4rem;
+  }
+  .recipe__loading {
+    opacity: 0.7;
+  }
+
+  /* ---- video: a play panel, swapped for YouTube's player on click */
+  .recipe__video {
+    margin-top: 1.5rem;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .recipe__video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .recipe__play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: radial-gradient(circle at center, #2a2a2a, #111);
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .recipe__play small {
+    display: block;
+    opacity: 0.7;
+    font-size: 0.85em;
+  }
+  .recipe__play-icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding-left: 0.2rem;
+    border-radius: 50%;
+    background: #c4302b;
+    font-size: 1.25rem;
+  }
+  .recipe__play:hover .recipe__play-icon,
+  .recipe__play:focus-visible .recipe__play-icon {
+    background: #e0362f;
+  }
+  .recipe__play:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+  }
+  .recipe__more {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .recipe__source {
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+  .recipe__source p {
+    margin: 0;
+  }
+  .recipe__source p + p {
+    margin-top: 0.25rem;
+  }
+  .recipe a {
+    color: var(--recipe-accent);
+    text-underline-offset: 0.15em;
+  }
+  .recipe :is(.recipe__source, .recipe__more) a {
+    color: inherit;
+  }
+
+  /* Phones: a full-screen sheet. */
+  @media (max-width: 30rem) {
+    .recipe {
+      width: 100%;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+    }
+    .recipe__card {
+      padding: 1.5rem 1.25rem 2rem;
+    }
+    .recipe__ingredients li {
+      grid-template-columns: 4.5rem 1fr;
+    }
+  }
+
+  @media print {
+    .recipe {
+      display: none;
+    }
+  }
+}

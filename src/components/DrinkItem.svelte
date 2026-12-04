@@ -13,17 +13,39 @@
 <script lang="ts">
   import { type Drink, ingredientLine } from '../data/dataset';
   import { glassLook } from '../data/glass';
+  import { prefetchRecipe } from '../data/recipe';
   import GlassSketch from './GlassSketch.svelte';
 
-  let { id, drink, controls }: { id: number; drink: Drink | undefined; controls?: DrinkControls } = $props();
+  let {
+    id,
+    drink,
+    controls,
+    onopen,
+  }: {
+    id: number;
+    drink: Drink | undefined;
+    controls?: DrinkControls;
+    /** Read mode only: opens the drink's recipe. Its button covers the whole drink. */
+    onopen?: () => void;
+  } = $props();
+
+  const prefetch = () => {
+    if (drink && !drink.hidden) prefetchRecipe(id);
+  };
 
   const name = $derived(drink?.name ?? 'unavailable drink');
   const look = $derived(drink ? glassLook(drink) : null);
 </script>
 
-<li class={['drink', !drink && 'drink--missing']} data-drink-id={id}>
+<li class={['drink', !drink && 'drink--missing', drink && onopen && 'drink--openable']} data-drink-id={id}>
   {#if drink}
-    <h3 class="drink__name">{drink.name}</h3>
+    <h3 class="drink__name">
+      {#if onopen}
+        <button type="button" class="drink__open" aria-haspopup="dialog" onclick={onopen} onpointerenter={prefetch} onfocus={prefetch}>{drink.name}</button>
+      {:else}
+        {drink.name}
+      {/if}
+    </h3>
     <p class="drink__ingredients">{ingredientLine(drink)}</p>
     {#if look}<GlassSketch {look} />{/if}
   {:else}

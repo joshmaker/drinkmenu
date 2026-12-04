@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import { tick } from 'svelte';
-  import type { DrinkIndex } from '../data/dataset';
+  import type { Drink, DrinkIndex } from '../data/dataset';
   import type { DrinkSearch } from '../data/search';
   import {
     addDrink,
@@ -27,6 +27,7 @@
   import type { Menu, Section } from '../model/menu';
   import DrinkItem, { type DrinkControls } from './DrinkItem.svelte';
   import DrinkPicker from './DrinkPicker.svelte';
+  import RecipeDialog from './RecipeDialog.svelte';
   import SketchDefs from './SketchDefs.svelte';
   import { sortableDrinks } from './sortDrinks';
 
@@ -38,6 +39,61 @@
   }: { menu: Menu; drinks: DrinkIndex; editing?: boolean; search?: DrinkSearch | null } = $props();
 
   let root: HTMLElement;
+
+  // ---- recipe modal (read mode only)
+  // Opening pushes a history entry (same URL, so shared links don't change), so Back, or a phone's
+  // back gesture, closes the recipe instead of leaving the menu.
+  let openDrink = $state<Drink | null>(null);
+  /** We added a history entry for the open recipe. */
+  let pushed = false;
+  /** We called history.back() and its popstate hasn't arrived yet (it can take a while). */
+  let goingBack = false;
+  /** A drink opened while that back was still under way; opened once it lands. */
+  let waiting: Drink | null = null;
+
+  function openRecipe(drink: Drink) {
+    if (goingBack) {
+      waiting = drink;
+      return;
+    }
+    if (!pushed) {
+      history.pushState({ ...(history.state ?? {}), recipe: drink.id }, '');
+      pushed = true;
+    }
+    openDrink = drink;
+  }
+
+  /** The dialog has closed itself (×, Esc, backdrop): drop the history entry it added. */
+  function onRecipeClosed() {
+    openDrink = null;
+    if (pushed) {
+      pushed = false;
+      goingBack = true;
+      history.back();
+    }
+  }
+
+  $effect(() => {
+    const onPop = () => {
+      if (goingBack) {
+        // Our own back from onRecipeClosed: nothing more to close.
+        goingBack = false;
+        const next = waiting;
+        waiting = null;
+        if (next) openRecipe(next);
+        return;
+      }
+      pushed = false;
+      openDrink = null;
+    };
+    addEventListener('popstate', onPop);
+    return () => removeEventListener('popstate', onPop);
+  });
+
+  // Switching to edit mode closes it.
+  $effect(() => {
+    if (editing && openDrink) onRecipeClosed();
+  });
 
   // Read mode hides sections with nothing in them; the editor shows them all.
   const sections = $derived(
@@ -172,7 +228,13 @@
       {#if section.drinks.length || (editing && menu.sections.length > 1)}
         <ul class={['section__drinks', !section.drinks.length && 'section__drinks--empty']} {@attach editing ? dropDrink : undefined}>
           {#each section.drinks as id, position (id)}
-            <DrinkItem {id} drink={drinks.get(id)} controls={editing ? drinkControls(id, { section: index, position }) : undefined} />
+            {@const drink = drinks.get(id)}
+            <DrinkItem
+              {id}
+              {drink}
+              controls={editing ? drinkControls(id, { section: index, position }) : undefined}
+              onopen={!editing && drink ? () => openRecipe(drink) : undefined}
+            />
           {/each}
         </ul>
       {:else if editing && menu.sections.length === 1}
@@ -196,4 +258,5 @@
     <button type="button" class="ed-button menu__add-section" onclick={onAddSection}>+ Add section</button>
   {/if}
   <SketchDefs />
+  <RecipeDialog drink={openDrink} onclose={onRecipeClosed} />
 </article>

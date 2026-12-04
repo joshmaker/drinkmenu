@@ -35,6 +35,8 @@ Old links must keep working forever.
 - Ingredient names are lowercase except proper nouns; `ingredientLine()` capitalises the first word.
 - The generator scripts and raw sources live in `data/source/`, which is gitignored on purpose: don't commit them. `assign_ids.py` carries IDs over from the previous `cocktails.json`.
 - The dataset is fetched whole at startup as a hashed asset (`?url` import in `src/data/dataset.ts`).
+- Full recipes for the recipe modal are generated and committed too, in `public/recipes/<floor(id / 100)>.json`. `data/source/recipe_files.py` writes them, and `convert_recipes.py` calls it. `validate.py` checks that every visible drink has an entry.
+- **The recipe modal never makes anything up.** It shows directions only when the source gives them, and "Serve in …" only when the glass is known. `glassware` is optional in every data file. Don't fill it with a guess; `glass.ts`'s guess is only for the sketch.
 
 ## Code layout
 
@@ -43,16 +45,18 @@ Old links must keep working forever.
 - `src/components/`:
   - `MenuView` renders the menu, with editing controls in edit mode.
   - `DrinkItem`, `DrinkPicker` (search) and `Toolbar`.
+  - `RecipeDialog`: the recipe modal, a native `<dialog>` opened from a drink in read mode. `MenuView` pushes a history entry when it opens, so Back closes it. `src/data/recipe.ts` loads the files and formats amounts, the "Serve in" line and the credits.
   - `sortDrinks.ts`: drag and drop for drinks in edit mode (SortableJS). SortableJS moves list items itself, so on drop it puts the item back and changes the menu instead (`moveDrinkToPosition`), letting Svelte redraw.
   - `GlassSketch` draws the SVG glass; `SketchDefs` holds the shared SVG filters and masks (`dm-wash`, `dm-paint`, `dm-line`, `dm-ink`, `dm-press`, `dm-shade`, `dm-hatch`).
-- `src/styles/`: `base.css`, `menu.css` (plain layout), `sketch.css` (default sketch look) and `editor.css`.
+- `src/styles/`: `base.css`, `menu.css` (plain layout), `sketch.css` (default sketch look), `recipe.css` (the recipe modal and the drink's open button) and `editor.css`.
 - `src/themes/`: `index.ts` is the registry. There's one folder per theme, with an `index.ts` that imports its fonts and its CSS.
 
 ## Themes
 
 Speakeasy (dark gold Art Deco), Speakeasy Light (Speakeasy's file with light colours), Tropical (an aged 1940s tiki card) and Kitsch (a 1960s cover/poster look).
 
-- **Markup is fixed; themes only restyle it** (the CSS Zen Garden approach). The classes are `.menu`, `.menu__header`, `.menu__title`, `.menu__subtitle`, `.section`, `.section__name`, `.drink`, `.drink__name`, `.drink__ingredients` and `.drink__glass`. The glass is an SVG with `data-glass` and `data-tint`, hidden unless a theme shows it.
+- **Markup is fixed; themes only restyle it** (the CSS Zen Garden approach). The classes are `.menu`, `.menu__header`, `.menu__title`, `.menu__subtitle`, `.section`, `.section__name`, `.drink`, `.drink__name`, `.drink__ingredients` and `.drink__glass`. The glass is an SVG with `data-glass` and `data-tint`, hidden unless a theme shows it. In read mode the drink name holds a `.drink__open` button.
+- **The recipe modal has fixed classes too:** `.recipe` (the dialog), `.recipe__card`, `.recipe__close`, `.recipe__header`, `.recipe__name`, `.recipe__credit`, `.recipe__heading`, `.recipe__ingredients`, `.recipe__amount`, `.recipe__ingredient`, `.recipe__note`, `.recipe__servings`, `.recipe__steps`, `.recipe__serve`, `.recipe__video`, `.recipe__play`, `.recipe__more` and `.recipe__source`. A theme can set `--recipe-bg`, `--recipe-ink`, `--recipe-accent`, `--recipe-font` and `--recipe-display` on `.recipe`.
 - **Edit mode:** `.menu` gets `.menu--editing`. The title, subtitle and section names become `<input>`s with the same classes, so a theme must look right with inputs too: inputs can't wrap, so long titles need to fit on phones. Effects that would make typing hard (letterpress, wear masks) are turned off while editing.
 - **Scoping:**
   - Every rule is scoped by `[data-theme='…']`, or `[data-theme^='speakeasy']` for the Speakeasy family.
@@ -69,6 +73,7 @@ Speakeasy (dark gold Art Deco), Speakeasy Light (Speakeasy's file with light col
   - a mobile layout (the usual breakpoints are `max-width: 30rem` for phones and `min-width: 46rem` for two drink columns)
   - print rules
   - a look for drinks with and without glasses
+  - a look for the recipe modal, at desktop and phone width
 
 ## Checking visual changes
 
