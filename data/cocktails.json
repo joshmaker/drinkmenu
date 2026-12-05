@@ -514,7 +514,7 @@
     "id": 1516,
     "name": "20/20",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -579,7 +579,7 @@
     "id": 2199,
     "name": "20th Century",
     "method": "Add all ingredients to a shaker with ice. Shake until well chilled. Strain into a chilled Nick & Nora glass.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -1366,7 +1366,7 @@
     "id": 1518,
     "name": "Acadia",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -1481,7 +1481,7 @@
     "id": 1519,
     "name": "Aces & Twos",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the brandied cherry.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -1889,7 +1889,7 @@
     "id": 2205,
     "name": "Affinity Cocktail",
     "method": "Add all ingredients to a mixing glass with ice. Stir until well chilled. Strain into a Nick & Nora glass. Express lemon oil over the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -2474,7 +2474,7 @@
     "name": "Alamagoozlum",
     "method": "Add all ingredients to a shaker without ice. Dry shake vigorously. Add ice and shake until well chilled. Strain into Nick & Nora glasses.",
     "garnish": "Garnish with pineapple slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -2714,7 +2714,7 @@
     "id": 1520,
     "name": "Alex Day's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -2739,7 +2739,7 @@
     "id": 1521,
     "name": "Alex Jump's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the olive. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -2904,7 +2904,7 @@
     "name": "Algonquin",
     "method": "Add all ingredients to a shaker with ice. Shake until well chilled. Strain into a Nick & Nora glass.",
     "garnish": "Garnish with pineapple wedges.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -3661,7 +3661,7 @@
     "id": 902,
     "name": "Amityville",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with a Granny Smith apple slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -4560,7 +4560,7 @@
     "id": 830,
     "name": "Anjou Mama",
     "method": "In a shaker, muddle the pear slices. Add the remaining ingredients and shake with ice, then strain into a Nick & Nora glass. Garnish with the lemon wheel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -4876,7 +4876,7 @@
     "id": 1525,
     "name": "Aphrodite",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -4911,7 +4911,7 @@
     "id": 1526,
     "name": "Apollo",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -5717,7 +5717,7 @@
     "id": 2224,
     "name": "Arsenic and Old Lace",
     "method": "Stir all ingredients with ice. Strain into a chilled nick and nora glass. Expressed lemon oil and lemon peel for garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -5892,7 +5892,7 @@
     "id": 1527,
     "name": "As Islay Dying",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -6414,7 +6414,7 @@
     "name": "Aviation",
     "method": "Shake all ingredients with ice. Strain into a coupe glass.",
     "garnish": "Garnish with a cherry.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -6861,7 +6861,7 @@
     "id": 2230,
     "name": "Baby Guinness",
     "method": "Add coffee liqueur to the glass. Float Baileys on top.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -10217,7 +10217,7 @@
     "id": 1529,
     "name": "Between the Lines",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -10920,7 +10920,7 @@
     "id": 1530,
     "name": "Bikini Kill",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the grapefruit twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -12266,7 +12266,7 @@
     "id": 2246,
     "name": "Blackthorn #2",
     "method": "Express lemon oil over the glass as garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -13947,7 +13947,7 @@
     "id": 2258,
     "name": "Bobby Burns",
     "method": "Add all ingredients to a mixing glass with ice. Stir until well chilled. Strain into a Nick & Nora glass. Express lemon oil over the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -14631,7 +14631,7 @@
     "id": 857,
     "name": "Botany of Desire",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the apple fan.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -14702,7 +14702,7 @@
     "name": "Boulevardier",
     "method": "Stir all ingredients with ice. Strain into a nick & nora glass.",
     "garnish": "Garnish with flamed orange oil.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -16046,7 +16046,7 @@
     "id": 951,
     "name": "Broken Oath",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -16458,7 +16458,7 @@
     "name": "Brooklyn",
     "method": "Add all ingredients to a mixing glass with ice. Stir until well chilled. Strain into a chilled Nick & Nora glass.",
     "garnish": "Garnish with orange zest and a cocktail cherry.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -17638,7 +17638,7 @@
     "id": 3228,
     "name": "ByWater",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -19050,7 +19050,7 @@
     "id": 1533,
     "name": "Capuchin",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -19106,7 +19106,7 @@
     "name": "Carajillo Affogato",
     "method": "Blend the gin, Licor 43, and mango lemon sorbet until smooth. Spoon into a chilled Nick & Nora glass. Top with coffee cream.",
     "garnish": "Garnish with a freeze-dried lemon wheel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "blended",
     "ingredients": [
       {
@@ -22464,7 +22464,7 @@
     "id": 1534,
     "name": "Clockmaker",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -26201,7 +26201,7 @@
     "id": 2302,
     "name": "Creole Cocktail",
     "method": "Stir all ingredients with ice. Strain into a chilled glass. Express lemon oil over the drink and garnish with the peel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -27036,7 +27036,7 @@
     "name": "Cynaro de Bergerac",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass.",
     "garnish": "Garnish with 1 orange twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -27263,7 +27263,7 @@
     "id": 2304,
     "name": "Dahlia Cup",
     "method": "Stir the chamomile-infused Cocchi Americano and Drambuie with ice. Rinse a chilled Nick & Nora glass with mezcal. Strain into the prepared glass. Express lemon zest over the drink and garnish with a chamomile flower and lemon peel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -27339,7 +27339,7 @@
     "id": 2645,
     "name": "Daily Rituals",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -27642,7 +27642,7 @@
     "id": 2108,
     "name": "Daiquiri",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -27829,7 +27829,7 @@
     "id": 2858,
     "name": "Daisy de Santiago",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "crushed ice",
     "ingredients": [
       {
@@ -27970,7 +27970,7 @@
     "id": 2646,
     "name": "Damn Fine Coffee Martini",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -28450,7 +28450,7 @@
     "id": 1537,
     "name": "David's Martini",
     "method": "If making a batch of Martinis for your freezer bar, scale up the recipe to your desired amount, combine in a bottle, and freeze for at least 2 hours. If making one drink, omit the water and stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -29975,7 +29975,7 @@
     "id": 1538,
     "name": "Devon's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the olive. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -30037,7 +30037,7 @@
     "name": "Dhalia",
     "method": "",
     "garnish": "Garnish with an edible flower.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -30213,7 +30213,7 @@
     "id": 775,
     "name": "Diamondback",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -36242,7 +36242,7 @@
     "name": "Fallback Cocktail",
     "method": "",
     "garnish": "Garnish with flamed orange oil",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -37238,7 +37238,7 @@
     "id": 2338,
     "name": "Final Ward",
     "method": "Shake all ingredients with ice. Double strain into a chilled Nick & Nora glass.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -37571,7 +37571,7 @@
     "id": 1545,
     "name": "Five Points",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -39286,7 +39286,7 @@
     "name": "French Manhattan",
     "method": "",
     "garnish": "Garnish with a Maraschino Cherry",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -39507,7 +39507,7 @@
     "id": 1547,
     "name": "Frostbite",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -40492,7 +40492,7 @@
     "id": 1548,
     "name": "Fuligin",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -42636,7 +42636,7 @@
     "name": "Golden Cadillac",
     "method": "Add all ingredients to a shaker with ice. Shake until well chilled. Strain into a nick & nora glass.",
     "garnish": "Garnish with freshly grated nutmeg.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -44953,7 +44953,7 @@
     "name": "Halekulani",
     "method": "Shake all ingredients with ice. Strain into a coupe glass.",
     "garnish": "Garnish with pineapple fronds.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -45517,7 +45517,7 @@
     "id": 785,
     "name": "Hanky-Panky",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -46239,7 +46239,7 @@
     "id": 3249,
     "name": "Hawaiian Sunset Mimosa",
     "method": "Add the saline, pineapple juice, passion fruit syrup, and coconut liqueur to a shaker with cubed ice. Shake hard for about 15 seconds. Double strain into a chilled Nick & Nora glass. Top with sparkling wine (Prosecco).",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -46937,7 +46937,7 @@
     "name": "Hibiscus Chili Punch",
     "method": "For the black pepper hibiscus syrup, combine 250 g sugar and 250 g water over low to medium heat. Add 0.5 tbsp cracked black pepper and 15 g dried hibiscus flowers. Simmer gently for 5 minutes, remove from the heat, and infuse for another 5 minutes. Strain, cool, and refrigerate; the source recommends using it within 3 weeks. Use blended light rum; the demonstration uses Saison Pale. Adjust the serrano pepper to taste, removing its seeds for less heat. Muddle it with the lemon juice and syrup. Add the rum and ice, then shake and strain into a chilled nick & nora glass.",
     "garnish": "Garnish with a freeze-dried lemon slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -49560,7 +49560,7 @@
     "id": 1552,
     "name": "Hunt and Peck",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink and discard. Garnish with the brandied cherry.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -50347,7 +50347,7 @@
     "id": 1553,
     "name": "Idyllwild",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the cucumber slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -51476,7 +51476,7 @@
     "id": 1555,
     "name": "Ipswitch",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -51511,7 +51511,7 @@
     "id": 2383,
     "name": "Irish Blackthorn",
     "method": "Express lemon oil over the glass and add lemon peel as garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -51755,7 +51755,7 @@
     "id": 1556,
     "name": "Irish Wristwatch",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -54108,7 +54108,7 @@
     "id": 1559,
     "name": "Jon's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the olive. Express the grapefruit twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -56149,7 +56149,7 @@
     "name": "King Palm",
     "method": "",
     "garnish": "Garnish with a fresh bay leaf.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -57309,7 +57309,7 @@
     "name": "La Luz",
     "method": "",
     "garnish": "Garnish with a lime wedge.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -57380,7 +57380,7 @@
     "id": 788,
     "name": "La Rosita",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the orange twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -57710,7 +57710,7 @@
     "id": 1562,
     "name": "Lamplighter",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -58128,7 +58128,7 @@
     "name": "Last Word",
     "method": "Shake all ingredients with ice. Strain into a nick & nora glass.",
     "garnish": "Garnish with a cocktail cherry.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -59047,7 +59047,7 @@
     "name": "Les Verts Monts",
     "method": "Stir all the ingredients except the lemon twist over ice. Strain into a Nick & Nora glass. Squeeze the lemon twist over the drink and discard it.",
     "garnish": "Garnish with a Fuji apple slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -59827,7 +59827,7 @@
     "name": "Little Tokyo",
     "method": "Stir all ingredients with cracked ice. Strain into a chilled Nick & Nora glass.",
     "garnish": "Garnish with a cucumber ribbon.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -59974,7 +59974,7 @@
     "id": 1325,
     "name": "Logan's Run",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -61173,7 +61173,7 @@
     "name": "Lower Wacker",
     "method": "",
     "garnish": "Garnish with expressed lemon oil and a cocktail cherry",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -61244,7 +61244,7 @@
     "id": 790,
     "name": "Lucien Gaudin",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -63357,7 +63357,7 @@
     "name": "Man o' War",
     "method": "Shake all ingredients with ice. Strain into a chilled Nick & Nora glass.",
     "garnish": "Garnish with a lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -64194,7 +64194,7 @@
     "id": 1565,
     "name": "Marie Paradis",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -64580,7 +64580,7 @@
     "id": 794,
     "name": "Martinez",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -65351,7 +65351,7 @@
     "id": 1566,
     "name": "Matthew's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -65574,7 +65574,7 @@
     "id": 2415,
     "name": "Mean Fiddler",
     "method": "Combine all ingredients in a mixing glass with ice. Stir until chilled. Strain into a Nick & Nora glass. Express a lemon peel over the glass and use as garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -65696,7 +65696,7 @@
     "name": "Melancholy Summer",
     "method": "In a shaker, muddle the cucumber wheels. Add the remaining ingredients and shake with ice. Double strain into a Nick & Nora glass.",
     "garnish": "Garnish with 1 cucumber ribbon on a cocktail pick.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -67035,7 +67035,7 @@
     "id": 1567,
     "name": "Mike's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -68177,7 +68177,7 @@
     "id": 1568,
     "name": "Modern Lovers",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -69723,7 +69723,7 @@
     "id": 840,
     "name": "Mortal Enemy",
     "method": "Shake all the ingredients with ice, then strain into a Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -72335,7 +72335,7 @@
     "id": 1570,
     "name": "New Beat",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -72587,7 +72587,7 @@
     "name": "Nice & Toasty",
     "method": "Stir all ingredients with ice. Strain into a nick & nora glass.",
     "garnish": "Garnish with a flamed grapefruit twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -72894,7 +72894,7 @@
     "id": 1571,
     "name": "Nightwing",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -72964,7 +72964,7 @@
     "id": 1572,
     "name": "Nite Tripper",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the grapefruit twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -73121,7 +73121,7 @@
     "id": 1574,
     "name": "No Shade in the Shadows",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -73994,7 +73994,7 @@
     "id": 1575,
     "name": "Oculus",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -74216,7 +74216,7 @@
     "id": 1576,
     "name": "Old Castille",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard, then garnish with the rosemary sprig.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -74493,7 +74493,7 @@
     "name": "Old Hickory",
     "method": "Stir all ingredients with ice. Strain into a nick & nora glass.",
     "garnish": "Garnish with expressed lemon oil.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -74558,7 +74558,7 @@
     "id": 2442,
     "name": "Old Pal",
     "method": "Add all ingredients to a mixing glass with ice. Stir until well chilled. Strain into a chilled Nick & Nora glass. Express lemon oil over the drink and garnish with the peel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -74607,7 +74607,7 @@
     "id": 456,
     "name": "Old Pal",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -74725,7 +74725,7 @@
     "id": 2691,
     "name": "Old Salt",
     "method": "Shake all ingredients with ice. Strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -75379,7 +75379,7 @@
     "id": 1577,
     "name": "One-Armed Scissor",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -75424,7 +75424,7 @@
     "id": 1578,
     "name": "Opposites Attract",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -75749,7 +75749,7 @@
     "id": 1579,
     "name": "Original Sin",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -75881,7 +75881,7 @@
     "id": 1699,
     "name": "Our Man in Havana",
     "method": "Combine all the ingredients in a mixing glass, fill with ice to within an inch of the rim, and stir to combine. Strain into a Nick & Nora glass and garnish with a spiraled lime twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "ice cubes",
     "ingredients": [
       {
@@ -75921,7 +75921,7 @@
     "id": 2143,
     "name": "Our Man in Havana",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "ice cubes",
     "ingredients": [
       {
@@ -76446,7 +76446,7 @@
     "name": "Pacific Theatre",
     "method": "Build ingredients in shaker. Shake with ice, strain into a chilled Nick & Nora or coupe glass. Spritz with absinthe.",
     "garnish": "Garnish with an orchid.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -76621,7 +76621,7 @@
     "id": 1803,
     "name": "Pagan Breakfast",
     "method": "Build ingredients in shaker. Shake well with cubed ice, strain into a chilled Nick & Nora or coupe glass.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -76652,7 +76652,7 @@
     "name": "Pago Pago",
     "method": "Muddle the pineapple cubes in a shaker. Add the remaining ingredients and shake with ice. Double strain into a chilled nick & nora glass.",
     "garnish": "Garnish with a pineapple frond.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -77605,7 +77605,7 @@
     "name": "Paper Plane",
     "method": "Shake all ingredients with ice. Double strain into a chilled nick & nora glass.",
     "garnish": "Garnish with a small paper plane.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -78136,7 +78136,7 @@
     "id": 1581,
     "name": "Parquet Courts",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -78176,7 +78176,7 @@
     "id": 1582,
     "name": "Part-Time Lover",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -79979,7 +79979,7 @@
     "id": 1583,
     "name": "Periscope",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -83241,7 +83241,7 @@
     "id": 1585,
     "name": "Plot Twist",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -84504,7 +84504,7 @@
     "name": "Post Modern Margarita",
     "method": "Stir all ingredients with cracked ice. Strain into a chilled Nick & Nora glass.",
     "garnish": "Garnish with expressed lime oil and a lime wheel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -84524,7 +84524,7 @@
     "id": 2469,
     "name": "Pousse Café",
     "method": "Pour each layer carefully in order, using the back of a bar spoon. Start with raspberry syrup at the bottom. Layer each ingredient slowly to maintain separation. Serve immediately to appreciate the visual layers.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -84569,7 +84569,7 @@
     "id": 2468,
     "name": "Pousse Café Shot",
     "method": "Layer each ingredient in order using the back of a bar spoon. Start with Bénédictine, then Chartreuse, then bitters on top.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -86901,7 +86901,7 @@
     "id": 2476,
     "name": "Rabo de Galo",
     "method": "Stir all ingredients with ice. Strain into a nick & nora glass. Expressed lime oil and lime peel for garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -87763,7 +87763,7 @@
     "id": 2171,
     "name": "Rangoon Gimlet",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "ice cubes",
     "ingredients": [
       {
@@ -87798,7 +87798,7 @@
     "id": 1340,
     "name": "Ransom Note",
     "method": "Express a lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -87883,7 +87883,7 @@
     "id": 2477,
     "name": "Rapscallion",
     "method": "Rinse a chilled Nick & Nora glass with the pastis and discard the excess. Stir the whisky and sherry with ice. Strain into the prepared glass. Express lemon oil over the drink and garnish with the lemon peel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -87948,7 +87948,7 @@
     "id": 1589,
     "name": "Raspberry Diva",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard. Garnish with the raspberry.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -88558,7 +88558,7 @@
     "id": 961,
     "name": "Rebel Rebel",
     "method": "In a mixing glass, muddle the cherry tomato. Add the remaining ingredients and stir over ice. Double strain into a Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -88847,7 +88847,7 @@
     "id": 1590,
     "name": "Reef Break",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the grapefruit twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -88912,7 +88912,7 @@
     "id": 813,
     "name": "Remember the Maine",
     "method": "Rinse a Nick & Nora glass with absinthe and dump. Stir the remaining ingredients over ice, then strain into the glass. Garnish with the lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -89054,7 +89054,7 @@
     "id": 1591,
     "name": "Return of the Mac",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -89100,7 +89100,7 @@
     "name": "Revolver",
     "method": "Stir all ingredients with ice. Strain into a Nick & Nora glass.",
     "garnish": "Garnish with flamed orange oil.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -89175,7 +89175,7 @@
     "id": 1592,
     "name": "Rhapsody in Blue",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the blueberry.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -89543,7 +89543,7 @@
     "id": 1593,
     "name": "River Child",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the cucumber slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -90477,7 +90477,7 @@
     "name": "Royal Bermuda Yacht Club",
     "method": "Combine all ingredients in a shaker with ice. Shake until chilled. Double strain into a chilled Nick & Nora glass.",
     "garnish": "Garnish with a dehydrated lime wheel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -92901,7 +92901,7 @@
     "id": 1595,
     "name": "San Patricia's Battalion",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the grapefruit twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -93306,7 +93306,7 @@
     "id": 1596,
     "name": "Satisfied Hare",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -94491,7 +94491,7 @@
     "id": 1093,
     "name": "Schuman's Alley",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. To garnish, squeeze 1 lemon twist over the drink, then roll it up, skewer it on a cocktail pick, and drop it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -94567,7 +94567,7 @@
     "name": "Scofflaw",
     "method": "Shake all ingredients with ice. Strain into a coupe glass.",
     "garnish": "Garnish with orange zest.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -95980,7 +95980,7 @@
     "id": 1598,
     "name": "Shadows and Whispers",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -96164,7 +96164,7 @@
     "id": 1599,
     "name": "Shannon's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the olive. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -96871,7 +96871,7 @@
     "id": 1600,
     "name": "Shotgun Willie",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the pickled carrot or radish slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -98363,7 +98363,7 @@
     "id": 1601,
     "name": "Sister Midnight",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -102246,7 +102246,7 @@
     "name": "Spring Awakening",
     "method": "Stir all ingredients with ice. Strain into a chilled glass.",
     "garnish": "Garnish with a lemon or orange twist for the Spring Awakening, or a rosemary sprig for the Winter's Nap.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -102385,7 +102385,7 @@
     "id": 1604,
     "name": "Spyglass",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -102516,7 +102516,7 @@
     "id": 1605,
     "name": "St. George and the Dragon",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -102925,7 +102925,7 @@
     "id": 1606,
     "name": "Stay Mum",
     "method": "In a shaker, gently muddle the basil. Add the remaining ingredients and shake with ice. Double strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -103183,7 +103183,7 @@
     "id": 1213,
     "name": "Stolen Huffy",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -103510,7 +103510,7 @@
     "id": 1608,
     "name": "Strangers on a Train",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -103937,7 +103937,7 @@
     "id": 1609,
     "name": "Subliminal Messages",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -104203,7 +104203,7 @@
     "id": 1610,
     "name": "Sugar Magnolia",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -105619,7 +105619,7 @@
     "id": 2535,
     "name": "Tartan Cocktail",
     "method": "Add all ingredients to a mixing glass with ice. Stir until well chilled. Strain into a Nick & Nora glass. Express orange oil over the drink and garnish with orange peel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -105871,7 +105871,7 @@
     "id": 1611,
     "name": "Telegraph",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -106318,7 +106318,7 @@
     "id": 1612,
     "name": "Terms of Treaty",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -106815,7 +106815,7 @@
     "name": "The Bear",
     "method": "Shake all ingredients except absinthe with ice. Double strain into a chilled nick & nora glass. Mist absinthe over the drink.",
     "garnish": "Garnish with a lemon or orange peel.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -107727,7 +107727,7 @@
     "id": 2729,
     "name": "The Fat Daq",
     "method": "Shake all ingredients with ice. Strain into a chilled glass. Express a lime twist over the drink and garnish with the twist. The video build swaps in Fee Brothers Browned Butter Fat Wash for a brown buttered lychee daiquiri.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -109271,7 +109271,7 @@
     "id": 2562,
     "name": "The Psycho Killer",
     "method": "Stir all ingredients with ice. Strain into a Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -109901,7 +109901,7 @@
     "id": 2570,
     "name": "The Tip Top",
     "method": "Stir all ingredients with ice. Strain into a chilled nick & nora glass. Express lemon oil over the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -110449,7 +110449,7 @@
     "id": 1614,
     "name": "Thin White Duke",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -111043,7 +111043,7 @@
     "id": 1615,
     "name": "Thunder Road",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the orange twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -111306,7 +111306,7 @@
     "id": 1616,
     "name": "Tiger Tanaka",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the shiso leaf.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -112900,7 +112900,7 @@
     "id": 667,
     "name": "Toronto",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -114449,7 +114449,7 @@
     "name": "Trinidad Sour",
     "method": "",
     "garnish": "Garnish with mint leaves",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -115591,7 +115591,7 @@
     "id": 1621,
     "name": "Tyson's Martini",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the olive. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -116034,7 +116034,7 @@
     "name": "Upstate Manhattan",
     "method": "Stir all ingredients with ice and strain into a chilled Nick & Nora glass.",
     "garnish": "Garnish with apple slices.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -116771,7 +116771,7 @@
     "id": 825,
     "name": "Vesper",
     "method": "Stir all the ingredients over ice, then strain into a Nick & Nora glass. Garnish with the lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -116966,7 +116966,7 @@
     "name": "Vieux Carré",
     "method": "Stir all ingredients with ice. Strain into an old fashioned glass over a big rock.",
     "garnish": "Garnish with a lemon twist.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -117168,7 +117168,7 @@
     "id": 1622,
     "name": "Vigilante",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Garnish with the apple slice.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -117376,7 +117376,7 @@
     "id": 2139,
     "name": "Violet Chachki",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "ice cubes",
     "ingredients": [
       {
@@ -117846,7 +117846,7 @@
     "id": 1625,
     "name": "Waiting Game",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink, then place it in the drink.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -118521,7 +118521,7 @@
     "id": 1626,
     "name": "Warrior Poet",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -119462,7 +119462,7 @@
     "id": 1514,
     "name": "Wheelwriter No. 10",
     "method": "",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -120625,7 +120625,7 @@
     "id": 2597,
     "name": "Wicked Word",
     "method": "Shake ingredients excluding the Sambuca Set Sambuca aflame, then drop into glass",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -120656,7 +120656,7 @@
     "name": "Widow's Kiss",
     "method": "",
     "garnish": "Garnish with expressed lemon oil",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -120846,7 +120846,7 @@
     "id": 1628,
     "name": "Wild Sheep Chase",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the lemon twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -120886,7 +120886,7 @@
     "id": 1629,
     "name": "Willie's Martini",
     "method": "Stir the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -121479,7 +121479,7 @@
     "id": 1631,
     "name": "Wizard and Glass",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. Express the grapefruit twist over the drink and discard.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {
@@ -122068,7 +122068,7 @@
     "id": 1632,
     "name": "Yellowjacket",
     "method": "Stir all the ingredients over ice, then strain into a chilled Nick & Nora glass. No garnish.",
-    "glassware": "coupe",
+    "glassware": "nick & nora",
     "served_on": "up",
     "ingredients": [
       {

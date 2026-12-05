@@ -10,6 +10,7 @@ export type GlassKind =
   | 'rocks'
   | 'martini'
   | 'coupe'
+  | 'nick-and-nora'
   | 'margarita'
   | 'wine'
   | 'flute'
@@ -34,7 +35,7 @@ const GLASSES: Record<string, GlassKind> = {
   cocktail: 'martini',
   martini: 'martini',
   coupe: 'coupe',
-  'nick and nora': 'coupe',
+  'nick and nora': 'nick-and-nora',
   margarita: 'margarita',
   wine: 'wine',
   goblet: 'wine',

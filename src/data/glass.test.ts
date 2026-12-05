@@ -17,7 +17,8 @@ describe('glassKind', () => {
     expect(normalizeGlassware('Old-Fashioned Glass')).toBe('old fashioned');
     expect(normalizeGlassware('Nick & Nora')).toBe('nick and nora');
     expect(glassKind({ glassware: 'old fashioned' })).toBe('rocks');
-    expect(glassKind({ glassware: 'Nick & Nora' })).toBe('coupe');
+    expect(glassKind({ glassware: 'Nick & Nora' })).toBe('nick-and-nora');
+    expect(glassKind({ glassware: 'nick & nora' })).toBe('nick-and-nora');
     expect(glassKind({ glassware: 'Wine glass' })).toBe('wine');
     expect(glassKind({ glassware: 'pousse-cafe' })).toBe('cordial');
   });

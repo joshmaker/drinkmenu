@@ -32,6 +32,14 @@
     rocks: { bowl: 'M13 50L15 86L45 86L47 50Z', extras: 'M15.3 80L44.7 80', rim: [50, 13, 47], fill: [58, 80] },
     martini: { bowl: 'M7 30L30 58L53 30Z', extras: STEM(58), rim: [30, 7, 53], fill: [35, 58] },
     coupe: { bowl: 'M8 40Q9 61 30 61Q51 61 52 40Z', extras: STEM(61), rim: [40, 8, 52], fill: [44, 61] },
+    // Smaller and deeper than a coupe, on a taller stem: widest a little below the rim, the
+    // shoulders curving back in to a narrower rim, and the bowl tapering down to the stem.
+    'nick-and-nora': {
+      bowl: 'M18.5 33C15.8 35 14.8 37.8 15.2 40.6C16.4 47.5 21.5 53.5 27 57Q30 58.8 33 57C38.5 53.5 43.6 47.5 44.8 40.6C45.2 37.8 44.2 35 41.5 33Z',
+      extras: STEM(58.4),
+      rim: [33, 18.5, 41.5],
+      fill: [38, 58.4],
+    },
     margarita: {
       bowl: 'M5 30Q7 43 19 44Q22.5 44.5 23.5 48Q25 57 30 57Q35 57 36.5 48Q37.5 44.5 41 44Q53 43 55 30Z',
       extras: STEM(57),
